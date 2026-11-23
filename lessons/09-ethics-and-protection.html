@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethics and Protection | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 9: using remote sensing responsibly, and how geospatial evidence helps protect heritage sites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 9 of 9</p>
+      <h1>Ethics and protection</h1>
+      <p class="lead">
+        Finding a site from above brings responsibility. The same skills that
+        reveal the past can also help protect it, or, used carelessly, expose
+        it to harm.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>The ground rules for working responsibly with heritage data.</li>
+          <li>How protected areas around monuments are defined in India.</li>
+          <li>How geospatial evidence can support better protection.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Ground rules ===== -->
+    <section>
+      <h2>Ground rules</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Look, do not disturb</h3>
+          <p>Remote sensing is valuable because it is non-invasive. Keep fieldwork the same: observe and record, do not dig or collect.</p>
+        </div>
+        <div class="card">
+          <h3>Think before you publish locations</h3>
+          <p>Exact coordinates of an unprotected, little-known site can attract looters or treasure hunters. Share precise locations with the authorities; generalise them in public.</p>
+        </div>
+        <div class="card">
+          <h3>Ask permission</h3>
+          <p>From landowners, communities and site authorities. Flying drones, especially near monuments, needs official permission in India.</p>
+        </div>
+        <div class="card">
+          <h3>Respect licences</h3>
+          <p>Commercial satellite images, Google Earth views and many old map scans have conditions for reuse. Check them, and always credit your sources.</p>
+        </div>
+        <div class="card">
+          <h3>Respect communities</h3>
+          <p>Many "sites" are living places: temples still in worship, villages built on mounds. Their residents are part of the heritage, not obstacles to it.</p>
+        </div>
+        <div class="card">
+          <h3>Be honest about uncertainty</h3>
+          <p>A cropmark is not a discovery until it is checked. Say "possible" when you mean possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Protection zones ===== -->
+    <section>
+      <h2>How protected areas work in India</h2>
+      <p>
+        More than 3,600 monuments and sites are protected by the
+        <a href="https://asi.nic.in/" rel="noopener">Archaeological Survey of India</a>
+        under the Ancient Monuments and Archaeological Sites and Remains (AMASR)
+        Act. State archaeology departments protect many more. Under the Act,
+        around each centrally protected monument there is:
+      </p>
+      <ul>
+        <li>a <strong>prohibited area</strong> of 100 metres, where new construction is not allowed, and</li>
+        <li>a <strong>regulated area</strong> of a further 200 metres, where construction needs permission.</li>
+      </ul>
+      <p>
+        World Heritage Sites inscribed by
+        <a href="https://whc.unesco.org/en/list/" rel="noopener">UNESCO</a>
+        are given a <strong>core zone</strong> and a <strong>buffer zone</strong>.
+        UNESCO's guidelines ask that boundaries include not only what expresses
+        a site's value today, but also areas with potential to add to the
+        understanding of the site through future research.
+      </p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 350" role="img" aria-labelledby="l9-title l9-desc">
+          <title id="l9-title">Fixed distance zones compared with the real extent of a site</title>
+          <desc id="l9-desc">A protected monument in the centre, with a 100 metre prohibited ring and a further 200 metre regulated ring around it. A larger, irregular dashed outline shows archaeological remains identified from images and maps, extending well outside both rings.</desc>
+
+          <!-- real extent -->
+          <path d="M120,160 C110,70 250,30 340,40 C470,50 560,90 560,170 C560,250 470,295 330,290 C210,286 130,250 120,160 Z" class="fill-accent" opacity="0.12" />
+          <path d="M120,160 C110,70 250,30 340,40 C470,50 560,90 560,170 C560,250 470,295 330,290 C210,286 130,250 120,160 Z" fill="none" class="stroke-accent" stroke-width="2.5" stroke-dasharray="8 6" />
+
+          <!-- regulated ring -->
+          <circle cx="300" cy="165" r="95" class="fill-try" opacity="0.12" />
+          <circle cx="300" cy="165" r="95" fill="none" class="stroke-try" stroke-width="2" />
+          <!-- prohibited ring -->
+          <circle cx="300" cy="165" r="50" class="fill-try" opacity="0.22" />
+          <circle cx="300" cy="165" r="50" fill="none" class="stroke-try" stroke-width="2" />
+          <!-- monument -->
+          <rect x="285" y="150" width="30" height="30" class="fill-text" opacity="0.8" />
+
+          <!-- remains outside -->
+          <g class="fill-accent">
+            <circle cx="470" cy="110" r="7" />
+            <circle cx="500" cy="200" r="7" />
+            <circle cx="180" cy="230" r="7" />
+            <circle cx="420" cy="260" r="7" />
+          </g>
+
+          <!-- labels -->
+          <text x="300" y="132" text-anchor="middle" font-size="11" class="fill-text">monument</text>
+          <text x="300" y="20" text-anchor="middle" font-size="13" class="fill-text">real extent of remains (dashed)</text>
+          <text x="20" y="320" font-size="12" class="fill-muted">inner ring: 100 m prohibited area</text>
+          <text x="20" y="338" font-size="12" class="fill-muted">outer ring: further 200 m regulated area</text>
+          <text x="620" y="320" text-anchor="end" font-size="12" class="fill-muted">dots: remains outside both rings</text>
+        </svg>
+        <figcaption>
+          Zones drawn at fixed distances around a monument may not match where
+          the archaeology actually is. Geospatial evidence can show the real
+          extent. (Illustrative, not to scale.)
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Threats ===== -->
+    <section>
+      <h2>What threatens sites</h2>
+      <p>
+        Rapid development brings real benefits, and real risks to the
+        archaeological landscape. Common threats include:
+      </p>
+      <ul>
+        <li>Highways and railway lines cutting through old settlements and canal networks.</li>
+        <li>Quarrying of hills that carry ancient remains.</li>
+        <li>Levelling of mounds for farming, or digging them for brick clay.</li>
+        <li>Sand mining in old tanks and river beds.</li>
+        <li>Urban growth spreading over unprotected parts of known sites.</li>
+      </ul>
+      <p>
+        Much of this damage happens simply because nobody outside a small
+        circle of specialists knows the site is there. Making knowledge about
+        sites available, in a responsible form, to planners, authorities and
+        local communities is one of the most useful things this kind of work
+        can do.
+      </p>
+    </section>
+
+    <!-- ===== Field ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          A recurring finding in landscape studies of Indian sites is that the
+          archaeology extends well beyond the protected boundary. Mounds, tanks,
+          walls and moats identified through satellite images and old maps often
+          sit outside both the protected area and any buffer zone, on farmland
+          or at the edge of growing settlements.
+        </p>
+        <p>
+          Old records can leave a site vulnerable too. Features that topographic
+          surveys missed or mislabelled tend to be overlooked by planners, and
+          slowly fade from memory.
+        </p>
+        <p>
+          Geospatial evidence is most powerful when it reaches the people who
+          make decisions. Accurate outlines of walls, moats and mounds, shared
+          with heritage authorities, can support better boundaries for protected
+          areas and World Heritage nominations.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <ol>
+          <li>Choose a protected monument near you.</li>
+          <li>In Google Earth Pro or GeoLibre, draw a circle or ring of about 100 m and then 300 m around it (use the ruler or measure tool).</li>
+          <li>Look at what lies inside those rings today: houses, roads, shops, fields.</li>
+          <li>Now look a little further out, using the skills from Lessons 1 to 6. Are there mounds, tanks or curved boundaries that might belong to the same site?</li>
+        </ol>
+        <p>
+          Write down what you see, but follow the ground rules above: do not
+          publish exact locations of anything that might be vulnerable.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Posting coordinates online.</strong> Excitement about a "find" can put it at risk. Talk to the authorities first.</li>
+        <li><strong>Claiming discoveries too early.</strong> Wait for ground checks and expert advice before calling anything a site.</li>
+        <li><strong>Treating heritage as only monuments.</strong> Tanks, canals, field systems and mounds are heritage too.</li>
+        <li><strong>Forgetting to credit.</strong> Credit every map, image and report you use, and everyone who helped you.</li>
+      </ul>
+    </section>
+
+    <div class="callout note">
+      <span class="label">You have finished the lessons</span>
+      <p>
+        You now know the ideas behind the main tools of landscape archaeology
+        from above. The next step is practice: work through the hands-on
+        exercises with free data, and then try the methods on a site you care about.
+      </p>
+    </div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="08-site-database.html">&larr; Lesson 8: Building a site database</a>
+      <a href="../index.html#hands-on">Hands-on practice &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

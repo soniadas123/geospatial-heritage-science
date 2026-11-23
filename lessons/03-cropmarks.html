@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cropmarks and Vegetation | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 3: how buried walls and ditches change the way plants grow, and how NDVI helps you see it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 3 of 9</p>
+      <h1>Cropmarks and vegetation</h1>
+      <p class="lead">
+        Plants are quiet witnesses. What lies under the soil changes how they
+        grow, and from above, those differences can draw the plan of a buried site.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>What positive and negative cropmarks are, and why they form.</li>
+          <li>Other "marks": soil marks, parchmarks and shadow marks.</li>
+          <li>What NDVI is and how it helps reveal faint cropmarks.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Cropmarks ===== -->
+    <section>
+      <h2>Why plants give buried sites away</h2>
+      <p>
+        Plant roots need water and nutrients from the soil. Anything buried
+        beneath a field changes how much of those the roots can reach:
+      </p>
+      <ul>
+        <li>
+          A filled-in <strong>ditch, moat, pit or canal</strong> contains deeper,
+          softer, damper soil. Plants above it grow taller, stay greener for
+          longer and ripen later. This is a <strong>positive cropmark</strong>.
+        </li>
+        <li>
+          A buried <strong>wall, foundation, road or floor</strong> leaves only a
+          thin layer of soil above stone or brick. Plants there run short of
+          water, grow shorter, and turn yellow or brown earlier. This is a
+          <strong>negative cropmark</strong>.
+        </li>
+      </ul>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 340" role="img" aria-labelledby="l3-title l3-desc">
+          <title id="l3-title">How positive and negative cropmarks form</title>
+          <desc id="l3-desc">A cross-section of a field. Over a buried ditch, plants grow taller and greener, making a positive cropmark. Over a buried wall, plants grow shorter and paler, making a negative cropmark. Below, a view from above shows these as a dark green line and a pale line.</desc>
+
+          <text x="20" y="22" font-size="14" class="fill-text">Side view (cross-section)</text>
+
+          <!-- soil -->
+          <rect x="20" y="150" width="600" height="80" class="fill-ground" />
+          <line x1="20" y1="150" x2="620" y2="150" class="stroke" stroke-width="1.5" />
+
+          <!-- buried ditch (left) -->
+          <path d="M120,150 L150,215 L230,215 L260,150 Z" class="fill-try" opacity="0.35" />
+          <path d="M120,150 L150,215 L230,215 L260,150" fill="none" class="stroke-try" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="190" y="246" text-anchor="middle" font-size="13" class="fill-text">buried ditch: deep, damp soil</text>
+
+          <!-- buried wall (right) -->
+          <rect x="420" y="162" width="70" height="60" class="fill-muted" opacity="0.7" />
+          <g class="stroke" stroke-width="0.8" opacity="0.6">
+            <line x1="420" y1="182" x2="490" y2="182" />
+            <line x1="420" y1="202" x2="490" y2="202" />
+            <line x1="455" y1="162" x2="455" y2="182" />
+            <line x1="437" y1="182" x2="437" y2="202" />
+            <line x1="472" y1="182" x2="472" y2="202" />
+          </g>
+          <text x="455" y="246" text-anchor="middle" font-size="13" class="fill-text">buried wall: thin soil on top</text>
+
+          <!-- plants: normal -->
+          <g class="fill-field">
+            <rect x="40" y="110" width="5" height="40" />
+            <rect x="70" y="110" width="5" height="40" />
+            <rect x="100" y="110" width="5" height="40" />
+            <rect x="290" y="110" width="5" height="40" />
+            <rect x="320" y="110" width="5" height="40" />
+            <rect x="350" y="110" width="5" height="40" />
+            <rect x="380" y="110" width="5" height="40" />
+            <rect x="530" y="110" width="5" height="40" />
+            <rect x="560" y="110" width="5" height="40" />
+            <rect x="590" y="110" width="5" height="40" />
+          </g>
+          <!-- plants: tall over ditch -->
+          <g class="fill-field">
+            <rect x="140" y="78" width="6" height="72" />
+            <rect x="168" y="74" width="6" height="76" />
+            <rect x="196" y="74" width="6" height="76" />
+            <rect x="224" y="78" width="6" height="72" />
+          </g>
+          <!-- plants: short and pale over wall -->
+          <g class="fill-accent" opacity="0.7">
+            <rect x="430" y="132" width="5" height="18" />
+            <rect x="452" y="134" width="5" height="16" />
+            <rect x="474" y="132" width="5" height="18" />
+          </g>
+          <text x="190" y="62" text-anchor="middle" font-size="13" class="fill-text">taller, greener</text>
+          <text x="455" y="120" text-anchor="middle" font-size="13" class="fill-text">shorter, paler</text>
+
+          <!-- plan view -->
+          <text x="20" y="282" font-size="14" class="fill-text">From above</text>
+          <rect x="20" y="292" width="600" height="36" rx="4" class="fill-field" opacity="0.35" />
+          <rect x="140" y="292" width="90" height="36" class="fill-field" opacity="0.9" />
+          <rect x="425" y="292" width="60" height="36" class="fill-accent" opacity="0.55" />
+          <text x="185" y="315" text-anchor="middle" font-size="12" fill="#ffffff">positive</text>
+          <text x="455" y="315" text-anchor="middle" font-size="12" class="fill-text">negative</text>
+        </svg>
+        <figcaption>
+          A buried ditch makes plants grow better (a positive cropmark). A buried
+          wall makes them grow worse (a negative cropmark). From above, these
+          become lines that can trace the plan of the hidden features.
+        </figcaption>
+      </figure>
+
+      <p>
+        Cropmarks are strongest when plants are under stress, for example in a
+        dry spell when water is scarce, or as crops ripen. Plants over the
+        damper ditch keep going, while the rest of the field struggles. In
+        India, this often means the weeks before the monsoon or the late stages
+        of the winter crop, but it varies with region, crop and irrigation.
+      </p>
+    </section>
+
+    <!-- ===== Other marks ===== -->
+    <section>
+      <h2>Other kinds of marks</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Soil marks</h3>
+          <p>In freshly ploughed, bare fields, buried features bring up soil of a different colour: dark ditch fill, pale lime mortar, red brick dust.</p>
+        </div>
+        <div class="card">
+          <h3>Parchmarks</h3>
+          <p>In grass or lawns during dry weather, the grass over buried walls dries out first and turns brown.</p>
+        </div>
+        <div class="card">
+          <h3>Damp marks</h3>
+          <p>After rain, soil over a filled ditch stays damp, and so darker, for longer than the soil around it.</p>
+        </div>
+        <div class="card">
+          <h3>Shadow marks</h3>
+          <p>Low banks and shallow hollows cast shadows when the sun is low, early or late in the day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NDVI ===== -->
+    <section>
+      <h2>NDVI: measuring plant health</h2>
+      <p>
+        In Lesson 2 you saw that healthy plants absorb red light and reflect a
+        lot of near-infrared. The <strong>Normalised Difference Vegetation
+        Index</strong> (NDVI) turns that into a single number for every pixel:
+      </p>
+      <p style="text-align:center; font-family: var(--serif); font-size: 1.2rem;">
+        NDVI = (NIR &minus; Red) &divide; (NIR + Red)
+      </p>
+      <ul>
+        <li>The result runs from &minus;1 to +1.</li>
+        <li>Water, cloud and snow usually come out below zero.</li>
+        <li>Bare soil and buildings sit close to zero.</li>
+        <li>Plants score higher, and healthy, dense plants score highest.</li>
+      </ul>
+      <p>
+        Because NDVI picks up very small differences in plant health, it can
+        bring out faint cropmarks that are hard to see in a colour image. It is
+        simple arithmetic on two bands, and you will calculate it yourself in
+        the <a href="../hands-on/qgis-ndvi.html">NDVI exercise</a>.
+      </p>
+    </section>
+
+    <!-- ===== Fieldwork ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          Some of the clearest features in this kind of work are moats that have
+          been completely filled in and farmed over. On the ground there is
+          nothing to see but crops. From above, a band of greener, healthier
+          plants traces the moat's full curve around the old settlement.
+        </p>
+        <p>
+          In one case, NDVI showed a faint straight line that was not visible in
+          either the true colour or the false colour image. On the ground, old
+          boundary stones stood exactly along it. Once its position was known,
+          parts of the same line could just be made out in the other images too.
+        </p>
+        <p>
+          Humility matters too. As a rule of thumb, expect around half of
+          the promising lines you spot to be "false calls": irrigation channels,
+          buried pipes, old field boundaries, or natural changes in the soil.
+          That is why every cropmark needs checking on the ground.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <ol>
+          <li>Open the <a href="https://browser.dataspace.copernicus.eu/" rel="noopener">Copernicus Browser</a> and find farmland around a historic town or fort you know.</li>
+          <li>Choose a cloud-free Sentinel-2 image from the dry season.</li>
+          <li>Switch the visualisation to <em>NDVI</em>. Greener areas have healthier vegetation.</li>
+          <li>Look for straight lines, curves or rings that cut across modern field boundaries rather than following them.</li>
+          <li>Check the same spot on an image from a different month. Does the line come and go with the seasons?</li>
+        </ol>
+        <p>
+          At 10 m pixels, Sentinel-2 will only show large features such as moats
+          and big canals. That is fine for practice. You are training your eye.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Mistaking modern features for ancient ones.</strong> Irrigation channels, pipelines and old field drains make very convincing lines. Check whether they connect to a pump, a canal or a road.</li>
+        <li><strong>Giving up after one image.</strong> Cropmarks depend on the crop, the weather and the season. No mark in March does not mean no feature.</li>
+        <li><strong>Trusting NDVI blindly.</strong> Cloud, haze and water distort NDVI. Always look at the colour image alongside it.</li>
+        <li><strong>Skipping the ground check.</strong> A cropmark is a question to investigate. Lesson 7 covers how to check it in the field.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="02-reading-imagery.html">&larr; Lesson 2: Reading satellite images</a>
+      <a href="04-old-maps.html">Lesson 4: Old maps as evidence &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Site Database | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 8: organising everything you know about a site as GIS layers, with good records that others can reuse.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 8 of 9</p>
+      <h1>Building a site database</h1>
+      <p class="lead">
+        Images, maps, field notes and reports become far more useful once
+        they live together in one organised place, tied to real locations.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>The difference between raster and vector data.</li>
+          <li>How to design an attribute table for archaeological features.</li>
+          <li>How to keep a project organised so others can reuse it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Raster vector ===== -->
+    <section>
+      <h2>Two kinds of GIS data</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>Raster</h3>
+          <p>A grid of pixels, each with a value. Satellite images, scanned old maps and elevation models are all rasters.</p>
+        </div>
+        <div class="card">
+          <h3>Vector</h3>
+          <p>Shapes drawn with coordinates: points, lines and polygons. The features you identify and record are usually vectors.</p>
+        </div>
+      </div>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 236" role="img" aria-labelledby="l8-title l8-desc">
+          <title id="l8-title">Points, lines and polygons</title>
+          <desc id="l8-desc">Three examples of vector data. Points for temples and inscriptions, a line for a wall or canal, and a polygon for the area of a mound or fortified town.</desc>
+
+          <!-- points -->
+          <text x="110" y="28" text-anchor="middle" font-size="15" class="fill-text">Points</text>
+          <circle cx="70" cy="90" r="8" class="fill-accent" />
+          <circle cx="140" cy="70" r="8" class="fill-accent" />
+          <circle cx="120" cy="140" r="8" class="fill-accent" />
+          <text x="110" y="200" text-anchor="middle" font-size="12" class="fill-muted">temples, hero stones,</text>
+          <text x="110" y="220" text-anchor="middle" font-size="12" class="fill-muted">inscriptions, finds</text>
+
+          <!-- line -->
+          <text x="320" y="28" text-anchor="middle" font-size="15" class="fill-text">Lines</text>
+          <path d="M240,150 C280,60 340,170 400,70" fill="none" class="stroke-try" stroke-width="4" />
+          <text x="320" y="200" text-anchor="middle" font-size="12" class="fill-muted">walls, moats, canals,</text>
+          <text x="320" y="220" text-anchor="middle" font-size="12" class="fill-muted">old roads</text>
+
+          <!-- polygon -->
+          <text x="530" y="28" text-anchor="middle" font-size="15" class="fill-text">Polygons</text>
+          <polygon points="460,80 560,55 605,120 570,165 480,155" class="fill-field" opacity="0.35" />
+          <polygon points="460,80 560,55 605,120 570,165 480,155" fill="none" class="stroke" stroke-width="2" />
+          <text x="530" y="200" text-anchor="middle" font-size="12" class="fill-muted">mounds, fort interiors,</text>
+          <text x="530" y="220" text-anchor="middle" font-size="12" class="fill-muted">protected areas</text>
+        </svg>
+        <figcaption>
+          Most archaeological features fit one of three vector shapes. Choose
+          the shape that matches how you want to measure and map the feature.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Attributes ===== -->
+    <section>
+      <h2>The attribute table</h2>
+      <p>
+        Every vector feature has a row in an <strong>attribute table</strong>,
+        like a spreadsheet joined to the map. This is where the real knowledge
+        lives. A simple design for archaeological features might be:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Column</th><th>What it holds</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>id</td><td>A unique code that never changes</td><td>T07</td></tr>
+            <tr><td>name</td><td>Local or published name</td><td>Hanuman temple (local name)</td></tr>
+            <tr><td>type</td><td>From a fixed list</td><td>temple / mound / wall / tank / inscription</td></tr>
+            <tr><td>period</td><td>If known, with its source</td><td>c. 10th century (inscription)</td></tr>
+            <tr><td>source</td><td>Where this feature comes from</td><td>1880s survey map; satellite image of a given date</td></tr>
+            <tr><td>status</td><td>How certain it is</td><td>confirmed on ground / candidate / false call</td></tr>
+            <tr><td>condition</td><td>As seen on the visit</td><td>overgrown, partly collapsed</td></tr>
+            <tr><td>visit_date</td><td>When it was checked</td><td>2026-03-14</td></tr>
+            <tr><td>notes</td><td>Anything else</td><td>Local name differs from report</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Using a fixed list for columns like <em>type</em> and <em>status</em>
+        matters. If one person writes "Temple" and another "temple ruin", the
+        computer treats them as different things.
+      </p>
+    </section>
+
+    <!-- ===== Organise ===== -->
+    <section>
+      <h2>Keeping a project organised</h2>
+      <ul>
+        <li><strong>Choose sensible file formats.</strong> <a href="https://www.geopackage.org/" rel="noopener">GeoPackage</a> (.gpkg) keeps many layers in one open file and is a good default in QGIS. KML is handy for sharing with Google Earth users.</li>
+        <li><strong>Use one coordinate reference system</strong> for the whole project, and write down which one.</li>
+        <li><strong>Name files clearly</strong>, with the site, content and date, such as <code>siteA_walls_2026-03.gpkg</code>.</li>
+        <li><strong>Keep a simple folder structure:</strong> raw data, processed data, field records, outputs.</li>
+        <li><strong>Write a short "read me"</strong> describing every layer: what it is, its source, who made it and when. This is called <strong>metadata</strong>.</li>
+        <li><strong>Back up</strong> in at least two places.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Field ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          Plenty of valuable location data already exists, buried in the text
+          of theses, survey reports and gazetteers as lists of coordinates.
+          Typing those lists into a table and turning them into a GIS layer
+          can take minutes, and suddenly decades of other people's fieldwork
+          can be seen on one map, alongside new observations.
+        </p>
+        <p>
+          Recording the condition of each feature on a given date turns a
+          database into a baseline. Years later, the same records show what has
+          survived, what has been damaged, and how fast.
+        </p>
+        <p>
+          A project is only as useful as its archive. A clear folder structure
+          and a written description of every layer are what allow the work to
+          be handed over, checked and continued after a project ends.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <ol>
+          <li>Find a gazetteer, survey report or thesis that lists historical sites in a district you know.</li>
+          <li>In a spreadsheet, make columns for <em>id, name, type, latitude, longitude, source</em> and fill in ten sites.</li>
+          <li>Save the sheet as a CSV file. In QGIS, use <em>Layer &gt; Add Layer &gt; Add Delimited Text Layer</em> to turn it into points.</li>
+          <li>Look at the points over a satellite image. Do any land in odd places? Check whether the coordinates are rounded, or if two places share a name.</li>
+        </ol>
+        <p>
+          The <a href="../hands-on/qgis-basics.html">QGIS basics</a> exercise
+          walks through installing QGIS and loading layers.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Free-text everything.</strong> Without fixed lists, your table becomes impossible to search or count.</li>
+        <li><strong>No source column.</strong> Six months later you will not remember where a point came from.</li>
+        <li><strong>Mixing coordinate systems.</strong> Layers that do not line up are often in different systems.</li>
+        <li><strong>Deleting false calls.</strong> Keep them, marked as false calls. They are part of the record.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="07-ground-truthing.html">&larr; Lesson 7: Checking on the ground</a>
+      <a href="09-ethics-and-protection.html">Lesson 9: Ethics and protection &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

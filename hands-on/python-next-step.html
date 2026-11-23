@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next Step: Python | Geospatial Heritage Science</title>
+  <meta name="description" content="Optional short Python examples for NDVI and site points using open-source libraries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path">Lessons</a></li>
+          <li><a href="../index.html#hands-on" aria-current="page">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Hands-on 6 of 6 (optional)</p>
+      <h1>Next step: Python</h1>
+      <p class="lead">
+        Everything in this course can be done without code. When you are
+        comfortable with QGIS, a few lines of Python let you repeat the same
+        work on many images and keep an exact record of what you did.
+      </p>
+      <div class="learn">
+        <h2>You will need</h2>
+        <ul>
+          <li>The <a href="https://docs.conda.io/projects/miniconda/en/latest/" rel="noopener">Miniconda</a> installer (free), or an existing conda installation.</li>
+          <li>The Landsat bands from <a href="qgis-basics.html">Hands-on 2</a>, and a CSV of sites like the one in <a href="../lessons/08-site-database.html">Lesson 8</a>.</li>
+          <li>Comfort with typing commands. No programming experience is assumed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Environment ===== -->
+    <section>
+      <h2>1. Make a separate environment</h2>
+      <p>
+        A conda <strong>environment</strong> is a separate box of Python packages
+        for one project. Never install packages into the main ("base")
+        environment: if something breaks, you can simply delete the project box
+        and start again.
+      </p>
+      <p>Open the Anaconda Prompt (Windows) or a terminal (macOS, Linux) and run:</p>
+<pre><code>conda create -n archaeo -c conda-forge python=3.12 rioxarray geopandas matplotlib jupyterlab
+conda activate archaeo
+jupyter lab</code></pre>
+      <p>
+        This creates an environment called <code>archaeo</code> with the
+        packages used below, then opens JupyterLab in your browser, where you
+        can run code one step at a time.
+      </p>
+    </section>
+
+    <!-- ===== NDVI ===== -->
+    <section>
+      <h2>2. NDVI in a few lines</h2>
+      <p>
+        The same calculation as <a href="qgis-ndvi.html">Hands-on 4</a>, using
+        <a href="https://github.com/corteva/rioxarray" rel="noopener">rioxarray</a>.
+        Replace the file names with your own.
+      </p>
+<pre><code>import rioxarray
+
+# Open the red and near-infrared bands. masked=True hides "no data" pixels.
+red = rioxarray.open_rasterio("LC09_SR_B4.TIF", masked=True).squeeze()
+nir = rioxarray.open_rasterio("LC09_SR_B5.TIF", masked=True).squeeze()
+
+# Convert stored values to reflectance (Landsat Collection 2 Level-2)
+red = red * 0.0000275 - 0.2
+nir = nir * 0.0000275 - 0.2
+
+# NDVI = (NIR - Red) / (NIR + Red)
+ndvi = (nir - red) / (nir + red)
+
+# Save as a GeoTIFF you can open in QGIS
+ndvi.rio.to_raster("ndvi.tif")
+
+# Quick look
+ndvi.plot(cmap="RdYlGn", vmin=0, vmax=0.6)</code></pre>
+      <p>
+        To work on a smaller area, clip before calculating, for example
+        <code>red = red.rio.clip_box(minx, miny, maxx, maxy)</code>, using
+        coordinates in the image's own coordinate system.
+      </p>
+    </section>
+
+    <!-- ===== Points ===== -->
+    <section>
+      <h2>3. Turn a table of sites into a map layer</h2>
+      <p>
+        Using <a href="https://geopandas.org/" rel="noopener">GeoPandas</a>, a
+        CSV with <code>latitude</code> and <code>longitude</code> columns becomes
+        a GeoPackage you can open in QGIS or GeoLibre.
+      </p>
+<pre><code>import pandas as pd
+import geopandas as gpd
+
+sites = pd.read_csv("sites.csv")
+
+points = gpd.GeoDataFrame(
+    sites,
+    geometry=gpd.points_from_xy(sites["longitude"], sites["latitude"]),
+    crs="EPSG:4326",  # latitude and longitude
+)
+
+points.to_file("sites.gpkg", layer="sites", driver="GPKG")
+print(points.head())</code></pre>
+    </section>
+
+    <!-- ===== Further ===== -->
+    <section>
+      <h2>Where to go next</h2>
+      <p>
+        Dr Qiusheng Wu's <a href="https://github.com/opengeos" rel="noopener">opengeos</a>
+        projects are built to make these tools easier to start with, and come
+        with free tutorials and videos:
+      </p>
+      <ul>
+        <li><a href="https://leafmap.org/" rel="noopener">leafmap</a>: view and analyse geospatial data in Jupyter notebooks with very little code.</li>
+        <li><a href="https://geolibre.app/python/" rel="noopener">GeoLibre for Python</a>: use the GeoLibre app from inside a notebook.</li>
+        <li><a href="https://opengeoai.org/" rel="noopener">GeoAI</a>: deep learning for satellite and aerial images, for when you want to detect features automatically.</li>
+      </ul>
+      <div class="callout note">
+        <span class="label">A word of caution</span>
+        <p>
+          Code and AI tools make it easy to process a lot of images quickly.
+          They do not replace careful reading of each image, historical sources
+          and ground checks. Everything from Lessons 7 and 9 still applies.
+        </p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Exercise navigation">
+      <a href="qgis-dem.html">&larr; Hands-on 5: Explore elevation</a>
+      <a href="../index.html#hands-on">All exercises &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

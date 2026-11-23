@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start Here | Geospatial Heritage Science</title>
+  <meta name="description" content="What remote sensing and GIS are, in plain words, and what you need to begin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="start-here.html" aria-current="page">Start here</a></li>
+          <li><a href="index.html#path">Lessons</a></li>
+          <li><a href="index.html#hands-on">Hands-on</a></li>
+          <li><a href="data-sources.html">Data sources</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Start here</p>
+      <h1>Two tools, explained simply</h1>
+      <p class="lead">
+        Before the lessons, here is what remote sensing and GIS actually are, what
+        they can and cannot do for archaeology, and what to set up on your computer.
+      </p>
+    </section>
+
+    <!-- ===== In one sentence ===== -->
+    <section>
+      <h2>In one sentence each</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>Remote sensing</h3>
+          <p>Studying the Earth's surface from a distance, using images taken from satellites, aircraft or drones.</p>
+        </div>
+        <div class="card">
+          <h3>GIS (Geographic Information System)</h3>
+          <p>Software that stores information along with its location, so you can lay different sources on top of each other and compare them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Remote sensing ===== -->
+    <section>
+      <h2>What is remote sensing?</h2>
+      <p>
+        Think of a camera mounted very high above the ground. The sun lights up
+        the land, and the surface reflects some of that light back up. A sensor on
+        a satellite records how much light comes back from each small patch of
+        ground.
+      </p>
+      <p>
+        The important difference from an ordinary photograph is that many sensors
+        also record light our eyes cannot see, especially <strong>near-infrared</strong>.
+        Healthy plants reflect a lot of near-infrared light, so these "invisible"
+        measurements are very good at showing small differences in vegetation. As
+        you will see in <a href="lessons/03-cropmarks.html">Lesson 3</a>, those
+        differences can give away what lies buried under a field.
+      </p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 300" role="img" aria-labelledby="rs-title rs-desc">
+          <title id="rs-title">How remote sensing works</title>
+          <desc id="rs-desc">Sunlight travels down to the ground, part of it is reflected back up, and a sensor on a satellite records the reflected light.</desc>
+
+          <!-- Sun -->
+          <circle cx="80" cy="60" r="28" class="fill-accent" />
+          <text x="80" y="112" text-anchor="middle" font-size="14" class="fill-text">Sun</text>
+
+          <!-- Satellite -->
+          <rect x="500" y="40" width="40" height="26" rx="4" class="fill-try" />
+          <rect x="456" y="46" width="38" height="14" class="fill-try" opacity="0.6" />
+          <rect x="546" y="46" width="38" height="14" class="fill-try" opacity="0.6" />
+          <text x="520" y="96" text-anchor="middle" font-size="14" class="fill-text">Satellite sensor</text>
+
+          <!-- Incoming light -->
+          <line x1="104" y1="80" x2="300" y2="222" class="stroke-accent" stroke-width="3" />
+          <polygon points="300,222 284,216 293,205" class="fill-accent" />
+          <text x="168" y="168" font-size="13" class="fill-muted">sunlight</text>
+
+          <!-- Reflected light -->
+          <line x1="320" y1="222" x2="506" y2="76" class="stroke-try" stroke-width="3" stroke-dasharray="7 5" />
+          <polygon points="506,76 491,80 499,92" class="fill-try" />
+          <text x="420" y="170" font-size="13" class="fill-muted">reflected light</text>
+
+          <!-- Ground -->
+          <rect x="20" y="230" width="600" height="50" class="fill-ground" />
+          <line x1="20" y1="230" x2="620" y2="230" class="stroke" stroke-width="1.5" />
+          <!-- Simple plants -->
+          <g class="fill-field">
+            <rect x="250" y="214" width="4" height="16" />
+            <rect x="270" y="210" width="4" height="20" />
+            <rect x="350" y="212" width="4" height="18" />
+            <rect x="370" y="216" width="4" height="14" />
+          </g>
+          <text x="320" y="262" text-anchor="middle" font-size="14" class="fill-text">Ground surface: soil, crops, buildings, water</text>
+        </svg>
+        <figcaption>
+          Sunlight reaches the ground, part of it is reflected, and a satellite
+          sensor measures that reflected light, including wavelengths our eyes
+          cannot see.
+        </figcaption>
+      </figure>
+
+      <p>
+        Images come in different levels of detail, called <strong>spatial
+        resolution</strong>. In a 30 metre image, each pixel covers a square
+        30 metres across, which is good for seeing a whole landscape. In a
+        0.5 metre image you can make out individual walls and footpaths.
+        Neither is "better". They answer different questions.
+      </p>
+    </section>
+
+    <!-- ===== GIS ===== -->
+    <section>
+      <h2>What is GIS?</h2>
+      <p>
+        A GIS is like a stack of transparent sheets, all drawn at the same scale
+        and pinned to the same place on Earth. One sheet might hold a satellite
+        image. Another holds a nineteenth-century survey map. A third holds the
+        points you recorded with a GPS on your field visit. Because they all line
+        up, you can switch them on and off and ask questions such as:
+      </p>
+      <ul>
+        <li>Does the wall on the old map match the line of greener crops in the image?</li>
+        <li>How far is this mound from the nearest tank or river?</li>
+        <li>Which features fall inside the protected boundary, and which fall outside?</li>
+      </ul>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 290" role="img" aria-labelledby="gis-title gis-desc">
+          <title id="gis-title">GIS layers</title>
+          <desc id="gis-desc">Three tilted layers stacked on top of each other: field GPS points, an old survey map and a satellite image, all aligned to the same location.</desc>
+
+          <!-- Layer 3: satellite image (bottom) -->
+          <polygon points="120,220 420,220 520,170 220,170" class="fill-try" opacity="0.25" />
+          <polygon points="120,220 420,220 520,170 220,170" fill="none" class="stroke" stroke-width="1.5" />
+          <text x="540" y="200" font-size="14" class="fill-text">Satellite image</text>
+
+          <!-- Layer 2: old map (middle) -->
+          <polygon points="120,150 420,150 520,100 220,100" class="fill-accent" opacity="0.22" />
+          <polygon points="120,150 420,150 520,100 220,100" fill="none" class="stroke" stroke-width="1.5" />
+          <!-- A simple wall outline on the old map -->
+          <polygon points="250,138 380,138 430,112 300,112" fill="none" class="stroke-accent" stroke-width="2" stroke-dasharray="5 4" />
+          <text x="540" y="130" font-size="14" class="fill-text">Old survey map</text>
+
+          <!-- Layer 1: GPS points (top) -->
+          <polygon points="120,80 420,80 520,30 220,30" class="fill-field" opacity="0.15" />
+          <polygon points="120,80 420,80 520,30 220,30" fill="none" class="stroke" stroke-width="1.5" />
+          <circle cx="280" cy="62" r="5" class="fill-field" />
+          <circle cx="340" cy="50" r="5" class="fill-field" />
+          <circle cx="395" cy="66" r="5" class="fill-field" />
+          <text x="540" y="60" font-size="14" class="fill-text">Field GPS points</text>
+
+          <!-- Alignment line -->
+          <line x1="340" y1="50" x2="340" y2="200" class="stroke" stroke-width="1" stroke-dasharray="2 4" />
+          <text x="20" y="270" font-size="13" class="fill-muted">Every layer is tied to real coordinates, so the same spot lines up through the stack.</text>
+        </svg>
+        <figcaption>
+          A GIS works like stacked transparent sheets. Each source becomes a layer,
+          and because every layer is tied to real-world coordinates, they line up.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Why use them ===== -->
+    <section>
+      <h2>Why archaeologists use them</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>The big picture</h3>
+          <p>A single image covers many square kilometres, so you see how a site sits within its whole landscape of water, hills and routes.</p>
+        </div>
+        <div class="card">
+          <h3>Seeing the invisible</h3>
+          <p>Infrared and other wavelengths show differences in plants and soil that hint at buried features.</p>
+        </div>
+        <div class="card">
+          <h3>Height and shape</h3>
+          <p>Elevation data shows low mounds and ridges that are hard to notice on foot.</p>
+        </div>
+        <div class="card">
+          <h3>Non-invasive</h3>
+          <p>Nothing is dug or disturbed. The site stays intact for future research and better technology.</p>
+        </div>
+        <div class="card">
+          <h3>Change over time</h3>
+          <p>Comparing images and maps from different years shows what has been lost, and where.</p>
+        </div>
+        <div class="card">
+          <h3>Saves time in the field</h3>
+          <p>You arrive knowing exactly which spots to check, rather than walking every field.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Limits ===== -->
+    <section>
+      <h2>What they cannot do</h2>
+      <p>It is just as important to know the limits:</p>
+      <ul>
+        <li><strong>They do not see deep underground.</strong> Optical satellite images record the surface. Buried features show up only when they affect what grows or how the ground is shaped above them.</li>
+        <li><strong>Dense tree cover hides almost everything</strong> underneath it in ordinary satellite images.</li>
+        <li><strong>Not everything that looks interesting is archaeological.</strong> Modern pipes, old field boundaries and natural geology can all look like ancient walls.</li>
+        <li><strong>They do not replace archaeology.</strong> An image can suggest where to look. Only fieldwork, and sometimes excavation, can tell you what something really is and how old it is.</li>
+      </ul>
+
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          The most useful skill in this work is not technical at all. It is the
+          historian's habit of reading the sources. A line in a gazetteer, a
+          traveller's journal or an old survey report is what most often points
+          to <em>where</em> to look and <em>what</em> a feature might be. The
+          satellite image usually only confirms it. If you are an archaeology or history
+          student, you already have the hardest part. The software is the easy part.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Set up ===== -->
+    <section>
+      <h2>Set up your computer</h2>
+      <p>
+        Everything below is free. Before Lesson 1, install <strong>one globe
+        viewer</strong> (Google Earth Pro or GeoLibre) and <strong>QGIS</strong>:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Software</th><th>What it is for</th><th>Where to get it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Earth Pro (desktop)</td>
+              <td>Browsing high-resolution imagery, the historical imagery slider, measuring distances and areas, saving placemarks.</td>
+              <td><a href="https://www.google.com/earth/about/versions/" rel="noopener">google.com/earth</a> (choose the desktop version). New downloads end on 25 June 2027.</td>
+            </tr>
+            <tr>
+              <td>GeoLibre</td>
+              <td>A free, open-source alternative for viewing satellite imagery on a 2D map or 3D globe and opening your own data. Runs as a desktop app or in a web browser.</td>
+              <td><a href="https://geolibre.app/" rel="noopener">geolibre.app</a> (source code on <a href="https://github.com/opengeos/GeoLibre" rel="noopener">GitHub</a>)</td>
+            </tr>
+            <tr>
+              <td>QGIS (Long Term Release)</td>
+              <td>The main GIS program: opening satellite data, georeferencing old maps, calculations and making layers.</td>
+              <td><a href="https://qgis.org/download/" rel="noopener">qgis.org/download</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>And create two free accounts. You will need them to download data:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Account</th><th>What you get</th><th>Where</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>USGS EarthExplorer</td>
+              <td>Landsat images, declassified satellite photographs from the 1960s and 70s, and free elevation data.</td>
+              <td><a href="https://earthexplorer.usgs.gov/" rel="noopener">earthexplorer.usgs.gov</a></td>
+            </tr>
+            <tr>
+              <td>ISRO Bhoonidhi</td>
+              <td>Indian satellite data, including ResourceSat images and Cartosat elevation data.</td>
+              <td><a href="https://bhoonidhi.nrsc.gov.in/" rel="noopener">bhoonidhi.nrsc.gov.in</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <span class="label">Google Earth Pro or GeoLibre?</span>
+        <p>
+          Google has announced that Google Earth Pro for desktop will no longer
+          be available to download from 25 June 2027. If you already have it
+          installed, it will keep working, but it will not be updated. Every
+          exercise on this site that uses Google Earth Pro will also give the
+          steps for GeoLibre, a free and open-source program from the
+          <a href="https://github.com/opengeos" rel="noopener">opengeos</a>
+          project led by Dr Qiusheng Wu. If you are starting fresh, GeoLibre is
+          a good choice.
+        </p>
+      </div>
+
+      <div class="callout note">
+        <span class="label">Tip</span>
+        <p>
+          Registration on data portals can take a day or two to be approved.
+          Sign up now, so your accounts are ready when you reach the hands-on
+          exercises.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== How to use the site ===== -->
+    <section>
+      <h2>How to use this site</h2>
+      <p>Every lesson follows the same pattern, so you always know where you are:</p>
+      <ol>
+        <li><strong>What you will learn:</strong> a short list at the top.</li>
+        <li><strong>The idea:</strong> the concept in plain language.</li>
+        <li><strong>Lessons from the field:</strong> green boxes with practical lessons from real research.</li>
+        <li><strong>Try it yourself:</strong> blue boxes linking to a hands-on exercise with free data.</li>
+        <li><strong>Common mistakes:</strong> what beginners usually get wrong.</li>
+      </ol>
+      <p>
+        Stuck on a word? The <a href="glossary.html">glossary</a> explains every
+        technical term in plain language.
+      </p>
+
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <p>
+          Find a heritage site you know well, perhaps a temple or fort near your
+          home or college, and look at it in images from different years.
+        </p>
+        <ul>
+          <li><strong>In Google Earth Pro:</strong> open <em>View &gt; Historical Imagery</em> and slide back through the years.</li>
+          <li><strong>Without Google Earth Pro:</strong> open Esri's free
+            <a href="https://livingatlas.arcgis.com/wayback/" rel="noopener">World Imagery Wayback</a>
+            in your browser, search for the site, and compare older versions of
+            the imagery side by side.</li>
+        </ul>
+        <p>
+          Notice what has changed around the site. You have just done your first
+          multi-date remote sensing analysis.
+        </p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="index.html">&larr; Home</a>
+      <a href="lessons/01-seeing-from-above.html">Lesson 1: Seeing from above &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

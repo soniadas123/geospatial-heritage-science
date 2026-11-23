@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make an NDVI Image | Geospatial Heritage Science</title>
+  <meta name="description" content="Calculate NDVI from a free Landsat or Sentinel-2 scene in QGIS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path">Lessons</a></li>
+          <li><a href="../index.html#hands-on" aria-current="page">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Hands-on 4 of 6</p>
+      <h1>Make an NDVI image</h1>
+      <p class="lead">
+        Use QGIS's raster calculator to turn two satellite bands into an NDVI
+        image, then style it to look for possible cropmarks.
+      </p>
+      <div class="learn">
+        <h2>You will need</h2>
+        <ul>
+          <li>QGIS and the Landsat bands B4 (red) and B5 (near-infrared) from <a href="qgis-basics.html">Hands-on 2</a>.</li>
+          <li>About one hour.</li>
+        </ul>
+      </div>
+      <p>Related lesson: <a href="../lessons/03-cropmarks.html">3. Cropmarks and vegetation</a>.</p>
+    </section>
+
+    <!-- ===== Clip ===== -->
+    <section>
+      <h2>1. Clip to your study area (recommended)</h2>
+      <p>A whole Landsat scene covers about 185 by 180 km. Working on a small area is much faster.</p>
+      <ol class="steps">
+        <li>Load the B4 and B5 files into QGIS and zoom to your study area.</li>
+        <li>Open <em>Raster &gt; Extraction &gt; Clip Raster by Extent</em>.</li>
+        <li>Choose B4 as the input. For <em>Clipping extent</em>, click the button beside it and choose <em>Use Current Map Canvas Extent</em>.</li>
+        <li>Save the output as <code>B4_clip.tif</code> and run. Repeat for B5, saving <code>B5_clip.tif</code>.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Calculate ===== -->
+    <section>
+      <h2>2. Calculate NDVI</h2>
+      <p>
+        Landsat Collection 2 Level-2 files store reflectance as whole numbers to
+        save space. Each value has to be converted with a scale and offset
+        before NDVI is calculated: <code>reflectance = value &times; 0.0000275 &minus; 0.2</code>.
+      </p>
+      <ol class="steps">
+        <li>Open <em>Raster &gt; Raster Calculator</em>.</li>
+        <li>In the expression box, enter the formula below. Double-click the layer names in the list to insert them, so the names match yours exactly.</li>
+      </ol>
+<pre><code>( ("B5_clip@1" * 0.0000275 - 0.2) - ("B4_clip@1" * 0.0000275 - 0.2) )
+/
+( ("B5_clip@1" * 0.0000275 - 0.2) + ("B4_clip@1" * 0.0000275 - 0.2) )</code></pre>
+      <ol class="steps" start="3">
+        <li>Set the output file to <code>ndvi.tif</code> and click <em>OK</em>.</li>
+      </ol>
+      <p>
+        This is the same NDVI formula from Lesson 3, (NIR &minus; Red) &divide;
+        (NIR + Red), with each band converted to reflectance first.
+      </p>
+    </section>
+
+    <!-- ===== Style ===== -->
+    <section>
+      <h2>3. Style the result</h2>
+      <ol class="steps">
+        <li>Open the properties of the <code>ndvi</code> layer and go to <em>Symbology</em>.</li>
+        <li>Set <em>Render type</em> to <em>Singleband pseudocolor</em>.</li>
+        <li>Choose a red-to-green colour ramp, such as <em>RdYlGn</em>.</li>
+        <li>Set <em>Min</em> to 0 and <em>Max</em> to 0.6 to start, then click <em>Classify</em> and <em>Apply</em>.</li>
+        <li>Narrow the range further to bring out small differences inside a single field, for example 0.3 to 0.5.</li>
+      </ol>
+      <p>
+        Now look for lines, rings or rectangles that cut across modern field
+        boundaries rather than following them. Compare with the false colour
+        image from Hands-on 2.
+      </p>
+    </section>
+
+    <!-- ===== Other satellites ===== -->
+    <section>
+      <h2>Using other satellites</h2>
+      <ul>
+        <li>
+          <strong>Sentinel-2 (Level-2A):</strong> use B08 (NIR) and B04 (red).
+          For images processed since early 2022, subtract the offset of 1000
+          from each band first:
+<pre><code>( ("B08@1" - 1000) - ("B04@1" - 1000) ) / ( ("B08@1" - 1000) + ("B04@1" - 1000) )</code></pre>
+          The scale factor cancels out in the ratio, so it is not needed.
+        </li>
+        <li>
+          <strong>ResourceSat LISS-IV:</strong> use B4 (NIR) and B3 (red).
+          Calculating NDVI directly on the stored values gives an approximate
+          NDVI that is fine for spotting relative differences within a scene:
+<pre><code>("B4@1" - "B3@1") / ("B4@1" + "B3@1")</code></pre>
+        </li>
+        <li>
+          <strong>GeoLibre:</strong> GeoLibre includes a spectral index tool
+          that can calculate NDVI for Sentinel-2 and Landsat images in the
+          browser. See its <a href="https://geolibre.app/features/" rel="noopener">feature list</a>.
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Troubleshooting ===== -->
+    <section>
+      <h2>If something goes wrong</h2>
+      <ul>
+        <li><strong>All values are the same, or zero:</strong> check that you used the band names from the list, including <code>@1</code>.</li>
+        <li><strong>Strange values above 1 or below &minus;1:</strong> edges and nodata areas can produce these. Clip to an area fully inside the image.</li>
+        <li><strong>Patches with very low NDVI over fields:</strong> may be cloud or haze. Check the true colour image of the same date.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Check your result</h2>
+      <ul>
+        <li>Water appears with low or negative values, and dense green crops with high values.</li>
+        <li>Your NDVI image is saved as a GeoTIFF.</li>
+        <li>You have noted any linear or curved patterns, as candidates to compare with other dates and to check on the ground.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Exercise navigation">
+      <a href="qgis-georeference.html">&larr; Hands-on 3: Georeference an old map</a>
+      <a href="qgis-dem.html">Hands-on 5: Explore elevation &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

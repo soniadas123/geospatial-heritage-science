@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QGIS Basics | Geospatial Heritage Science</title>
+  <meta name="description" content="Install QGIS, load a free satellite image and make true and false colour composites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path">Lessons</a></li>
+          <li><a href="../index.html#hands-on" aria-current="page">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Hands-on 2 of 6</p>
+      <h1>QGIS basics</h1>
+      <p class="lead">
+        Install the free GIS program used in the rest of these exercises,
+        download a real satellite image, and display it in true and false colour.
+      </p>
+      <div class="learn">
+        <h2>You will need</h2>
+        <ul>
+          <li>A computer with a few gigabytes of free disk space.</li>
+          <li>A free <a href="https://earthexplorer.usgs.gov/" rel="noopener">USGS EarthExplorer</a> account.</li>
+          <li>About two hours, including download time.</li>
+        </ul>
+      </div>
+      <p>Related lesson: <a href="../lessons/02-reading-imagery.html">2. Reading satellite images</a>.</p>
+    </section>
+
+    <!-- ===== Install ===== -->
+    <section>
+      <h2>1. Install QGIS</h2>
+      <ol class="steps">
+        <li>Go to <a href="https://www.qgis.org/download/" rel="noopener">qgis.org/download</a>.</li>
+        <li>Choose the <strong>Long Term Release (LTR)</strong> for your operating system. It changes less often, so tutorials stay accurate for longer.</li>
+        <li>Install it with the default options, then open QGIS.</li>
+      </ol>
+      <p>A quick tour of the window:</p>
+      <ul>
+        <li><strong>Browser panel</strong> (usually top left): your files and data connections.</li>
+        <li><strong>Layers panel</strong> (usually bottom left): everything loaded in your project. Layers higher in the list draw on top.</li>
+        <li><strong>Map canvas</strong> (the big area): where layers are displayed.</li>
+        <li><strong>Status bar</strong> (bottom): the coordinates under your mouse, the scale, and the project's coordinate reference system.</li>
+      </ul>
+      <p>
+        If a panel is missing, switch it on from <em>View &gt; Panels</em>.
+      </p>
+    </section>
+
+    <!-- ===== Basemap ===== -->
+    <section>
+      <h2>2. Add a reference basemap</h2>
+      <ol class="steps">
+        <li>In the Browser panel, expand <em>XYZ Tiles</em>.</li>
+        <li>Double-click <em>OpenStreetMap</em>. A street map of the world appears.</li>
+        <li>Zoom in to the area you want to study. This helps you find your place when the satellite image loads.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Download ===== -->
+    <section>
+      <h2>3. Download a Landsat image</h2>
+      <ol class="steps">
+        <li>Sign in to <a href="https://earthexplorer.usgs.gov/" rel="noopener">EarthExplorer</a>.</li>
+        <li>In <em>Search Criteria</em>, type a place name and choose it, or draw a small box around your area. Set a date range, for example the last two years.</li>
+        <li>In <em>Data Sets</em>, open <em>Landsat &gt; Landsat Collection 2 Level-2</em> and tick <em>Landsat 8-9 OLI/TIRS C2 L2</em>.</li>
+        <li>In <em>Additional Criteria</em>, set land cloud cover to less than 10%.</li>
+        <li>Click <em>Results</em>. Use the footprint and preview icons to find a clear image of your area, ideally in the dry season.</li>
+        <li>Click the download icon. Download the band files whose names end in <code>_SR_B2.TIF</code>, <code>_SR_B3.TIF</code>, <code>_SR_B4.TIF</code> and <code>_SR_B5.TIF</code>, or download the whole product bundle and unzip it.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Landsat 8 and 9 band</th><th>Light it records</th></tr></thead>
+          <tbody>
+            <tr><td>B2</td><td>Blue</td></tr>
+            <tr><td>B3</td><td>Green</td></tr>
+            <tr><td>B4</td><td>Red</td></tr>
+            <tr><td>B5</td><td>Near-infrared (NIR)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Combine ===== -->
+    <section>
+      <h2>4. Combine the bands into one image</h2>
+      <p>Each band is a separate file. To show them as colour, combine them into one layer:</p>
+      <ol class="steps">
+        <li>Open <em>Raster &gt; Miscellaneous &gt; Build Virtual Raster</em>.</li>
+        <li>Under <em>Input layers</em>, click the <em>&hellip;</em> button, then <em>Add File(s)</em>, and select your B2, B3, B4 and B5 files.</li>
+        <li>Make sure they are listed in the order B2, B3, B4, B5.</li>
+        <li>Tick <strong>Place each input file into a separate band</strong>. This is the step most people miss.</li>
+        <li>Click <em>Run</em>. A new layer called <em>Virtual</em> appears.</li>
+      </ol>
+      <p>
+        In the new layer, band 1 is blue, band 2 is green, band 3 is red and
+        band 4 is near-infrared.
+      </p>
+    </section>
+
+    <!-- ===== Display ===== -->
+    <section>
+      <h2>5. Show true colour and false colour</h2>
+      <ol class="steps">
+        <li>Right-click the <em>Virtual</em> layer and choose <em>Properties</em>, then the <em>Symbology</em> tab.</li>
+        <li>Set <em>Render type</em> to <em>Multiband color</em>.</li>
+        <li>For <strong>true colour</strong>: Red band = Band 3, Green band = Band 2, Blue band = Band 1.</li>
+        <li>Open <em>Min / Max Value Settings</em>, choose <em>Cumulative count cut</em> (2% to 98%), and click <em>Apply</em>. This stretches the colours so the image is not too dark.</li>
+        <li>Now try <strong>false colour</strong>: Red band = Band 4, Green band = Band 3, Blue band = Band 2. Click <em>Apply</em>. Vegetation turns red.</li>
+        <li>Zoom in to your study area. Switch between the two and note what stands out more in false colour.</li>
+      </ol>
+      <p>
+        Save your project with <em>Project &gt; Save As</em> in the same folder as your data.
+      </p>
+    </section>
+
+    <!-- ===== Other data ===== -->
+    <section>
+      <h2>Using other satellites</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>True colour (R, G, B)</th><th>False colour (R, G, B)</th></tr></thead>
+          <tbody>
+            <tr><td>Landsat 8 and 9</td><td>B4, B3, B2</td><td>B5, B4, B3</td></tr>
+            <tr><td>Sentinel-2</td><td>B04, B03, B02</td><td>B08, B04, B03</td></tr>
+            <tr><td>ResourceSat LISS-IV</td><td>Not possible (no blue band)</td><td>B4, B3, B2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Band numbers are those of the original files. After building a virtual
+        raster, use the new band positions instead, in the order you added them.
+      </p>
+    </section>
+
+    <!-- ===== Troubleshooting ===== -->
+    <section>
+      <h2>If something goes wrong</h2>
+      <ul>
+        <li><strong>The image is completely black or white:</strong> set the <em>Cumulative count cut</em> stretch again (step 5.4).</li>
+        <li><strong>The colours look strange in true colour:</strong> check the band order in the virtual raster.</li>
+        <li><strong>The image is in the wrong place:</strong> QGIS usually reprojects on the fly. Check the CRS shown in the bottom right corner.</li>
+        <li><strong>QGIS is slow:</strong> a whole Landsat scene is large. Zoom to a small area, or clip it with <em>Raster &gt; Extraction &gt; Clip Raster by Extent</em>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Check your result</h2>
+      <ul>
+        <li>You have a saved QGIS project with a Landsat image of your area.</li>
+        <li>You can switch the image between true colour and false colour.</li>
+        <li>You can name at least two features that are clearer in false colour.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Exercise navigation">
+      <a href="globe-viewers.html">&larr; Hands-on 1: Google Earth Pro or GeoLibre</a>
+      <a href="qgis-georeference.html">Hands-on 3: Georeference an old map &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

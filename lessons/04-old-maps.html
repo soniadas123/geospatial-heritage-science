@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Old Maps as Evidence | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 4: using historical maps and travellers' accounts as data, and lining them up with modern images through georeferencing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 4 of 9</p>
+      <h1>Old maps as evidence</h1>
+      <p class="lead">
+        A two-hundred-year-old survey map shows a landscape before roads,
+        railways and cities reshaped it. Lined up with a modern image, it
+        becomes one of the most powerful tools in this whole field.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>Which kinds of historical records hold spatial information.</li>
+          <li>What georeferencing is, and how control points work.</li>
+          <li>How to judge which parts of an old map you can trust.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Sources ===== -->
+    <section>
+      <h2>Records that hold "where" information</h2>
+      <p>
+        Many historical sources describe places, distances and directions.
+        Some draw them. For Indian sites, the most useful include:
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Colonial survey maps</h3>
+          <p>Late eighteenth and nineteenth century surveys, often drawn when forts, moats and tanks were still standing.</p>
+        </div>
+        <div class="card">
+          <h3>Archaeological reports</h3>
+          <p>Early survey reports and annual reports often include site plans and sketches with measured distances.</p>
+        </div>
+        <div class="card">
+          <h3>Gazetteers</h3>
+          <p>District gazetteers list "places of interest", sometimes with coordinates or directions from the nearest town.</p>
+        </div>
+        <div class="card">
+          <h3>Travellers' accounts</h3>
+          <p>From ancient pilgrims to colonial officers, travellers recorded routes, distances and the shapes of cities.</p>
+        </div>
+        <div class="card">
+          <h3>Topographic sheets</h3>
+          <p>Survey of India maps record roads, tanks, embankments and village boundaries at fixed scales.</p>
+        </div>
+        <div class="card">
+          <h3>Inscriptions and land records</h3>
+          <p>Grants and boundaries named in inscriptions can sometimes be matched to features in today's landscape.</p>
+        </div>
+      </div>
+      <p>
+        Many older maps and reports that are out of copyright can be read for free
+        on sites such as the <a href="https://archive.org/" rel="noopener">Internet Archive</a>
+        and the <a href="https://www.davidrumsey.com/" rel="noopener">David Rumsey Map Collection</a>.
+        Modern Open Series topographic maps are available from the
+        <a href="https://onlinemaps.surveyofindia.gov.in/" rel="noopener">Survey of India</a>.
+        Always check the licence or permissions before you reuse a map image
+        in your own publication.
+      </p>
+    </section>
+
+    <!-- ===== Georeferencing ===== -->
+    <section>
+      <h2>Georeferencing: pinning an old map to the Earth</h2>
+      <p>
+        A scanned map is just a picture. It has no idea where it is on Earth.
+        <strong>Georeferencing</strong> gives it real coordinates, so that it
+        can sit in a GIS on top of satellite images and other layers.
+      </p>
+      <p>The basic process is the same in every GIS program:</p>
+      <ol>
+        <li>Find places that appear on both the old map and a modern image: a temple, a fort corner, a road junction that has not moved.</li>
+        <li>Click each place on the old map, then click the same place on the modern image. Each pair is a <strong>ground control point</strong> (GCP).</li>
+        <li>The software stretches and bends the old map so that all the control points line up as closely as possible.</li>
+        <li>Check the result by switching the old map on and off over the modern image.</li>
+      </ol>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 300" role="img" aria-labelledby="l4-title l4-desc">
+          <title id="l4-title">How georeferencing works</title>
+          <desc id="l4-desc">On the left, an old, slightly skewed map with a temple, a fort corner and a crossroads. On the right, a modern image with the same three places. Lines connect each pair; these pairs are ground control points.</desc>
+
+          <text x="150" y="24" text-anchor="middle" font-size="15" class="fill-text">Old map (no coordinates)</text>
+          <text x="490" y="24" text-anchor="middle" font-size="15" class="fill-text">Modern image (with coordinates)</text>
+
+          <!-- old map: skewed paper -->
+          <polygon points="40,50 270,40 285,250 30,265" class="fill-ground" />
+          <polygon points="40,50 270,40 285,250 30,265" fill="none" class="stroke" stroke-width="1.5" />
+          <!-- fort outline on old map, hand drawn -->
+          <path d="M80,90 Q160,70 230,95 Q250,170 225,220 Q150,240 75,215 Q60,150 80,90 Z" fill="none" class="stroke-accent" stroke-width="2" stroke-dasharray="6 4" />
+
+          <!-- modern image -->
+          <rect x="360" y="40" width="260" height="225" rx="4" class="fill-try" opacity="0.18" />
+          <rect x="360" y="40" width="260" height="225" rx="4" fill="none" class="stroke" stroke-width="1.5" />
+          <!-- modern roads -->
+          <line x1="360" y1="150" x2="620" y2="160" class="stroke" stroke-width="2" opacity="0.5" />
+          <line x1="500" y1="40" x2="490" y2="265" class="stroke" stroke-width="2" opacity="0.5" />
+
+          <!-- GCP 1: temple -->
+          <circle cx="120" cy="140" r="7" class="fill-accent" />
+          <circle cx="430" cy="110" r="7" class="fill-accent" />
+          <line x1="127" y1="140" x2="423" y2="110" class="stroke-try" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="120" y="128" text-anchor="middle" font-size="12" class="fill-text">temple</text>
+
+          <!-- GCP 2: fort corner -->
+          <circle cx="225" cy="220" r="7" class="fill-accent" />
+          <circle cx="565" cy="230" r="7" class="fill-accent" />
+          <line x1="232" y1="220" x2="558" y2="230" class="stroke-try" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="225" y="244" text-anchor="middle" font-size="12" class="fill-text">fort corner</text>
+
+          <!-- GCP 3: crossroads -->
+          <circle cx="185" cy="160" r="7" class="fill-accent" />
+          <circle cx="495" cy="155" r="7" class="fill-accent" />
+          <line x1="192" y1="160" x2="488" y2="155" class="stroke-try" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="185" y="185" text-anchor="middle" font-size="12" class="fill-text">crossroads</text>
+
+          <text x="320" y="290" text-anchor="middle" font-size="13" class="fill-muted">each matching pair is a ground control point (GCP)</text>
+        </svg>
+        <figcaption>
+          Ground control points tie places on the old map to the same places on
+          a modern image. With enough well-spread points, the software can
+          reshape the old map to fit.
+        </figcaption>
+      </figure>
+
+      <h3>A few terms you will meet</h3>
+      <ul>
+        <li><strong>Transformation:</strong> the rule used to reshape the map. A simple one (often called "linear" or "first order polynomial") only shifts, rotates and scales. More flexible ones (second order polynomial, thin plate spline) can bend the map, but need more control points and can distort it badly if a point is wrong.</li>
+        <li><strong>Residual or RMS error:</strong> how far each control point is from where the software placed it. Small is good, but a low number does not prove the map is right everywhere.</li>
+        <li><strong>Coordinate reference system (CRS):</strong> the coordinate system the result is placed in. Use the same one as your other layers.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Trust ===== -->
+    <section>
+      <h2>Not every part of an old map is equally accurate</h2>
+      <p>
+        Older surveyors used different methods for different features. Major
+        landmarks were often fixed carefully, sometimes by triangulation. Less
+        important things, such as village houses, small roads or tank outlines,
+        were often sketched or estimated by pacing. The errors can range from a
+        few metres to far more.
+      </p>
+      <p>
+        So before you start, ask: what did this surveyor care about? A military
+        survey will be careful with fort walls and gates. A revenue survey will
+        be careful with field and village boundaries. Pick your control points
+        from the features the map maker measured most carefully.
+      </p>
+      <p>
+        Written records need the same care. Place names change spelling over
+        time, two villages may share a name, and coordinates given only to
+        degrees and minutes can be off by a kilometre or two. Cross-check every
+        location against more than one source.
+      </p>
+    </section>
+
+    <!-- ===== Field ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          The best results come from using only well-surveyed points, such as
+          temples, fort corners and other solid structures, and deliberately
+          ignoring roads, tanks and settlements that the map maker probably drew
+          by eye. Including those weaker points tends to pull the whole map
+          out of shape.
+        </p>
+        <p>
+          Rivers are a common trap. They look like obvious landmarks, but many
+          rivers, especially on the plains, have shifted their channels over
+          two centuries. A river bank is rarely a safe control point.
+        </p>
+        <p>
+          The reward is worth the effort. A georeferenced survey map can show the
+          full circuit of a fort wall when only scattered pieces survive today,
+          and it can identify the exact land parcels that once lay inside it.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <ol>
+          <li>Search the <a href="https://archive.org/" rel="noopener">Internet Archive</a> or the <a href="https://www.davidrumsey.com/" rel="noopener">David Rumsey Map Collection</a> for an old plan of an Indian town or fort.</li>
+          <li>Open a modern image of the same place in Google Earth Pro, GeoLibre or World Imagery Wayback.</li>
+          <li>Without any software, list five features you can find on both. For each, note whether the old surveyor probably measured it carefully or sketched it.</li>
+          <li>Keep your best three or four: they are your future control points.</li>
+        </ol>
+        <p>
+          In the <a href="../hands-on/qgis-georeference.html">georeferencing exercise</a>
+          you will use QGIS to pin the map in place.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Clustering control points.</strong> Spread them across the whole map, especially near the corners, not all in the middle.</li>
+        <li><strong>Using too complex a transformation.</strong> Start simple. Only add bends if the simple fit is clearly wrong and you have plenty of good points.</li>
+        <li><strong>Trusting the error number.</strong> A low RMS error with four points can still hide a badly placed map. Always check visually.</li>
+        <li><strong>Assuming the map is complete.</strong> Map makers left out what did not interest them. A blank space does not mean nothing was there.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="03-cropmarks.html">&larr; Lesson 3: Cropmarks and vegetation</a>
+      <a href="05-old-satellite-images.html">Lesson 5: Old satellite photographs &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

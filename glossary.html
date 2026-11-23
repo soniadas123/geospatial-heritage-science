@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary | Geospatial Heritage Science</title>
+  <meta name="description" content="Plain-language explanations of remote sensing and GIS terms used on this site.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="start-here.html">Start here</a></li>
+          <li><a href="index.html#path">Lessons</a></li>
+          <li><a href="index.html#hands-on">Hands-on</a></li>
+          <li><a href="data-sources.html">Data sources</a></li>
+          <li><a href="glossary.html" aria-current="page">Glossary</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Glossary</p>
+      <h1>Words, explained simply</h1>
+      <p class="lead">
+        Every technical term used on this site, in plain language. The lesson
+        where each idea is explained most fully is given in brackets.
+      </p>
+    </section>
+
+    <section>
+      <dl class="glossary">
+        <dt id="amasr">AMASR Act</dt>
+        <dd>The Ancient Monuments and Archaeological Sites and Remains Act, India's main law for protecting monuments. It sets a 100 m prohibited area and a further 200 m regulated area around centrally protected monuments. (Lesson 9)</dd>
+
+        <dt id="anaglyph">Anaglyph</dt>
+        <dd>A stereo image printed in red and cyan. Seen through red-cyan glasses, the landscape appears three-dimensional. (Lesson 6)</dd>
+
+        <dt id="attribute-table">Attribute table</dt>
+        <dd>The spreadsheet-like table attached to a vector layer, with one row per feature: its name, type, source, condition and so on. (Lesson 8)</dd>
+
+        <dt id="band">Band</dt>
+        <dd>One layer of a satellite image, recording one range of light, such as red or near-infrared. (Lesson 2)</dd>
+
+        <dt id="buffer-zone">Buffer zone</dt>
+        <dd>The area around a World Heritage property where development is controlled, to protect the property's setting. (Lesson 9)</dd>
+
+        <dt id="cartosat">Cartosat-1</dt>
+        <dd>An Indian satellite that took stereo pairs of images, used to make elevation models such as CartoDEM. (Lesson 6)</dd>
+
+        <dt id="contour">Contour</dt>
+        <dd>A line joining points of equal height. Closed loops of contours often mark mounds or hills. (Lesson 6)</dd>
+
+        <dt id="corona">CORONA</dt>
+        <dd>A United States spy satellite programme (1960 to 1972) that photographed the world on film. The photographs were declassified in 1995 and are now public. (Lesson 5)</dd>
+
+        <dt id="core-zone">Core zone</dt>
+        <dd>The area inscribed as a World Heritage property itself. (Lesson 9)</dd>
+
+        <dt id="crs">Coordinate reference system (CRS)</dt>
+        <dd>The system that defines how coordinates relate to places on Earth, for example latitude and longitude (EPSG:4326) or a UTM zone in metres. Layers in different systems may not line up until one is converted. (Lesson 4)</dd>
+
+        <dt id="cropmark">Cropmark</dt>
+        <dd>A difference in how crops grow, caused by something buried below. A <strong>positive cropmark</strong> (taller, greener plants) often lies over a ditch or pit; a <strong>negative cropmark</strong> (shorter, paler plants) over a wall or road. (Lesson 3)</dd>
+
+        <dt id="csv">CSV</dt>
+        <dd>"Comma-separated values": a simple text format for tables, which any spreadsheet can save and QGIS can turn into points. (Lesson 8)</dd>
+
+        <dt id="dem">DEM (digital elevation model)</dt>
+        <dd>A raster where each pixel holds a height instead of a colour. (Lesson 6)</dd>
+
+        <dt id="dsm">DSM and DTM</dt>
+        <dd>A digital surface model includes trees and buildings; a digital terrain model shows the bare ground. (Lesson 6)</dd>
+
+        <dt id="false-call">False call</dt>
+        <dd>Something that looks archaeological on an image but turns out not to be, such as a modern pipe or a natural soil change. (Lesson 7)</dd>
+
+        <dt id="fcc">False colour composite (FCC)</dt>
+        <dd>An image displayed with near-infrared shown as red, red as green and green as blue. Healthy vegetation appears bright red. (Lesson 2)</dd>
+
+        <dt id="gcp">Ground control point (GCP)</dt>
+        <dd>A place you can identify on both an old map (or unreferenced image) and a modern image. Several of them are used to georeference the old map. (Lesson 4)</dd>
+
+        <dt id="geopackage">GeoPackage</dt>
+        <dd>An open file format (.gpkg) that can hold many vector and raster layers in a single file. A good default in QGIS. (Lesson 8)</dd>
+
+        <dt id="georeferencing">Georeferencing</dt>
+        <dd>Giving a scanned map or photograph real-world coordinates so it lines up with other layers in a GIS. (Lesson 4)</dd>
+
+        <dt id="gis">GIS (geographic information system)</dt>
+        <dd>Software that stores information together with its location, so that different sources can be layered and compared. (Start here)</dd>
+
+        <dt id="gps">GPS</dt>
+        <dd>A satellite navigation system that tells a receiver or phone where it is, usually within a few metres. (Lesson 7)</dd>
+
+        <dt id="gpx-kml">GPX and KML</dt>
+        <dd>Common file formats for points, lines and areas. GPX is widely used by GPS devices; KML by Google Earth and many other programs. (Lessons 7 and 8)</dd>
+
+        <dt id="ground-truthing">Ground truthing</dt>
+        <dd>Visiting a place to check what an image or map seems to show. (Lesson 7)</dd>
+
+        <dt id="hillshade">Hillshade</dt>
+        <dd>A view of an elevation model lit from one side, as if by a low sun, so that slopes cast shadows. (Lesson 6)</dd>
+
+        <dt id="interpretation-keys">Interpretation keys</dt>
+        <dd>The clues used to read an image: tone and colour, shape, size, pattern, texture, shadow, association and site. (Lesson 2)</dd>
+
+        <dt id="landsat">Landsat</dt>
+        <dd>A series of United States satellites imaging the Earth since 1972, freely available, with 30 m detail in most bands. (Lesson 2)</dd>
+
+        <dt id="lidar">LiDAR</dt>
+        <dd>Laser scanning from aircraft or drones. Some pulses reach the ground through vegetation, giving very detailed terrain models. (Lesson 6)</dd>
+
+        <dt id="liss">LISS-IV and ResourceSat</dt>
+        <dd>ResourceSat is an Indian satellite series. Its LISS-IV sensor records green, red and near-infrared bands with about 5.8 m detail. (Lesson 2)</dd>
+
+        <dt id="metadata">Metadata</dt>
+        <dd>Information about data: what a layer is, where it came from, who made it and when. (Lesson 8)</dd>
+
+        <dt id="multispectral">Multispectral</dt>
+        <dd>Recording several bands of light at once, usually including some our eyes cannot see. (Lesson 2)</dd>
+
+        <dt id="ndvi">NDVI</dt>
+        <dd>Normalised Difference Vegetation Index: (NIR &minus; Red) &divide; (NIR + Red). Higher values mean healthier, denser vegetation. (Lesson 3)</dd>
+
+        <dt id="nir">Near-infrared (NIR)</dt>
+        <dd>Light just beyond what our eyes can see. Healthy plants reflect it strongly. (Lesson 2)</dd>
+
+        <dt id="palimpsest">Palimpsest</dt>
+        <dd>A page written over many times with older writing still showing through. Used to describe landscapes that keep traces of earlier periods. (Lesson 1)</dd>
+
+        <dt id="panchromatic">Panchromatic</dt>
+        <dd>A single black-and-white band covering a wide range of visible light, often sharper than colour bands. (Lesson 5)</dd>
+
+        <dt id="parchmark">Parchmark, soil mark, damp mark, shadow mark</dt>
+        <dd>Other signs of buried features: grass drying over walls, soil colour changes in ploughed fields, damp patches after rain, and shadows cast by low banks. (Lesson 3)</dd>
+
+        <dt id="photogrammetry">Photogrammetry</dt>
+        <dd>Measuring shapes and heights from overlapping photographs or satellite images. (Lesson 6)</dd>
+
+        <dt id="pixel">Pixel</dt>
+        <dd>One small square of a raster image, holding one value. (Lesson 2)</dd>
+
+        <dt id="raster">Raster</dt>
+        <dd>Data stored as a grid of pixels, such as satellite images, scanned maps and elevation models. (Lesson 8)</dd>
+
+        <dt id="remote-sensing">Remote sensing</dt>
+        <dd>Studying the Earth's surface from a distance, using images from satellites, aircraft or drones. (Start here)</dd>
+
+        <dt id="resolution">Resolution</dt>
+        <dd><strong>Spatial:</strong> the ground size of one pixel. <strong>Spectral:</strong> how many bands, and how narrow. <strong>Temporal:</strong> how often a place is imaged. (Lesson 2)</dd>
+
+        <dt id="rms">RMS error (residual)</dt>
+        <dd>A measure of how well control points fit after georeferencing. Smaller is better, but it does not guarantee the whole map is correct. (Lesson 4)</dd>
+
+        <dt id="sentinel-2">Sentinel-2</dt>
+        <dd>A pair of European satellites imaging the Earth every few days since 2015, freely available, with 10 m detail in the visible and near-infrared bands. (Lesson 2)</dd>
+
+        <dt id="spectral-signature">Spectral signature</dt>
+        <dd>The pattern of how much light a surface reflects in each band. Plants, soil and water each have a typical signature. (Lesson 2)</dd>
+
+        <dt id="srtm">SRTM</dt>
+        <dd>The Shuttle Radar Topography Mission (2000), which produced a near-global elevation model, freely available at about 30 m. (Lesson 6)</dd>
+
+        <dt id="stereo-pair">Stereo pair</dt>
+        <dd>Two images of the same place from slightly different angles, from which height can be measured. (Lesson 6)</dd>
+
+        <dt id="synoptic-view">Synoptic view</dt>
+        <dd>Seeing a large area all at once, as from an aircraft or satellite. (Lesson 1)</dd>
+
+        <dt id="transformation">Transformation</dt>
+        <dd>The mathematical rule used in georeferencing to shift, rotate, scale or bend an old map so it fits. (Lesson 4)</dd>
+
+        <dt id="true-colour">True colour</dt>
+        <dd>An image displayed with red, green and blue bands in their natural places, so it looks like a photograph. (Lesson 2)</dd>
+
+        <dt id="utm">UTM</dt>
+        <dd>Universal Transverse Mercator: a set of map zones with coordinates in metres. India spans zones 42N to 47N. (Hands-on: elevation)</dd>
+
+        <dt id="vector">Vector</dt>
+        <dd>Data stored as points, lines and polygons defined by coordinates. (Lesson 8)</dd>
+
+        <dt id="waypoint">Waypoint and track</dt>
+        <dd>A waypoint is a single saved GPS location; a track is the path recorded as you walk. (Lesson 7)</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

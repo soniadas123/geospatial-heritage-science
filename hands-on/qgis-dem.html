@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Elevation | Geospatial Heritage Science</title>
+  <meta name="description" content="Load a free elevation model in QGIS, make a hillshade, contours and a profile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path">Lessons</a></li>
+          <li><a href="../index.html#hands-on" aria-current="page">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Hands-on 5 of 6</p>
+      <h1>Explore elevation</h1>
+      <p class="lead">
+        Download a free elevation model, then use QGIS to make a hillshade,
+        contours and a height profile across a feature.
+      </p>
+      <div class="learn">
+        <h2>You will need</h2>
+        <ul>
+          <li>QGIS (version 3.26 or newer for the profile tool).</li>
+          <li>A free <a href="https://earthexplorer.usgs.gov/" rel="noopener">USGS EarthExplorer</a> account.</li>
+          <li>About one and a half hours.</li>
+        </ul>
+      </div>
+      <p>Related lesson: <a href="../lessons/06-elevation.html">6. Height and terrain</a>.</p>
+    </section>
+
+    <!-- ===== Download ===== -->
+    <section>
+      <h2>1. Download an elevation model</h2>
+      <ol class="steps">
+        <li>In EarthExplorer, find your area in <em>Search Criteria</em>.</li>
+        <li>In <em>Data Sets</em>, open <em>Digital Elevation &gt; SRTM</em> and tick <em>SRTM 1 Arc-Second Global</em>.</li>
+        <li>In <em>Results</em>, download the tile covering your area in GeoTIFF format.</li>
+      </ol>
+      <p>
+        Alternatives: CartoDEM for India from <a href="https://bhuvan.nrsc.gov.in/" rel="noopener">Bhuvan</a>,
+        or Copernicus DEM from <a href="https://portal.opentopography.org/" rel="noopener">OpenTopography</a>.
+        All are about 30 m, so this exercise works best on large features: hill
+        forts, big settlement mounds, ridges and river terraces.
+      </p>
+    </section>
+
+    <!-- ===== Prepare ===== -->
+    <section>
+      <h2>2. Clip and reproject</h2>
+      <p>
+        The downloaded file uses latitude and longitude in degrees, but heights
+        are in metres. Tools like hillshade work best when both are in metres,
+        so convert it to a UTM zone.
+      </p>
+      <ol class="steps">
+        <li>Load the DEM and zoom to your study area.</li>
+        <li>Clip it with <em>Raster &gt; Extraction &gt; Clip Raster by Extent</em> and <em>Use Current Map Canvas Extent</em>. Save as <code>dem_clip.tif</code>.</li>
+        <li>Open <em>Raster &gt; Projections &gt; Warp (Reproject)</em>. Choose <code>dem_clip</code> as the input.</li>
+        <li>For <em>Target CRS</em>, choose the UTM zone for your area: for example <code>EPSG:32643</code> (WGS 84 / UTM zone 43N, about 72&deg;E to 78&deg;E) or <code>EPSG:32644</code> (zone 44N, about 78&deg;E to 84&deg;E). India spans zones 42N to 47N.</li>
+        <li>Set <em>Resampling method</em> to <em>Bilinear</em>, save as <code>dem_utm.tif</code>, and run.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Stretch ===== -->
+    <section>
+      <h2>3. Stretch the colours</h2>
+      <ol class="steps">
+        <li>Open the properties of <code>dem_utm</code> and go to <em>Symbology</em>.</li>
+        <li>Choose <em>Singleband pseudocolor</em> and a colour ramp you like.</li>
+        <li>Hover over the map to read heights in your area. Set <em>Min</em> and <em>Max</em> to just a few metres below and above the land around your feature, then click <em>Classify</em> and <em>Apply</em>.</li>
+      </ol>
+      <p>Small rises that were invisible before should now stand out.</p>
+    </section>
+
+    <!-- ===== Hillshade ===== -->
+    <section>
+      <h2>4. Make a hillshade</h2>
+      <ol class="steps">
+        <li>Open <em>Raster &gt; Analysis &gt; Hillshade</em>, with <code>dem_utm</code> as the input.</li>
+        <li>Leave the Z factor at 1. Set <em>Azimuth</em> (light direction) to 315 and <em>Vertical angle</em> to 45. Run.</li>
+        <li>Run it again with a different azimuth, such as 45 or 135. Features running parallel to the light are only visible when the light comes from another side.</li>
+        <li>For a combined view, put the coloured DEM above the hillshade and set its <em>Blending mode</em> (in Symbology, under Layer Rendering) to <em>Multiply</em>.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Contours ===== -->
+    <section>
+      <h2>5. Draw contours</h2>
+      <ol class="steps">
+        <li>Open <em>Raster &gt; Extraction &gt; Contour</em>, with <code>dem_utm</code> as the input.</li>
+        <li>Set <em>Interval between contour lines</em> to 2 or 5 metres, and keep the attribute name <code>ELEV</code>.</li>
+        <li>Run, then look for small closed loops: possible mounds.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Profile ===== -->
+    <section>
+      <h2>6. Draw a height profile</h2>
+      <ol class="steps">
+        <li>Open the properties of <code>dem_utm</code>, go to the <em>Elevation</em> tab, and tick <em>Represents Elevation Surface</em>. Click <em>OK</em>.</li>
+        <li>Open <em>View &gt; Elevation Profile</em>.</li>
+        <li>In the profile panel, click the <em>Capture Curve</em> tool and draw a line across your feature on the map. Right-click to finish.</li>
+        <li>Make sure <code>dem_utm</code> is ticked in the profile panel's layer list.</li>
+        <li>Read off how high the feature rises above its surroundings and how steep its sides are.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Troubleshooting ===== -->
+    <section>
+      <h2>If something goes wrong</h2>
+      <ul>
+        <li><strong>The hillshade looks flat or extremely exaggerated:</strong> the DEM is probably still in degrees. Reproject it to UTM (step 2).</li>
+        <li><strong>Stripes or holes:</strong> some DEM tiles have voids. Try another source, such as Copernicus DEM.</li>
+        <li><strong>A "mound" is actually a grove of trees:</strong> most free DEMs include trees and buildings. Check a satellite image of the same spot.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Check your result</h2>
+      <ul>
+        <li>You have a stretched DEM, a hillshade and a contour layer of your area.</li>
+        <li>You have a height profile across at least one feature, with its approximate height noted.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Exercise navigation">
+      <a href="qgis-ndvi.html">&larr; Hands-on 4: Make an NDVI image</a>
+      <a href="python-next-step.html">Hands-on 6: Next step, Python &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

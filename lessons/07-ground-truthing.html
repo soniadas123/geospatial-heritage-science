@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checking on the Ground | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 7: ground truthing - planning a field visit, using GPS, recording what you find, and accepting false calls.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 7 of 9</p>
+      <h1>Checking on the ground</h1>
+      <p class="lead">
+        Everything you spot from above is a question. Ground truthing is how
+        you find the answer: going to the place and looking.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>How to prepare a field visit from your desk work.</li>
+          <li>How to use GPS to find and record locations.</li>
+          <li>What to record, and how to deal with false calls.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Cycle ===== -->
+    <section>
+      <h2>The desk-to-field cycle</h2>
+      <p>
+        Remote sensing and fieldwork are not separate stages. They feed each
+        other in a loop, and each trip makes your next round of image reading
+        sharper.
+      </p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 300" role="img" aria-labelledby="l7-title l7-desc">
+          <title id="l7-title">The desk-to-field cycle</title>
+          <desc id="l7-desc">A loop of four steps: study images and maps, list candidate locations with coordinates, visit and record on the ground, then update the map and records, which leads back to studying images.</desc>
+
+          <!-- boxes -->
+          <rect x="220" y="20" width="200" height="54" rx="10" class="fill-try" opacity="0.2" />
+          <rect x="220" y="20" width="200" height="54" rx="10" fill="none" class="stroke-try" stroke-width="2" />
+          <text x="320" y="44" text-anchor="middle" font-size="14" class="fill-text">1. Study images</text>
+          <text x="320" y="62" text-anchor="middle" font-size="12" class="fill-muted">and old maps</text>
+
+          <rect x="430" y="122" width="200" height="54" rx="10" class="fill-try" opacity="0.2" />
+          <rect x="430" y="122" width="200" height="54" rx="10" fill="none" class="stroke-try" stroke-width="2" />
+          <text x="530" y="146" text-anchor="middle" font-size="14" class="fill-text">2. List candidates</text>
+          <text x="530" y="164" text-anchor="middle" font-size="12" class="fill-muted">with coordinates</text>
+
+          <rect x="220" y="226" width="200" height="54" rx="10" class="fill-field" opacity="0.2" />
+          <rect x="220" y="226" width="200" height="54" rx="10" fill="none" class="stroke" stroke-width="2" />
+          <text x="320" y="250" text-anchor="middle" font-size="14" class="fill-text">3. Visit and record</text>
+          <text x="320" y="268" text-anchor="middle" font-size="12" class="fill-muted">GPS, photos, notes</text>
+
+          <rect x="10" y="122" width="200" height="54" rx="10" class="fill-accent" opacity="0.15" />
+          <rect x="10" y="122" width="200" height="54" rx="10" fill="none" class="stroke-accent" stroke-width="2" />
+          <text x="110" y="146" text-anchor="middle" font-size="14" class="fill-text">4. Update the map</text>
+          <text x="110" y="164" text-anchor="middle" font-size="12" class="fill-muted">confirmed or false call</text>
+
+          <!-- arrows -->
+          <g class="stroke" stroke-width="2" fill="none">
+            <path d="M420,50 Q520,60 530,116" />
+            <path d="M530,182 Q520,248 426,252" />
+            <path d="M214,252 Q120,248 110,182" />
+            <path d="M110,116 Q120,60 214,48" />
+          </g>
+          <g class="fill-text">
+            <polygon points="530,120 524,108 536,108" />
+            <polygon points="422,252 434,246 434,258" />
+            <polygon points="110,178 104,190 116,190" />
+            <polygon points="218,48 206,42 206,54" />
+          </g>
+        </svg>
+        <figcaption>
+          Each field visit confirms some features, rules others out, and teaches
+          you to read the next set of images better.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Prepare ===== -->
+    <section>
+      <h2>Before you go</h2>
+      <ul>
+        <li><strong>Make a list of targets.</strong> Give each candidate an ID, its coordinates, what you think it is, and why (which image, which map).</li>
+        <li><strong>Prepare printed maps.</strong> Phones die and networks fail. Print each target on a recent satellite image with its ID.</li>
+        <li><strong>Load the points onto your GPS or phone.</strong> Export them as GPX or KML so you can navigate to each one.</li>
+        <li><strong>Ask permission.</strong> Fields belong to someone. Protected monuments are managed by the Archaeological Survey of India or the state archaeology department. Speak to landowners, and, where appropriate, the village panchayat or site authorities.</li>
+        <li><strong>Plan the season.</strong> Standing crops can hide everything. The best time is often just after harvest.</li>
+        <li><strong>Go with someone.</strong> Tell people where you are going, carry water, and respect local customs.</li>
+      </ul>
+    </section>
+
+    <!-- ===== GPS ===== -->
+    <section>
+      <h2>Using GPS</h2>
+      <p>
+        A handheld GPS or a smartphone can tell you where you are, usually to
+        within a few metres in open ground. Accuracy drops under trees, near
+        tall buildings and in narrow valleys.
+      </p>
+      <ul>
+        <li><strong>Waypoint:</strong> a single saved location, such as a mound, a temple or a piece of wall.</li>
+        <li><strong>Track:</strong> a line recording the path you walked, useful for tracing the edge of a feature such as a bank or ditch.</li>
+      </ul>
+      <p>
+        Free apps such as <a href="https://qfield.org/" rel="noopener">QField</a>
+        work with QGIS: you can take your layers into the field on a phone and
+        record points with notes and photos attached. Whatever you use, write
+        each waypoint's ID in a notebook too.
+      </p>
+    </section>
+
+    <!-- ===== Record ===== -->
+    <section>
+      <h2>What to record at each location</h2>
+      <div class="grid">
+        <div class="card"><h3>Where</h3><p>Waypoint ID, coordinates, and the GPS accuracy shown at that moment.</p></div>
+        <div class="card"><h3>What</h3><p>What you see: wall, mound, ditch, scatter of bricks, sculpture, or nothing at all.</p></div>
+        <div class="card"><h3>Condition</h3><p>Intact, damaged, overgrown, encroached, being quarried or used for something else.</p></div>
+        <div class="card"><h3>Land use</h3><p>Crops, fallow, grazing, houses, roads. Land use explains why a mark appears or disappears.</p></div>
+        <div class="card"><h3>Photographs</h3><p>Wide shots for context and close shots with a scale. Note the direction you were facing.</p></div>
+        <div class="card"><h3>Local knowledge</h3><p>Local names, stories and memories of what used to stand there. Note who told you, with permission.</p></div>
+      </div>
+      <p>
+        Record "nothing found" as carefully as a discovery. A well-documented
+        false call saves the next person a wasted trip.
+      </p>
+    </section>
+
+    <!-- ===== Field ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          When locations are prepared carefully from imagery and old maps,
+          fieldwork can confirm them remarkably closely: walking to a GPS
+          point and finding the overgrown remains of a wall exactly where the
+          images suggested it would be.
+        </p>
+        <p>
+          But the opposite happens too. Patterns that look promising on screen
+          regularly turn out to be neglected modern buildings or natural rock
+          formations. Rough, patchy textures on imagery often lead to structures
+          in poor condition, so even a "false call" can say something useful
+          about a site.
+        </p>
+        <p>
+          Old sketches and lists of temples are rarely drawn to scale, and
+          ruins can be hidden among houses. Local residents are often the
+          quickest way to find them, and they frequently know names and
+          histories that appear in no report.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <p>A practice run on your own campus or neighbourhood:</p>
+        <ol>
+          <li>On a satellite image, pick three features you can reach easily: a building corner, a tree, a gate.</li>
+          <li>Note their coordinates from Google Earth Pro or GeoLibre.</li>
+          <li>Walk to each one with a GPS app on your phone and save a waypoint there.</li>
+          <li>Back at your computer, compare your waypoints with the image. How far off were they?</li>
+        </ol>
+        <p>
+          This is exactly how workshops for beginners often start, and it gives
+          you a feel for GPS accuracy before you rely on it in the field.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Collecting objects.</strong> Do not dig, and do not take away pottery, bricks or sculpture. Collecting or excavating needs official permission.</li>
+        <li><strong>Relying only on the phone.</strong> Carry a notebook and printed maps.</li>
+        <li><strong>Photos without context.</strong> A close-up of bricks is useless without a wide shot showing where it was taken.</li>
+        <li><strong>Not recording negatives.</strong> If nothing is there, write that down, with the date and the land use.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="06-elevation.html">&larr; Lesson 6: Height and terrain</a>
+      <a href="08-site-database.html">Lesson 8: Building a site database &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

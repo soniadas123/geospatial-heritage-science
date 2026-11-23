@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seeing from Above | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 1: why a view from the sky reveals archaeological patterns you cannot see from the ground.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 1 of 9</p>
+      <h1>Seeing from above</h1>
+      <p class="lead">
+        Why a view from the sky reveals patterns that are almost impossible to
+        notice while you are standing in a field.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>What the "synoptic view" is, and why archaeologists value it.</li>
+          <li>How modern landscapes keep traces of older ones.</li>
+          <li>A short history of looking at archaeology from the air and from space.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== The idea ===== -->
+    <section>
+      <h2>The problem with standing on the ground</h2>
+      <p>
+        Imagine you are walking across farmland on the edge of a small town. A
+        bank of earth runs along one side of a field. A little further on, a
+        lane curves for no obvious reason. Beyond that is a pond, then another
+        field boundary with the same gentle curve.
+      </p>
+      <p>
+        From the ground, these look like unrelated things. Your eyes are about
+        one and a half metres above the soil, so you only ever see a few
+        hundred metres at a time, mostly edge-on.
+      </p>
+      <p>
+        Now rise a few hundred metres into the air. Suddenly the bank, the lane,
+        the pond and the curved boundary join up into a single ring around the
+        town. They are what survives of an old fort wall and the moat that once
+        ran outside it. Nothing has changed on the ground. Only your viewpoint has.
+      </p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 300" role="img" aria-labelledby="l1-title l1-desc">
+          <title id="l1-title">Ground view compared with a view from above</title>
+          <desc id="l1-desc">On the left, a person on the ground sees only short, separate pieces of a feature. On the right, seen from above, the same pieces join into one ring around a settlement.</desc>
+
+          <!-- Left panel: ground view -->
+          <text x="160" y="24" text-anchor="middle" font-size="15" class="fill-text">From the ground</text>
+          <rect x="20" y="40" width="280" height="230" rx="8" fill="none" class="stroke" stroke-width="1" opacity="0.4" />
+          <rect x="20" y="200" width="280" height="70" class="fill-ground" />
+          <line x1="20" y1="200" x2="300" y2="200" class="stroke" stroke-width="1.5" />
+          <!-- person -->
+          <circle cx="70" cy="160" r="8" class="fill-text" />
+          <line x1="70" y1="168" x2="70" y2="196" class="stroke" stroke-width="3" />
+          <!-- sight lines -->
+          <line x1="76" y1="160" x2="290" y2="140" class="stroke-try" stroke-width="1.5" stroke-dasharray="4 4" />
+          <line x1="76" y1="160" x2="290" y2="198" class="stroke-try" stroke-width="1.5" stroke-dasharray="4 4" />
+          <!-- separate pieces -->
+          <rect x="130" y="188" width="30" height="12" rx="3" class="fill-accent" />
+          <rect x="200" y="192" width="22" height="8" rx="3" class="fill-accent" />
+          <rect x="255" y="190" width="26" height="10" rx="3" class="fill-accent" />
+          <text x="160" y="240" text-anchor="middle" font-size="13" class="fill-muted">a bank, a lane, a pond...</text>
+          <text x="160" y="258" text-anchor="middle" font-size="13" class="fill-muted">they look unrelated</text>
+
+          <!-- Right panel: view from above -->
+          <text x="480" y="24" text-anchor="middle" font-size="15" class="fill-text">From above</text>
+          <rect x="340" y="40" width="280" height="230" rx="8" class="fill-ground" />
+          <!-- settlement block -->
+          <rect x="445" y="120" width="70" height="60" rx="4" class="fill-muted" opacity="0.5" />
+          <text x="480" y="155" text-anchor="middle" font-size="12" class="fill-text">town</text>
+          <!-- ring made of pieces -->
+          <ellipse cx="480" cy="150" rx="100" ry="80" fill="none" class="stroke-accent" stroke-width="6" stroke-dasharray="40 14" />
+          <text x="480" y="256" text-anchor="middle" font-size="13" class="fill-text">the pieces join into one old fort line</text>
+        </svg>
+        <figcaption>
+          On the ground you meet a feature in short, disconnected pieces. Seen
+          from above, the same pieces form a single shape.
+        </figcaption>
+      </figure>
+
+      <h2>The synoptic view</h2>
+      <p>
+        Remote sensing people call this the <strong>synoptic view</strong>: seeing
+        a large area all at once. It is the single most important reason
+        archaeologists use aerial and satellite images. A view from above lets you:
+      </p>
+      <ul>
+        <li><strong>See shape and layout.</strong> Walls, moats, roads and canals are long, continuous features. Their plan only makes sense when you can see all of it.</li>
+        <li><strong>See relationships.</strong> Where is the settlement in relation to the river, the hills, the water tanks, the old routes?</li>
+        <li><strong>Cover ground quickly.</strong> One satellite image can cover hundreds of square kilometres that would take months to walk.</li>
+        <li><strong>Choose where to go.</strong> You arrive in the field knowing which few spots are worth checking.</li>
+      </ul>
+
+      <h2>Landscapes remember</h2>
+      <p>
+        Archaeologists sometimes describe a landscape as a
+        <strong>palimpsest</strong>: a manuscript page that has been scraped and
+        written over many times, where traces of the older writing still show
+        through. Land is like that. Each generation builds on top of the last,
+        but rarely wipes it clean.
+      </p>
+      <p>Some common ways old features survive in a modern landscape:</p>
+      <ul>
+        <li><strong>Roads and lanes</strong> follow the line of a demolished fort wall, because the wall's foundation made a convenient straight, raised path.</li>
+        <li><strong>Field and village boundaries</strong> keep the shape of an old enclosure long after the enclosure has gone.</li>
+        <li><strong>Ponds and wet patches</strong> mark sections of a silted-up moat or canal.</li>
+        <li><strong>Mounds</strong> of earth and brick rubble mark where buildings collapsed and were buried.</li>
+      </ul>
+
+      <h2>A very short history</h2>
+      <p>
+        People have used the view from above for archaeology for more than a
+        century. Early photographs were taken from balloons and kites. After
+        the First World War, pilots and archaeologists in Britain noticed that
+        buried sites showed up clearly in aerial photographs, and aerial
+        archaeology became a method of its own. From the 1970s, satellites such
+        as Landsat began photographing the whole planet regularly. Today anyone
+        with an internet connection can look at detailed satellite images of
+        almost anywhere for free.
+      </p>
+    </section>
+
+    <!-- ===== Fieldwork ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          On more than one site, the most important feature is not a ruin at
+          all. It is a ring of ordinary things: a road with an odd curve, a
+          village boundary, a line of trees, a pond. None of them looks
+          archaeological on the ground. Traced on satellite images and compared
+          with an old survey map, they turn out to be the outline of a fort wall
+          and moat.
+        </p>
+        <p>
+          Official maps can miss these features too. On one site, the remains of
+          a fort wall appear on a modern topographic map simply as an
+          "embankment". If the map makers did not recognise it, it is easy for
+          planners and builders to overlook it as well.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <p>
+          Pick a town or city in India that you know had a fort, for example
+          one mentioned in a gazetteer or a history book you have read.
+        </p>
+        <ol>
+          <li>Open Google Earth Pro, GeoLibre, or Esri's free
+            <a href="https://livingatlas.arcgis.com/wayback/" rel="noopener">World Imagery Wayback</a>
+            in your browser, and find the town.</li>
+          <li>Zoom out until you can see the whole old town at once.</li>
+          <li>Look for curved roads, rings of trees, ponds or boundaries that might trace the fort.</li>
+          <li>Zoom in on one suspicious line, then out again. Notice how much easier the pattern is to see from higher up.</li>
+        </ol>
+        <p>
+          You do not need to be right. The point is to train your eye to look
+          for shapes at landscape scale.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Staying zoomed in.</strong> Beginners often zoom straight to the monument. Look at the wider landscape first.</li>
+        <li><strong>Expecting ruins.</strong> Most traces of the past are not walls you can see. They are patterns in roads, fields, water and vegetation.</li>
+        <li><strong>Seeing patterns everywhere.</strong> Once you start looking, every curve looks like a fort. Keep a note of what you see, but treat it as a question, not an answer. Lesson 7 shows how to check.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="../start-here.html">&larr; Start here</a>
+      <a href="02-reading-imagery.html">Lesson 2: Reading satellite images &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

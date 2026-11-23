@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Height and Terrain | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 6: elevation models, and how they reveal mounds, ridges and other subtle changes in height.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 6 of 9</p>
+      <h1>Height and terrain</h1>
+      <p class="lead">
+        Buried buildings rarely disappear completely. They leave mounds, ridges
+        and hollows, often too gentle to notice on foot. Elevation data can
+        bring them out.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>What a digital elevation model (DEM) is, and where free ones come from.</li>
+          <li>How to display elevation so that small changes stand out.</li>
+          <li>The limits of elevation data, and what it can and cannot find.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== DEM ===== -->
+    <section>
+      <h2>What is a DEM?</h2>
+      <p>
+        A <strong>digital elevation model</strong> (DEM) is an image where each
+        pixel holds a height instead of a colour: how many metres above sea
+        level that patch of ground is. Shown in greyscale, low ground is dark
+        and high ground is light.
+      </p>
+      <p>Two terms are worth knowing:</p>
+      <ul>
+        <li><strong>Surface model (DSM):</strong> the height of whatever is on top, including trees and buildings. Most free global datasets are close to this.</li>
+        <li><strong>Terrain model (DTM):</strong> the height of the bare ground, with trees and buildings removed. Best for archaeology, but harder to get.</li>
+      </ul>
+
+      <h3>Where elevation data comes from</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>How it is made</th><th>Typical detail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SRTM (NASA, 2000)</td><td>Radar from the Space Shuttle</td><td>About 30 m, free worldwide</td></tr>
+            <tr><td>CartoDEM (ISRO)</td><td>Stereo images from Cartosat-1</td><td>About 30 m free version for India</td></tr>
+            <tr><td>Copernicus DEM, ALOS World 3D</td><td>Radar and stereo satellites</td><td>About 30 m, free worldwide</td></tr>
+            <tr><td>Your own DEM from stereo pairs</td><td>Photogrammetry software on two overlapping images</td><td>A few metres, depending on the images</td></tr>
+            <tr><td>LiDAR</td><td>Laser pulses from aircraft or drones, some reaching the ground through trees</td><td>Under 1 m, but rarely openly available in India</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A <strong>stereo pair</strong> is two images of the same place taken from
+        slightly different angles, just like your two eyes. Software can measure
+        how much each point shifts between the images and turn that into height.
+        This process is called <strong>photogrammetry</strong>.
+      </p>
+    </section>
+
+    <!-- ===== Resolution ===== -->
+    <section>
+      <h2>Why pixel size matters so much here</h2>
+      <p>
+        A DEM pixel stores one height for its whole square. If a mound is smaller
+        than a few pixels across, it gets averaged away.
+      </p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 280" role="img" aria-labelledby="l6-title l6-desc">
+          <title id="l6-title">How DEM pixel size affects a small mound</title>
+          <desc id="l6-desc">A side view of flat ground with a low mound. Wide 30 metre pixels average the mound into an almost flat step. Narrow pixels of a few metres follow the mound's shape closely.</desc>
+
+          <!-- coarse panel -->
+          <text x="20" y="24" font-size="14" class="fill-text">Coarse DEM (about 30 m pixels)</text>
+          <line x1="20" y1="120" x2="620" y2="120" class="stroke" stroke-width="1" opacity="0.4" />
+          <path d="M20,120 L230,120 C270,120 280,70 320,68 C360,70 370,120 410,120 L620,120" fill="none" class="stroke-accent" stroke-width="2.5" />
+          <g class="fill-try" opacity="0.45">
+            <rect x="20" y="120" width="96" height="16" />
+            <rect x="120" y="120" width="96" height="16" />
+            <rect x="220" y="106" width="96" height="30" />
+            <rect x="320" y="106" width="96" height="30" />
+            <rect x="420" y="120" width="96" height="16" />
+            <rect x="520" y="120" width="96" height="16" />
+          </g>
+          <text x="320" y="156" text-anchor="middle" font-size="12" class="fill-muted">the mound becomes a small, flat step</text>
+
+          <!-- fine panel -->
+          <text x="20" y="184" font-size="14" class="fill-text">Fine DEM (a few metres per pixel)</text>
+          <line x1="20" y1="260" x2="620" y2="260" class="stroke" stroke-width="1" opacity="0.4" />
+          <path d="M20,260 L230,260 C270,260 280,210 320,208 C360,210 370,260 410,260 L620,260" fill="none" class="stroke-accent" stroke-width="2.5" />
+          <g class="fill-try" opacity="0.45">
+            <rect x="230" y="256" width="16" height="6" />
+            <rect x="248" y="246" width="16" height="16" />
+            <rect x="266" y="232" width="16" height="30" />
+            <rect x="284" y="218" width="16" height="44" />
+            <rect x="302" y="210" width="16" height="52" />
+            <rect x="320" y="210" width="16" height="52" />
+            <rect x="338" y="218" width="16" height="44" />
+            <rect x="356" y="232" width="16" height="30" />
+            <rect x="374" y="246" width="16" height="16" />
+            <rect x="392" y="256" width="16" height="6" />
+          </g>
+        </svg>
+        <figcaption>
+          The orange line is the real ground. The blue blocks are what the DEM
+          records. Coarse pixels flatten a small mound; finer pixels keep its
+          shape. (Not to scale.)
+        </figcaption>
+      </figure>
+      <p>
+        Free 30 m data is excellent for large settlement mounds, ridges, old
+        river terraces and the general shape of a landscape. For individual
+        buildings or small mounds, you need finer data, such as a DEM made from
+        high resolution stereo images.
+      </p>
+    </section>
+
+    <!-- ===== Display ===== -->
+    <section>
+      <h2>Making small differences visible</h2>
+      <p>
+        A raw DEM often looks like a featureless grey smear. The trick is in how
+        you display it:
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Stretch the colours</h3>
+          <p>Limit the colour range to just the heights around your site, say 5 metres instead of 500. Tiny rises suddenly show up.</p>
+        </div>
+        <div class="card">
+          <h3>Hillshade</h3>
+          <p>Light the surface from one side, as if by a low sun. Banks and mounds cast shadows. Try light from several directions.</p>
+        </div>
+        <div class="card">
+          <h3>Contours</h3>
+          <p>Lines joining points of equal height. Closed loops of contours often mark mounds.</p>
+        </div>
+        <div class="card">
+          <h3>Profiles</h3>
+          <p>Draw a line across a feature and plot the height along it, like slicing through a cake.</p>
+        </div>
+        <div class="card">
+          <h3>Anaglyphs</h3>
+          <p>A stereo pair shown in red and cyan. With cheap red-cyan glasses, the landscape appears in 3D on screen.</p>
+        </div>
+        <div class="card">
+          <h3>3D views</h3>
+          <p>Drape a satellite image over the DEM and tilt it, to understand how a site sits in hilly ground.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Field ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          On the flat plains, ancient settlements often survive as broad mounds
+          rising only a few metres above the fields around them. With the colour
+          range stretched tightly, these mounds stand out clearly in a DEM. Their
+          shape matters as much as their height: a square or rectangular mound
+          can hint at the plan of a large building buried inside it.
+        </p>
+        <p>
+          Elevation data also helps explain how a site worked. The highest point
+          inside a fortified area, for example, may have served as a natural
+          lookout over the whole settlement and the land beyond its walls.
+        </p>
+        <p>
+          It does not always work, though. Making a DEM from stereo images needs
+          recognisable control points on the ground, and in very flat, uniform
+          terrain the software can fail to find enough. In those cases, a free
+          30 m global DEM is a practical fallback.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <p>Find the height profile of a mound or hill fort you know:</p>
+        <ol>
+          <li>In Google Earth Pro, use the <em>Add Path</em> tool to draw a line straight across the feature, and save it.</li>
+          <li>Right-click the path in the Places panel and choose <em>Show Elevation Profile</em>.</li>
+          <li>Look at how high the feature rises above the land around it, and how steep its sides are.</li>
+        </ol>
+        <p>
+          Google Earth's terrain is coarse, so treat the numbers as rough. In the
+          <a href="../hands-on/qgis-dem.html">elevation exercise</a> you will load
+          a free DEM into QGIS and make your own hillshade and contours.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Reading tree tops as mounds.</strong> Most free DEMs include trees and buildings. Check what is on the surface in a satellite image.</li>
+        <li><strong>Leaving the default colour stretch.</strong> Without stretching, small mounds are invisible.</li>
+        <li><strong>Trusting heights too precisely.</strong> Free DEMs can be off by several metres. Use them for shape and relative height, not exact figures.</li>
+        <li><strong>Lighting from one direction only.</strong> A feature parallel to the light casts no shadow. Change the hillshade angle.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="05-old-satellite-images.html">&larr; Lesson 5: Old satellite photographs</a>
+      <a href="07-ground-truthing.html">Lesson 7: Checking on the ground &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

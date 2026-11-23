@@ -1,0 +1,348 @@
+/* ==========================================================
+   Archaeology from Above - shared stylesheet
+   Colours are defined once as variables, then reused.
+   Dark mode simply swaps the variable values.
+   ========================================================== */
+
+:root {
+  --bg: #faf7f2;          /* page background (warm paper) */
+  --surface: #ffffff;     /* cards and boxes */
+  --text: #2b2622;        /* main text */
+  --muted: #6b625a;       /* secondary text */
+  --border: #e4ddd3;
+  --accent: #a4502a;      /* terracotta - links, highlights */
+  --accent-soft: #f4e6dc;
+  --field: #3f6b4f;       /* green - "Lessons from the field" boxes */
+  --field-soft: #e7f0e9;
+  --try: #2f5d8a;         /* blue - "Try it yourself" boxes */
+  --try-soft: #e5edf5;
+  --radius: 10px;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a18;
+    --surface: #262320;
+    --text: #ece6de;
+    --muted: #a99f94;
+    --border: #3a3530;
+    --accent: #e08a5f;
+    --accent-soft: #3a2a21;
+    --field: #8cc29e;
+    --field-soft: #213027;
+    --try: #8db6de;
+    --try-soft: #1f2a35;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.25;
+  font-weight: 600;
+}
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin: 0 0 0.5em; }
+h2 { font-size: 1.6rem; margin: 1.6em 0 0.5em; }
+h3 { font-size: 1.2rem; margin: 1.2em 0 0.4em; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+img, svg { max-width: 100%; height: auto; }
+
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus { left: 16px; top: 8px; background: var(--surface); padding: 6px 10px; }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+}
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand span { color: var(--accent); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px 16px;
+  }
+  .site-nav.open { display: block; }
+  .site-nav ul { flex-direction: column; gap: 10px; }
+}
+
+/* ---------- Hero (home page) ---------- */
+.hero { padding: 40px 0 16px; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.lead { font-size: 1.2rem; color: var(--muted); }
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 8px 12px 0 0;
+}
+.button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+@media (prefers-color-scheme: dark) { .button { color: #1c1a18; } }
+
+/* ---------- Page header (inner pages) ---------- */
+.page-header { padding: 32px 0 0; }
+
+/* ---------- Cards and grids ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.card h3 { margin-top: 0; font-size: 1.08rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.card .num {
+  display: block;
+  font-family: var(--serif);
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+a.card { text-decoration: none; color: inherit; display: block; }
+a.card:hover { border-color: var(--accent); }
+
+/* ---------- Callout boxes ---------- */
+.callout {
+  border-left: 4px solid;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 20px;
+  margin: 18px 0;
+}
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout .label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.callout.field { border-color: var(--field); background: var(--field-soft); }
+.callout.field .label { color: var(--field); }
+.callout.try { border-color: var(--try); background: var(--try-soft); }
+.callout.try .label { color: var(--try); }
+.callout.note { border-color: var(--accent); background: var(--accent-soft); }
+.callout.note .label { color: var(--accent); }
+
+/* ---------- Figures (original diagrams only) ---------- */
+figure {
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+
+/* Diagram colours follow the theme */
+.diagram .stroke { stroke: var(--text); }
+.diagram .fill-text { fill: var(--text); }
+.diagram .fill-muted { fill: var(--muted); }
+.diagram .fill-accent { fill: var(--accent); }
+.diagram .stroke-accent { stroke: var(--accent); }
+.diagram .fill-field { fill: var(--field); }
+.diagram .stroke-try { stroke: var(--try); }
+.diagram .fill-try { fill: var(--try); }
+.diagram .fill-ground { fill: var(--accent-soft); }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th { font-family: var(--serif); }
+
+/* ---------- Two-column compare list ---------- */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+  padding: 28px 0 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer p { margin: 4px 0; }
+
+/* ---------- Next / previous links ---------- */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  h2 { font-size: 1.35rem; }
+  .lead { font-size: 1.08rem; }
+  .card, .callout { padding: 14px 16px; }
+  .button { display: block; text-align: center; margin-right: 0; }
+  figure { padding: 10px; }
+
+  /* Tables: stack each row as a small block instead of squeezing columns */
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  td { border: 0; padding: 2px 0; }
+  td:first-child { font-weight: 600; }
+}
+
+/* Jump links (e.g. #path) stop below the sticky header */
+section[id] { scroll-margin-top: 72px; }
+
+/* ---------- Lesson pages ---------- */
+.learn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  margin: 16px 0 8px;
+}
+.learn h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.learn ul { margin: 0; padding-left: 20px; }
+
+/* ---------- Glossary ---------- */
+.glossary dt {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-top: 18px;
+  scroll-margin-top: 72px;
+}
+.glossary dd { margin: 4px 0 0; color: var(--text); }
+
+/* ---------- Code (hands-on pages) ---------- */
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: 0.9rem; }
+
+/* Numbered steps on hands-on pages */
+ol.steps > li { margin-bottom: 10px; }

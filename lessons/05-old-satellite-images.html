@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Old Satellite Photographs | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 5: declassified spy satellite photographs from the 1960s and 70s, and why they matter for archaeology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 5 of 9</p>
+      <h1>Old satellite photographs</h1>
+      <p class="lead">
+        During the Cold War, spy satellites photographed much of the world on
+        film. Those photographs are now public, and they show landscapes as
+        they were before tractors, new canals and urban sprawl.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>What CORONA and other declassified satellite images are.</li>
+          <li>Why a 1960s or 70s view is so valuable for archaeology.</li>
+          <li>Their quirks, and how to find them for free.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== What ===== -->
+    <section>
+      <h2>Spy photographs, now public</h2>
+      <p>
+        From 1960 to 1972 the United States ran a secret satellite programme
+        called <strong>CORONA</strong>. Its satellites carried cameras loaded with
+        film. When a roll was finished, it was dropped back to Earth in a
+        capsule and caught in mid-air by an aircraft. Later programmes, such as
+        <strong>HEXAGON</strong> (known by its camera name KH-9), continued into
+        the 1980s.
+      </p>
+      <p>
+        The United States declassified the CORONA photographs in 1995, and
+        released more programmes in later batches. Today they can be searched
+        and downloaded through
+        <a href="https://earthexplorer.usgs.gov/" rel="noopener">USGS EarthExplorer</a>
+        under "Declassified Data".
+      </p>
+      <ul>
+        <li><strong>Black and white.</strong> They were taken on panchromatic film, so there are no colour or infrared bands.</li>
+        <li><strong>Surprisingly sharp.</strong> The best CORONA images show details of around two metres. Others are coarser.</li>
+        <li><strong>Often in stereo.</strong> Many CORONA missions took two photographs of each place from slightly different angles, which can be used to see or measure height.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Why ===== -->
+    <section>
+      <h2>Why the 1960s view matters</h2>
+      <p>
+        The decades since the 1970s have changed Indian landscapes faster than
+        perhaps any period before. Mechanised farming levelled field banks and
+        mounds. New irrigation canals cut across old ones. Towns and cities
+        spread over their old edges. Brick kilns dug away ancient mounds for
+        their clay.
+      </p>
+      <p>
+        A declassified photograph from before most of this change is like a
+        bridge between an old survey map and today's satellite images. Features
+        that have since vanished may still be clearly visible in it.
+      </p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 230" role="img" aria-labelledby="l5-title l5-desc">
+          <title id="l5-title">Sources across time</title>
+          <desc id="l5-desc">A timeline from about 1800 to today. Colonial survey maps around 1800 to 1900, declassified satellite photographs in the 1960s and 70s, Landsat from 1972, and modern high resolution imagery today. Below the line, an arrow shows the landscape changing faster from the 1970s onwards.</desc>
+
+          <!-- timeline -->
+          <line x1="40" y1="90" x2="600" y2="90" class="stroke" stroke-width="2" />
+          <polygon points="600,90 590,84 590,96" class="fill-text" />
+
+          <!-- ticks -->
+          <g font-size="12" class="fill-muted" text-anchor="middle">
+            <text x="60" y="114">1800</text>
+            <text x="210" y="114">1900</text>
+            <text x="300" y="114">1960</text>
+            <text x="350" y="114">1972</text>
+            <text x="560" y="114">today</text>
+          </g>
+          <g class="stroke" stroke-width="1.5">
+            <line x1="60" y1="84" x2="60" y2="96" />
+            <line x1="210" y1="84" x2="210" y2="96" />
+            <line x1="300" y1="84" x2="300" y2="96" />
+            <line x1="350" y1="84" x2="350" y2="96" />
+            <line x1="560" y1="84" x2="560" y2="96" />
+          </g>
+
+          <!-- source bars -->
+          <rect x="60" y="48" width="150" height="22" rx="4" class="fill-accent" opacity="0.8" />
+          <text x="135" y="64" text-anchor="middle" font-size="12" fill="#ffffff">survey maps</text>
+
+          <rect x="300" y="20" width="70" height="22" rx="4" class="fill-text" opacity="0.75" />
+          <text x="335" y="36" text-anchor="middle" font-size="11" class="fill-ground">declassified</text>
+
+          <rect x="350" y="48" width="210" height="22" rx="4" class="fill-try" opacity="0.8" />
+          <text x="455" y="64" text-anchor="middle" font-size="12" fill="#ffffff">Landsat and later satellites</text>
+
+          <!-- change arrow -->
+          <text x="40" y="160" font-size="13" class="fill-text">How fast the landscape changes</text>
+          <path d="M60,200 C220,198 300,195 360,180 C430,160 500,140 590,120" fill="none" class="stroke-accent" stroke-width="3" />
+          <text x="455" y="205" text-anchor="middle" font-size="12" class="fill-muted">mechanised farming, canals, urban growth</text>
+        </svg>
+        <figcaption>
+          Declassified photographs from the 1960s and 70s sit between old survey
+          maps and modern satellites, just before the fastest period of
+          landscape change. (The change curve is illustrative, not measured.)
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Quirks ===== -->
+    <section>
+      <h2>Their quirks</h2>
+      <ul>
+        <li>
+          <strong>Distortion.</strong> CORONA cameras swept from side to side to
+          cover a wide strip, so each long photograph is stretched toward its
+          ends. Georeferencing takes many more control points than a modern image,
+          and often works best in small pieces.
+        </li>
+        <li>
+          <strong>No coordinates.</strong> Most frames arrive as plain scans, just
+          like an old map. You georeference them in the same way (Lesson 4).
+        </li>
+        <li>
+          <strong>Not everything is scanned.</strong> Many frames are already
+          scanned and free to download. Others may need to be scanned on
+          request, which can involve a fee. Check before you plan around a
+          particular frame.
+        </li>
+        <li>
+          <strong>Cloud, haze and season.</strong> Like any photograph, a frame
+          may be cloudy or taken in a season that hides what you are looking for.
+          Look at several missions if you can.
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Field ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          Parts of a fort wall that are hard to trace on modern images can be
+          much clearer on a declassified photograph from the 1970s, because the
+          fields around them had not yet been levelled or built over. The best
+          picture usually comes from combining the old survey map, the
+          declassified photograph and modern multispectral images, with each
+          filling gaps in the others.
+        </p>
+        <p>
+          It also helps to read each source for what it records at its own
+          moment. The survey map shows what stood two centuries ago, the
+          declassified photograph shows what survived into the mid-twentieth
+          century, and modern images show what is left now. Together they tell
+          the story of how a site was lost, and where it can still be protected.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <ol>
+          <li>Sign in to <a href="https://earthexplorer.usgs.gov/" rel="noopener">USGS EarthExplorer</a> (the free account from <a href="../start-here.html">Start here</a>).</li>
+          <li>In the <em>Search Criteria</em> tab, find a town or heritage site you know.</li>
+          <li>In the <em>Data Sets</em> tab, open <em>Declassified Data</em> and tick the CORONA set.</li>
+          <li>Run the search and open the small preview images in the <em>Results</em> tab. Previews are free to view.</li>
+          <li>Compare one preview with a modern image of the same place. What has disappeared?</li>
+        </ol>
+        <p>
+          Previews are low resolution, but they are enough to judge whether a
+          frame is worth downloading in full.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Expecting a ready-made map.</strong> These are raw photographs. Plan time for georeferencing.</li>
+        <li><strong>Using too few control points.</strong> The panoramic distortion means four points are rarely enough.</li>
+        <li><strong>Ignoring the date.</strong> Note the exact date and season of each frame; it affects what you can see.</li>
+        <li><strong>Forgetting what is not there.</strong> A missing feature in a 1970 photograph may already have been destroyed, or may simply be hidden by crops or shadow.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="04-old-maps.html">&larr; Lesson 4: Old maps as evidence</a>
+      <a href="06-elevation.html">Lesson 6: Height and terrain &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

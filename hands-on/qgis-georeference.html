@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Georeference an Old Map | Geospatial Heritage Science</title>
+  <meta name="description" content="Step-by-step georeferencing of a public-domain historical map in QGIS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path">Lessons</a></li>
+          <li><a href="../index.html#hands-on" aria-current="page">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Hands-on 3 of 6</p>
+      <h1>Georeference an old map</h1>
+      <p class="lead">
+        Take a scanned historical map, pin it to real coordinates, and lay it
+        over a modern image to see what has survived.
+      </p>
+      <div class="learn">
+        <h2>You will need</h2>
+        <ul>
+          <li>QGIS (see <a href="qgis-basics.html">Hands-on 2</a>).</li>
+          <li>A scanned old map or plan of a place you know, which is out of copyright or which you have permission to use.</li>
+          <li>About two hours.</li>
+        </ul>
+      </div>
+      <p>Related lesson: <a href="../lessons/04-old-maps.html">4. Old maps as evidence</a>.</p>
+    </section>
+
+    <!-- ===== Get map ===== -->
+    <section>
+      <h2>1. Find a map</h2>
+      <ol class="steps">
+        <li>Search the <a href="https://archive.org/" rel="noopener">Internet Archive</a> or the <a href="https://www.davidrumsey.com/" rel="noopener">David Rumsey Map Collection</a> for a plan of a town or fort, using both modern and old spellings of the name.</li>
+        <li>Download the largest image available (JPG, PNG or TIFF). More pixels make it easier to place points accurately.</li>
+        <li>Save it in a project folder, and note where it came from: title, date, collection and web address.</li>
+      </ol>
+      <p>
+        Choose a map with some features that still exist today: a temple, a
+        fort corner, a large tank or a road junction that has not moved.
+      </p>
+    </section>
+
+    <!-- ===== Reference layer ===== -->
+    <section>
+      <h2>2. Prepare a modern reference</h2>
+      <ol class="steps">
+        <li>Open QGIS and start a new project.</li>
+        <li>Add a reference layer you can click on: either your Landsat or Sentinel-2 image from Hands-on 2, or the OpenStreetMap layer under <em>XYZ Tiles</em> in the Browser panel.</li>
+        <li>Zoom to the area covered by your old map.</li>
+      </ol>
+      <p>
+        For finer detail, you can add a satellite imagery basemap as an XYZ
+        tile connection (right-click <em>XYZ Tiles &gt; New Connection</em>).
+        Check the provider's terms of use before relying on it.
+      </p>
+    </section>
+
+    <!-- ===== Georeferencer ===== -->
+    <section>
+      <h2>3. Open the Georeferencer</h2>
+      <ol class="steps">
+        <li>Open <em>Layer &gt; Georeferencer</em>. (In older versions of QGIS it is under <em>Raster &gt; Georeferencer</em>.)</li>
+        <li>In the Georeferencer window, choose <em>File &gt; Open Raster</em> and open your scanned map. If asked for a coordinate system, you can cancel: the map has none yet.</li>
+      </ol>
+    </section>
+
+    <!-- ===== GCPs ===== -->
+    <section>
+      <h2>4. Add ground control points</h2>
+      <ol class="steps">
+        <li>Choose the <em>Add Point</em> tool (<em>Edit &gt; Add Point</em>).</li>
+        <li>Click a clear feature on the old map, such as the corner of a temple compound.</li>
+        <li>In the dialog that opens, click <em>From Map Canvas</em>. The main QGIS window comes forward.</li>
+        <li>Click exactly the same feature on your modern reference layer. The coordinates fill in. Click <em>OK</em>.</li>
+        <li>Repeat for at least <strong>six</strong> points, spread across the whole map, including near the corners.</li>
+      </ol>
+      <p>
+        Use features the old surveyor is likely to have measured carefully, such
+        as temples, fort corners and gates. Avoid river banks, which move over
+        time, and small roads or tank edges that may have been sketched by eye.
+      </p>
+    </section>
+
+    <!-- ===== Settings ===== -->
+    <section>
+      <h2>5. Choose the settings</h2>
+      <ol class="steps">
+        <li>Open <em>Settings &gt; Transformation Settings</em>.</li>
+        <li><strong>Transformation type:</strong> start with <em>Polynomial 1</em>. Try <em>Polynomial 2</em> only if the fit is clearly poor and you have ten or more good points.</li>
+        <li><strong>Target CRS:</strong> use the same coordinate system as your reference layer.</li>
+        <li><strong>Output raster:</strong> choose a file name such as <code>oldmap_georef.tif</code>.</li>
+        <li>Tick <em>Load in project when done</em>.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Run ===== -->
+    <section>
+      <h2>6. Run and check</h2>
+      <ol class="steps">
+        <li>Choose <em>File &gt; Start Georeferencing</em>. The new layer appears in your main project.</li>
+        <li>Right-click it, choose <em>Properties &gt; Transparency</em>, and set the opacity to about 50%.</li>
+        <li>Look closely at where the old map and the modern layer meet. Do the surviving features line up?</li>
+        <li>Back in the Georeferencer, look at the residual for each point in the table. If one point is far worse than the rest, it may be wrongly placed: delete it, add a better one, and run again.</li>
+        <li>Save your control points (<em>File &gt; Save GCP Points as</em>) so you can improve them later.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Troubleshooting ===== -->
+    <section>
+      <h2>If something goes wrong</h2>
+      <ul>
+        <li><strong>The map lands in the wrong country:</strong> the target CRS does not match your reference layer, or a point was clicked on the wrong layer.</li>
+        <li><strong>The map is twisted or folded:</strong> too few points, points bunched together, or a transformation that is too flexible. Add well-spread points and go back to Polynomial 1.</li>
+        <li><strong>Good fit in one corner, poor elsewhere:</strong> old maps are often more accurate in some areas than others. Use the best-matching part, and note the uncertainty.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Check your result</h2>
+      <ul>
+        <li>Your old map sits over the modern layer, with its surviving features lined up.</li>
+        <li>You have saved the georeferenced map and the control points file.</li>
+        <li>You can point to at least one feature on the old map that has disappeared today.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Exercise navigation">
+      <a href="qgis-basics.html">&larr; Hands-on 2: QGIS basics</a>
+      <a href="qgis-ndvi.html">Hands-on 4: Make an NDVI image &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

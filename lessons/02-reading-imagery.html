@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Satellite Images | Geospatial Heritage Science</title>
+  <meta name="description" content="Lesson 2: resolution, bands, true and false colour, and the clues image interpreters look for.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Lesson 2 of 9</p>
+      <h1>Reading satellite images</h1>
+      <p class="lead">
+        A satellite image is not just a photograph. Once you know what its
+        numbers and colours mean, it becomes a much richer source.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>The three kinds of "resolution": spatial, spectral and temporal.</li>
+          <li>What bands are, and why false colour images look so strange.</li>
+          <li>The clues (interpretation keys) that experienced interpreters use.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Pixels and resolution ===== -->
+    <section>
+      <h2>Pixels and spatial resolution</h2>
+      <p>
+        Zoom far enough into any satellite image and it breaks into small
+        squares called <strong>pixels</strong>. Each pixel holds a number: how
+        much light came back from that patch of ground.
+      </p>
+      <p>
+        <strong>Spatial resolution</strong> is the size of the ground area one
+        pixel covers. A "30 metre" image has pixels 30 m across. A "0.5 metre"
+        image has pixels half a metre across. Some free and commonly used
+        examples:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Satellite or sensor</th><th>Approximate pixel size</th><th>Good for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Landsat (USA)</td><td>30 m</td><td>Whole landscapes, rivers, old water bodies, change since the 1970s</td></tr>
+            <tr><td>Sentinel-2 (Europe)</td><td>10 m</td><td>Large features such as moats, canals, big mounds; frequent new images</td></tr>
+            <tr><td>ResourceSat LISS-IV (India)</td><td>5.8 m</td><td>Cropmarks of moats, walls and canals around settlements</td></tr>
+            <tr><td>Cartosat-1 (India)</td><td>2.5 m</td><td>Stereo pairs for making elevation models (Lesson 6)</td></tr>
+            <tr><td>Very high resolution (commercial, seen in Google Earth)</td><td>0.3 to 1 m</td><td>Individual walls, temple plans, paths, small mounds</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Higher resolution is not automatically better. Fine detail can make it
+        harder to see a large shape, in the same way that standing close to a
+        painting hides the picture. This is why the same site is often studied
+        at several resolutions.
+      </p>
+    </section>
+
+    <!-- ===== Bands ===== -->
+    <section>
+      <h2>Bands and spectral resolution</h2>
+      <p>
+        Your eyes see three colours of light: blue, green and red. Many
+        satellite sensors record these and more, each in a separate layer called
+        a <strong>band</strong>. The most useful extra band for archaeology is
+        <strong>near-infrared (NIR)</strong>, which our eyes cannot see.
+        <strong>Spectral resolution</strong> describes how many bands a sensor
+        records and how narrow each one is.
+      </p>
+      <p>
+        Different surfaces reflect each band differently. This pattern is
+        called a <strong>spectral signature</strong>, and it is what lets us
+        tell plants, soil and water apart:
+      </p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 320" role="img" aria-labelledby="l2-title l2-desc">
+          <title id="l2-title">Simplified spectral signatures</title>
+          <desc id="l2-desc">A simplified chart of how much light healthy plants, bare soil and water reflect in the blue, green, red and near-infrared bands. Plants reflect little red but a great deal of near-infrared. Soil rises gradually. Water reflects very little, especially in near-infrared.</desc>
+
+          <!-- axes -->
+          <line x1="80" y1="40" x2="80" y2="250" class="stroke" stroke-width="1.5" />
+          <line x1="80" y1="250" x2="600" y2="250" class="stroke" stroke-width="1.5" />
+          <text x="30" y="150" font-size="13" class="fill-muted" transform="rotate(-90 30 150)" text-anchor="middle">light reflected</text>
+          <text x="70" y="50" text-anchor="end" font-size="12" class="fill-muted">more</text>
+          <text x="70" y="248" text-anchor="end" font-size="12" class="fill-muted">less</text>
+
+          <!-- band labels -->
+          <text x="150" y="272" text-anchor="middle" font-size="13" class="fill-text">Blue</text>
+          <text x="260" y="272" text-anchor="middle" font-size="13" class="fill-text">Green</text>
+          <text x="370" y="272" text-anchor="middle" font-size="13" class="fill-text">Red</text>
+          <text x="520" y="272" text-anchor="middle" font-size="13" class="fill-text">Near-infrared</text>
+          <text x="260" y="292" text-anchor="middle" font-size="11" class="fill-muted">visible to our eyes</text>
+          <text x="520" y="292" text-anchor="middle" font-size="11" class="fill-muted">invisible to our eyes</text>
+          <line x1="445" y1="45" x2="445" y2="250" class="stroke" stroke-width="1" stroke-dasharray="3 5" opacity="0.5" />
+
+          <!-- vegetation -->
+          <polyline points="150,225 260,190 370,228 520,70" fill="none" class="stroke-accent" stroke-width="3" />
+          <!-- soil -->
+          <polyline points="150,205 260,185 370,165 520,140" fill="none" class="stroke" stroke-width="3" stroke-dasharray="8 5" />
+          <!-- water -->
+          <polyline points="150,215 260,222 370,235 520,246" fill="none" class="stroke-try" stroke-width="3" stroke-dasharray="2 5" />
+
+          <!-- legend -->
+          <line x1="470" y1="20" x2="500" y2="20" class="stroke-accent" stroke-width="3" />
+          <text x="506" y="24" font-size="12" class="fill-text">healthy plants</text>
+          <line x1="300" y1="20" x2="330" y2="20" class="stroke" stroke-width="3" stroke-dasharray="8 5" />
+          <text x="336" y="24" font-size="12" class="fill-text">bare soil</text>
+          <line x1="140" y1="20" x2="170" y2="20" class="stroke-try" stroke-width="3" stroke-dasharray="2 5" />
+          <text x="176" y="24" font-size="12" class="fill-text">water</text>
+        </svg>
+        <figcaption>
+          A simplified view. Healthy plants absorb red light and reflect a lot of
+          near-infrared, which is why the near-infrared band is so good at
+          showing small differences in how well plants are growing.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== True and false colour ===== -->
+    <section>
+      <h2>True colour and false colour</h2>
+      <p>
+        A screen can only show three colours at once: red, green and blue. To
+        display an image, you choose which three bands go into those three
+        "slots".
+      </p>
+      <div class="compare">
+        <div class="card">
+          <h3>True colour</h3>
+          <p>Red band shown as red, green as green, blue as blue. It looks like a normal photograph. Good for recognising familiar things.</p>
+        </div>
+        <div class="card">
+          <h3>Standard false colour (FCC)</h3>
+          <p>Near-infrared shown as red, red as green, green as blue. Healthy plants appear bright red. Small differences in plant health stand out clearly.</p>
+        </div>
+      </div>
+      <p>
+        A <strong>false colour composite</strong> (often shortened to FCC) looks
+        strange at first, but for archaeology it is often more useful than true
+        colour. A buried ditch or wall that changes how crops grow may be
+        invisible in true colour and obvious in false colour.
+      </p>
+    </section>
+
+    <!-- ===== Temporal ===== -->
+    <section>
+      <h2>Temporal resolution: when the image was taken</h2>
+      <p>
+        <strong>Temporal resolution</strong> is how often a satellite passes over
+        the same place. Sentinel-2 revisits every few days, Landsat roughly every
+        one to two weeks. For archaeology the date matters a lot, because
+        crops, water levels and soil moisture change through the year. A
+        feature that is invisible in the monsoon may appear clearly in the dry
+        season, or the other way round. Always look at images from several
+        dates and seasons.
+      </p>
+    </section>
+
+    <!-- ===== Interpretation keys ===== -->
+    <section>
+      <h2>Interpretation keys: the clues to look for</h2>
+      <p>
+        Image interpreters use a standard set of clues, called
+        <strong>interpretation keys</strong>. You already use most of them without
+        thinking. Naming them helps you describe what you see and why.
+      </p>
+      <div class="grid">
+        <div class="card"><h3>Tone and colour</h3><p>How light or dark, and what colour. A darker green line in a field may mean damper soil below.</p></div>
+        <div class="card"><h3>Shape</h3><p>Nature rarely makes perfect squares, straight lines or regular circles. People do.</p></div>
+        <div class="card"><h3>Size</h3><p>Compare with things you know: a house, a road, a cricket ground.</p></div>
+        <div class="card"><h3>Pattern</h3><p>Repeated arrangements, such as a grid of streets or a row of evenly spaced mounds.</p></div>
+        <div class="card"><h3>Texture</h3><p>Smooth or rough. Neglected ruins often show a rough, patchy texture of scrub.</p></div>
+        <div class="card"><h3>Shadow</h3><p>Shows height and profile. Low sun in early morning images exaggerates small banks and hollows.</p></div>
+        <div class="card"><h3>Association</h3><p>What sits next to it. A ring of water next to a raised line suggests a moat and wall.</p></div>
+        <div class="card"><h3>Site and context</h3><p>Where it is in the landscape: on a hill, by a river, at a crossing. Your historical reading belongs here.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== Fieldwork ===== -->
+    <section>
+      <div class="callout field">
+        <span class="label">Lessons from the field</span>
+        <p>
+          No single image gives the whole picture. Coarse images show how a site
+          sits in its landscape, while very detailed images show individual
+          walls but make it easy to lose the overall shape. Some features appear
+          only in one season, or only in false colour. A good habit is to
+          collect as many kinds of images, from as many dates, as possible, and
+          to compare them side by side.
+        </p>
+        <p>
+          Texture can be revealing too. Monuments that are well looked after
+          have clean, sharp outlines from above. Neglected ones, overgrown with
+          weeds and scrub, show a rough patchy texture. Satellite
+          images can tell you not only where a structure is, but whether anyone
+          is caring for it.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <p>
+          You can compare true and false colour in your browser, without
+          downloading anything:
+        </p>
+        <ol>
+          <li>Open the free <a href="https://browser.dataspace.copernicus.eu/" rel="noopener">Copernicus Browser</a> (you may need to create a free account).</li>
+          <li>Search for a heritage town near you and choose a recent Sentinel-2 image with little cloud.</li>
+          <li>Switch between the <em>True color</em> and <em>False color</em> visualisations.</li>
+          <li>Note what stands out more in false colour: fields, parks, tree lines, water.</li>
+          <li>Now pick an image from a different season and compare again.</li>
+        </ol>
+        <p>
+          Later, in the <a href="../hands-on/qgis-basics.html">QGIS basics</a>
+          exercise, you will make these band combinations yourself.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Mistakes ===== -->
+    <section>
+      <h2>Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Always reaching for the sharpest image.</strong> Start coarse to understand the landscape, then go finer.</li>
+        <li><strong>Using only one date.</strong> A feature missing from one image may be very clear in another season.</li>
+        <li><strong>Reading false colour as real colour.</strong> In a standard FCC, red means vegetation, not red soil or red roofs.</li>
+        <li><strong>Forgetting the history.</strong> The "site and context" key is where your training as a historian does the most work.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a href="01-seeing-from-above.html">&larr; Lesson 1: Seeing from above</a>
+      <a href="03-cropmarks.html">Lesson 3: Cropmarks and vegetation &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
