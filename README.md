@@ -4,7 +4,7 @@ A free, open learning path into remote sensing, GIS, scientific dating and AI fo
 
 **Live site:** https://soniadas123.github.io/geospatial-heritage-science/
 
-A project by **Sonia Das**. Website content, research, design and code by Sonia Das.
+A project by **[Sonia Das](https://github.com/soniadas123)**. Website content, research, design and code by Sonia Das.
 
 ## What is on the site
 
