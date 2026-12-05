@@ -23,6 +23,7 @@
           <li><a href="start-here.html">Start here</a></li>
           <li><a href="index.html#path">Lessons</a></li>
           <li><a href="index.html#hands-on">Hands-on</a></li>
+          <li><a href="index.html#modern-tools">Modern tools</a></li>
           <li><a href="data-sources.html">Data sources</a></li>
           <li><a href="glossary.html" aria-current="page">Glossary</a></li>
           <li><a href="about.html">About</a></li>
@@ -45,19 +46,25 @@
     <section>
       <dl class="glossary">
         <dt id="amasr">AMASR Act</dt>
-        <dd>The Ancient Monuments and Archaeological Sites and Remains Act, India's main law for protecting monuments. It sets a 100 m prohibited area and a further 200 m regulated area around centrally protected monuments. (Lesson 9)</dd>
+        <dd>The Ancient Monuments and Archaeological Sites and Remains Act, India's main law for protecting monuments. It sets a 100 m prohibited area and a further 200 m regulated area around centrally protected monuments. (Lesson 10)</dd>
+
+        <dt id="ams">AMS (accelerator mass spectrometry)</dt>
+        <dd>A laboratory method that counts carbon-14 atoms directly, so radiocarbon dates can be obtained from just a few milligrams of material. (Lesson 8)</dd>
 
         <dt id="anaglyph">Anaglyph</dt>
         <dd>A stereo image printed in red and cyan. Seen through red-cyan glasses, the landscape appears three-dimensional. (Lesson 6)</dd>
 
         <dt id="attribute-table">Attribute table</dt>
-        <dd>The spreadsheet-like table attached to a vector layer, with one row per feature: its name, type, source, condition and so on. (Lesson 8)</dd>
+        <dd>The spreadsheet-like table attached to a vector layer, with one row per feature: its name, type, source, condition and so on. (Lesson 9)</dd>
 
         <dt id="band">Band</dt>
         <dd>One layer of a satellite image, recording one range of light, such as red or near-infrared. (Lesson 2)</dd>
 
         <dt id="buffer-zone">Buffer zone</dt>
-        <dd>The area around a World Heritage property where development is controlled, to protect the property's setting. (Lesson 9)</dd>
+        <dd>The area around a World Heritage property where development is controlled, to protect the property's setting. (Lesson 10)</dd>
+
+        <dt id="calibration">Calibration (radiocarbon)</dt>
+        <dd>Converting a radiocarbon age into calendar years, using a curve that allows for changes in carbon-14 in the air over time. The result is a range with a probability, not a single year. (Lesson 8)</dd>
 
         <dt id="cartosat">Cartosat-1</dt>
         <dd>An Indian satellite that took stereo pairs of images, used to make elevation models such as CartoDEM. (Lesson 6)</dd>
@@ -69,7 +76,7 @@
         <dd>A United States spy satellite programme (1960 to 1972) that photographed the world on film. The photographs were declassified in 1995 and are now public. (Lesson 5)</dd>
 
         <dt id="core-zone">Core zone</dt>
-        <dd>The area inscribed as a World Heritage property itself. (Lesson 9)</dd>
+        <dd>The area inscribed as a World Heritage property itself. (Lesson 10)</dd>
 
         <dt id="crs">Coordinate reference system (CRS)</dt>
         <dd>The system that defines how coordinates relate to places on Earth, for example latitude and longitude (EPSG:4326) or a UTM zone in metres. Layers in different systems may not line up until one is converted. (Lesson 4)</dd>
@@ -78,7 +85,7 @@
         <dd>A difference in how crops grow, caused by something buried below. A <strong>positive cropmark</strong> (taller, greener plants) often lies over a ditch or pit; a <strong>negative cropmark</strong> (shorter, paler plants) over a wall or road. (Lesson 3)</dd>
 
         <dt id="csv">CSV</dt>
-        <dd>"Comma-separated values": a simple text format for tables, which any spreadsheet can save and QGIS can turn into points. (Lesson 8)</dd>
+        <dd>"Comma-separated values": a simple text format for tables, which any spreadsheet can save and QGIS can turn into points. (Lesson 9)</dd>
 
         <dt id="dem">DEM (digital elevation model)</dt>
         <dd>A raster where each pixel holds a height instead of a colour. (Lesson 6)</dd>
@@ -96,13 +103,16 @@
         <dd>A place you can identify on both an old map (or unreferenced image) and a modern image. Several of them are used to georeference the old map. (Lesson 4)</dd>
 
         <dt id="geopackage">GeoPackage</dt>
-        <dd>An open file format (.gpkg) that can hold many vector and raster layers in a single file. A good default in QGIS. (Lesson 8)</dd>
+        <dd>An open file format (.gpkg) that can hold many vector and raster layers in a single file. A good default in QGIS. (Lesson 9)</dd>
 
         <dt id="georeferencing">Georeferencing</dt>
         <dd>Giving a scanned map or photograph real-world coordinates so it lines up with other layers in a GIS. (Lesson 4)</dd>
 
         <dt id="gis">GIS (geographic information system)</dt>
         <dd>Software that stores information together with its location, so that different sources can be layered and compared. (Start here)</dd>
+
+        <dt id="gee">Google Earth Engine</dt>
+        <dd>Google's cloud platform for finding and analysing decades of satellite data in a web browser, without downloading it. Free for research, education and non-profit use. (Modern tools)</dd>
 
         <dt id="gps">GPS</dt>
         <dd>A satellite navigation system that tells a receiver or phone where it is, usually within a few metres. (Lesson 7)</dd>
@@ -112,6 +122,9 @@
 
         <dt id="ground-truthing">Ground truthing</dt>
         <dd>Visiting a place to check what an image or map seems to show. (Lesson 7)</dd>
+
+        <dt id="half-life">Half-life</dt>
+        <dd>The time it takes for half of a radioactive substance to decay. For carbon-14 it is about 5,730 years. (Lesson 8)</dd>
 
         <dt id="hillshade">Hillshade</dt>
         <dd>A view of an elevation model lit from one side, as if by a low sun, so that slopes cast shadows. (Lesson 6)</dd>
@@ -129,7 +142,7 @@
         <dd>ResourceSat is an Indian satellite series. Its LISS-IV sensor records green, red and near-infrared bands with about 5.8 m detail. (Lesson 2)</dd>
 
         <dt id="metadata">Metadata</dt>
-        <dd>Information about data: what a layer is, where it came from, who made it and when. (Lesson 8)</dd>
+        <dd>Information about data: what a layer is, where it came from, who made it and when. (Lesson 9)</dd>
 
         <dt id="multispectral">Multispectral</dt>
         <dd>Recording several bands of light at once, usually including some our eyes cannot see. (Lesson 2)</dd>
@@ -139,6 +152,9 @@
 
         <dt id="nir">Near-infrared (NIR)</dt>
         <dd>Light just beyond what our eyes can see. Healthy plants reflect it strongly. (Lesson 2)</dd>
+
+        <dt id="night-lights">Night lights</dt>
+        <dd>Satellite images of how bright the ground is after dark. Used to follow the growth of towns and lighting around sites. The pixels are large, hundreds of metres across. (Modern tools)</dd>
 
         <dt id="palimpsest">Palimpsest</dt>
         <dd>A page written over many times with older writing still showing through. Used to describe landscapes that keep traces of earlier periods. (Lesson 1)</dd>
@@ -155,17 +171,23 @@
         <dt id="pixel">Pixel</dt>
         <dd>One small square of a raster image, holding one value. (Lesson 2)</dd>
 
+        <dt id="radiocarbon">Radiocarbon dating</dt>
+        <dd>Working out how long ago a plant or animal died by measuring how much radioactive carbon-14 is left in its remains, such as charcoal, wood, seeds or bone. (Lesson 8)</dd>
+
         <dt id="raster">Raster</dt>
-        <dd>Data stored as a grid of pixels, such as satellite images, scanned maps and elevation models. (Lesson 8)</dd>
+        <dd>Data stored as a grid of pixels, such as satellite images, scanned maps and elevation models. (Lesson 9)</dd>
 
         <dt id="remote-sensing">Remote sensing</dt>
         <dd>Studying the Earth's surface from a distance, using images from satellites, aircraft or drones. (Start here)</dd>
 
         <dt id="resolution">Resolution</dt>
-        <dd><strong>Spatial:</strong> the ground size of one pixel. <strong>Spectral:</strong> how many bands, and how narrow. <strong>Temporal:</strong> how often a place is imaged. (Lesson 2)</dd>
+        <dd><strong>Spatial:</strong> the ground size of one pixel. <strong>Spectral:</strong> how many bands, and how narrow. <strong>Temporal:</strong> how often a place is imaged. <strong>Radiometric:</strong> how many brightness levels each pixel can record, measured in bits. (Lesson 2)</dd>
 
         <dt id="rms">RMS error (residual)</dt>
         <dd>A measure of how well control points fit after georeferencing. Smaller is better, but it does not guarantee the whole map is correct. (Lesson 4)</dd>
+
+        <dt id="sar">SAR (synthetic aperture radar)</dt>
+        <dd>An imaging radar on a satellite. It sends out its own microwaves and records the echo, so it works through cloud and at night. Rough and built surfaces look bright; calm water looks dark. (Modern tools)</dd>
 
         <dt id="sentinel-2">Sentinel-2</dt>
         <dd>A pair of European satellites imaging the Earth every few days since 2015, freely available, with 10 m detail in the visible and near-infrared bands. (Lesson 2)</dd>
@@ -192,7 +214,7 @@
         <dd>Universal Transverse Mercator: a set of map zones with coordinates in metres. India spans zones 42N to 47N. (Hands-on: elevation)</dd>
 
         <dt id="vector">Vector</dt>
-        <dd>Data stored as points, lines and polygons defined by coordinates. (Lesson 8)</dd>
+        <dd>Data stored as points, lines and polygons defined by coordinates. (Lesson 9)</dd>
 
         <dt id="waypoint">Waypoint and track</dt>
         <dd>A waypoint is a single saved GPS location; a track is the path recorded as you walk. (Lesson 7)</dd>

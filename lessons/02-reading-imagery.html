@@ -23,6 +23,7 @@
           <li><a href="../start-here.html">Start here</a></li>
           <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
           <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../index.html#modern-tools">Modern tools</a></li>
           <li><a href="../data-sources.html">Data sources</a></li>
           <li><a href="../glossary.html">Glossary</a></li>
           <li><a href="../about.html">About</a></li>
@@ -31,19 +32,27 @@
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main">
 
-    <section class="page-header">
-      <p class="eyebrow">Lesson 2 of 9</p>
-      <h1>Reading satellite images</h1>
-      <p class="lead">
-        A satellite image is not just a photograph. Once you know what its
-        numbers and colours mean, it becomes a much richer source.
-      </p>
+    <section class="lesson-hero lesson-hero-l2">
+      <div class="container">
+        <p class="eyebrow">Lesson 2 of 10</p>
+        <h1>Reading satellite images</h1>
+        <p class="lead">
+          A satellite image is not just a photograph. Once you know what its
+          numbers and colours mean, it becomes a much richer source.
+        </p>
+      </div>
+      <p class="hero-credit">False colour Sentinel-2 image, central Bengaluru. Contains modified Copernicus Sentinel data 2026.</p>
+    </section>
+
+    <div class="container">
+
+    <section>
       <div class="learn">
         <h2>What you will learn</h2>
         <ul>
-          <li>The three kinds of "resolution": spatial, spectral and temporal.</li>
+          <li>The four kinds of "resolution": spatial, spectral, temporal and radiometric.</li>
           <li>What bands are, and why false colour images look so strange.</li>
           <li>The clues (interpretation keys) that experienced interpreters use.</li>
         </ul>
@@ -187,6 +196,25 @@
       </p>
     </section>
 
+    <!-- ===== Radiometric ===== -->
+    <section>
+      <h2>Radiometric resolution: how many shades</h2>
+      <p>
+        <strong>Radiometric resolution</strong> is how finely a sensor records
+        brightness: how many different values each pixel can hold. It is
+        measured in bits. An 8-bit image has 256 possible values per band.
+        Landsat 8 and 9 and Sentinel-2 record 12 bits, or 4,096 values, so they
+        can separate shades that an 8-bit image would merge into one.
+      </p>
+      <p>
+        For archaeology this matters because many buried features show up only
+        as very slight differences in tone: slightly damper soil over a filled
+        ditch, or crops a little greener over it. More shades make those small
+        differences easier to pick out, especially after stretching the
+        contrast in QGIS.
+      </p>
+    </section>
+
     <!-- ===== Interpretation keys ===== -->
     <section>
       <h2>Interpretation keys: the clues to look for</h2>
@@ -239,7 +267,7 @@
         </p>
         <ol>
           <li>Open the free <a href="https://browser.dataspace.copernicus.eu/" rel="noopener">Copernicus Browser</a> (you may need to create a free account).</li>
-          <li>Search for a heritage town near you and choose a recent Sentinel-2 image with little cloud.</li>
+          <li>Search for a site near you and choose a recent Sentinel-2 image with little cloud.</li>
           <li>Switch between the <em>True color</em> and <em>False color</em> visualisations.</li>
           <li>Note what stands out more in false colour: fields, parks, tree lines, water.</li>
           <li>Now pick an image from a different season and compare again.</li>
@@ -247,6 +275,45 @@
         <p>
           Later, in the <a href="../hands-on/qgis-basics.html">QGIS basics</a>
           exercise, you will make these band combinations yourself.
+        </p>
+      </div>
+
+      <figure>
+        <img src="../images/lesson2/copernicus-true-colour.png"
+             alt="Copernicus Browser showing a Sentinel-2 true colour image of central Bengaluru around the old fort and Pete, with green parks and grey built-up areas"
+             loading="lazy">
+        <img src="../images/lesson2/copernicus-false-colour.png"
+             alt="The same Sentinel-2 image of Bengaluru in false colour, where vegetation appears bright red and lakes appear dark"
+             loading="lazy">
+        <figcaption>
+          Central Bengaluru, around the old fort (Kote) and the old market town
+          (Pete), in a Sentinel-2 image of 1 June 2026: true colour (top) and
+          false colour (bottom). In false colour the tightly packed old town
+          stays grey, while parks, tree-lined avenues and the racecourse turn
+          bright red and lakes show up dark. The contrast makes the edge of the
+          dense historic core easier to follow.
+          Contains modified Copernicus Sentinel data 2026, viewed in the Copernicus Browser.
+        </figcaption>
+      </figure>
+
+      <div class="callout try">
+        <span class="label">Go further: sharper images from ResourceSat</span>
+        <p>
+          Sentinel-2 shows features about 10 m across or larger. For more detail,
+          try India's own ResourceSat satellites, whose LISS-IV sensor records
+          green, red and near-infrared at about 5.8 m.
+        </p>
+        <ol>
+          <li>Register on ISRO's <a href="https://bhoonidhi.nrsc.gov.in/" rel="noopener">Bhoonidhi</a> portal.</li>
+          <li>Search for the same site you looked at in the Copernicus Browser.</li>
+          <li>Choose a ResourceSat-2 or 2A LISS-IV scene with little cloud and download it. Check the terms shown for each product: some are free to download, others must be requested.</li>
+          <li>Open it in QGIS and display bands 4, 3 and 2 as red, green and blue to make a false colour composite.</li>
+        </ol>
+        <p>
+          LISS-IV has no blue band, so it cannot show true colour, but its false
+          colour shows fields, tree lines and old water channels in much finer
+          detail. The <a href="../hands-on/qgis-basics.html">QGIS basics</a>
+          exercise walks through loading the bands.
         </p>
       </div>
     </section>
@@ -267,6 +334,7 @@
       <a href="03-cropmarks.html">Lesson 3: Cropmarks and vegetation &rarr;</a>
     </nav>
 
+    </div>
   </main>
 
   <footer class="site-footer">

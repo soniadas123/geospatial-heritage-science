@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watching World Heritage Sites from Space | Geospatial Heritage Science</title>
+  <meta name="description" content="A Google Earth Engine app with four synced views of any World Heritage site: true colour, false colour, radar (SAR) and night lights, and how to read them together.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../index.html#modern-tools" aria-current="page">Modern tools</a></li>
+          <li><a href="../data-sources.html">Data sources</a></li>
+          <li><a href="../glossary.html">Glossary</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="lesson-hero lesson-hero-wh">
+      <div class="container">
+        <p class="eyebrow">Modern geospatial tools</p>
+        <h1>Watching World Heritage sites from space</h1>
+        <p class="lead">
+          One site, four views of it, side by side: what it looks like, how its
+          vegetation is doing, what is changing on the surface, and how bright
+          it is at night.
+        </p>
+      </div>
+      <p class="hero-credit">World Heritage Site Monitor at Nalanda, Bihar. Research and code by Sonia Das.</p>
+    </section>
+
+    <div class="container">
+
+    <section>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>What Google Earth Engine is, and why it matters for heritage.</li>
+          <li>What radar (SAR) and night-light images show.</li>
+          <li>How to read four different views of one site together.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Earth Engine ===== -->
+    <section>
+      <h2>What is Google Earth Engine?</h2>
+      <p>
+        In the hands-on exercises you download one satellite image at a time
+        and open it in QGIS. <strong>Google Earth Engine</strong> works the
+        other way round: decades of free satellite data are already stored in
+        the cloud, and you send short pieces of code to work on them in your
+        web browser. Nothing needs downloading, so comparing many dates or
+        many sites becomes quick.
+      </p>
+      <p>
+        Earth Engine is free for research, education and non-profit use,
+        after registering. Code written in it can be turned into an
+        <strong>app</strong>: a web page that anyone can open with a link,
+        without an account and without writing any code.
+      </p>
+    </section>
+
+    <!-- ===== The app ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">The app</span>
+        <h3>World Heritage Site Monitor</h3>
+        <p class="credit-line">Research and code by Sonia Das</p>
+        <p>
+          Built in Google Earth Engine. Pick a World Heritage site, and four
+          panels open side by side, showing the same place in four different
+          ways. The panels are linked: pan or zoom one, and the others follow,
+          so you never lose your place while comparing them.
+        </p>
+        <p>
+          <a class="button" href="https://ee-soniacivil.projects.earthengine.app/view/world-heritage-site" target="_blank" rel="noopener">Open the World Heritage Site Monitor</a>
+        </p>
+        <p>
+          This is a first version. It opens in a new tab and works best on a
+          desktop or laptop screen.
+        </p>
+      </div>
+
+      <figure>
+        <img src="../images/modern-tools/wh-monitor-nalanda.jpg"
+             alt="The World Heritage Site Monitor showing Nalanda in four linked panels: the site in 2024, a false colour composite from 2024, SAR from 2024 and night lights from 2023"
+             loading="lazy">
+        <figcaption>
+          The World Heritage Site Monitor open at the Archaeological Site of
+          Nalanda Mahavihara, Bihar (inscribed 2016). Research and code by
+          Sonia Das.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Four views ===== -->
+    <section>
+      <h2>The four views</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="num">Panel 1, 2024</span>
+          <h3>True colour</h3>
+          <p>What the site looks like to the eye: buildings, roads, fields and water. The starting point for every comparison (<a href="../lessons/02-reading-imagery.html">Lesson 2</a>).</p>
+        </div>
+        <div class="card">
+          <span class="num">Panel 2, 2024</span>
+          <h3>False colour</h3>
+          <p>Near-infrared shown as red, so healthy vegetation glows bright red. Good for gardens, fields, scrub growing over ruins, and water (<a href="../lessons/02-reading-imagery.html">Lesson 2</a>).</p>
+        </div>
+        <div class="card">
+          <span class="num">Panel 3, 2024</span>
+          <h3>Radar (SAR)</h3>
+          <p>The satellite sends out its own microwaves and records the echo. Rough and built surfaces look bright, calm water looks dark. It sees through cloud and at night.</p>
+        </div>
+        <div class="card">
+          <span class="num">Panel 4, 2023</span>
+          <h3>Night lights</h3>
+          <p>How bright the area is after dark. It shows towns growing, new roads and lighting creeping towards a site over the years.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Radar ===== -->
+    <section>
+      <h2>Radar: seeing through cloud</h2>
+      <p>
+        True and false colour images rely on sunlight, so clouds hide the
+        ground. In India that can mean months with no clear images during the
+        monsoon. <strong>Synthetic aperture radar (SAR)</strong> carries its
+        own source of energy, microwaves, which pass through cloud and work
+        day and night.
+      </p>
+      <p>
+        A radar image is not a photograph. It shows how strongly the surface
+        sends the microwaves back. Walls, buildings and rough ground send back
+        a lot and look bright. Smooth surfaces, such as still water or a
+        tarred road, bounce the signal away and look dark. Radar images also
+        have a grainy texture called <strong>speckle</strong>, which takes a
+        little practice to read past.
+      </p>
+    </section>
+
+    <!-- ===== Night lights ===== -->
+    <section>
+      <h2>Night lights: where people are</h2>
+      <p>
+        Satellites that photograph the Earth at night record the glow of
+        towns, roads and industry. For heritage, night lights are a quick way
+        to see pressure building around a site: a town spreading towards it,
+        a new highway, or a lit-up area inside what should be a quiet buffer
+        zone. The pixels are large, hundreds of metres across, so night lights
+        show the wider setting rather than individual buildings.
+      </p>
+    </section>
+
+    <!-- ===== Reading together ===== -->
+    <section>
+      <h2>Reading the four views together</h2>
+      <p>
+        Each view answers a different question. The value of the app is in
+        putting them side by side. Some examples of what to look for:
+      </p>
+      <ul>
+        <li><strong>A new bright patch on radar, new lights at night, and bare ground in true colour</strong> near a site's buffer zone: possibly new construction. Compare with the protected areas described in <a href="../lessons/10-ethics-and-protection.html">Lesson 10</a>.</li>
+        <li><strong>Bright red in false colour on top of a monument</strong>: vegetation growing over the structure, which can damage it.</li>
+        <li><strong>A dark area on radar that is green in true colour</strong>: possibly water or waterlogged ground, worth checking in a season with less rain.</li>
+        <li><strong>No change in any view</strong>: also a useful record. Note the date.</li>
+      </ul>
+      <p>
+        As always, a signal is a question, not an answer. The way to confirm
+        it is to check on the ground (<a href="../lessons/07-ground-truthing.html">Lesson 7</a>).
+      </p>
+    </section>
+
+    <!-- ===== Limits ===== -->
+    <section>
+      <div class="callout note">
+        <span class="label">Know the limits</span>
+        <ul>
+          <li>The four views have different pixel sizes. Night lights are much coarser than the others.</li>
+          <li>Clouds and haze affect true and false colour. Radar is not affected, but speckle makes small features hard to see.</li>
+          <li>The views may not come from exactly the same date. Check the dates before drawing conclusions about change.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <ol>
+          <li>Open the <a href="https://ee-soniacivil.projects.earthengine.app/view/world-heritage-site" target="_blank" rel="noopener">World Heritage Site Monitor</a> on a desktop or laptop.</li>
+          <li>Pick a World Heritage site in India that you know or would like to know.</li>
+          <li>Look at each of the four panels in turn. For each one, write down one thing it shows that the other three do not.</li>
+          <li>Pan to the edge of the site. Is anything changing around it: new bright patches on radar, or new lights at night?</li>
+          <li>Add your notes, with the date, to your table of sites.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Code ===== -->
+    <section>
+      <h2>The code behind the app</h2>
+      <div class="card locked" aria-disabled="true">
+        <span class="lock-badge">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Coming soon
+        </span>
+        <p>
+          The Earth Engine code for this app will be shared here, with notes,
+          so you can see how each view is made and adapt it for other sites.
+        </p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Section navigation">
+      <a href="../index.html#hands-on">&larr; Hands-on practice</a>
+      <a href="../index.html#path">Back to all lessons &rarr;</a>
+    </nav>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
