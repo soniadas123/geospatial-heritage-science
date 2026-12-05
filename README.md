@@ -61,5 +61,13 @@ script.js       mobile menu
 ## Contributing
 Corrections and suggestions are welcome. Please open an issue or a pull request.
 
+## Licence
+- **Content** (lessons, guides, glossary, diagrams and original images): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse and adapt freely, with credit.
+- **Code** (`style.css`, `script.js`, HTML markup): MIT.
+
+Suggested credit: *Geospatial Heritage Science by Sonia Das, licensed under CC BY 4.0.*
+
+Copernicus imagery, third-party interfaces shown in screenshots, and cited publications keep their own terms. See [LICENSE](LICENSE) for details.
+
 ## Credits
 Satellite imagery in screenshots contains modified Copernicus Sentinel data, viewed in the Copernicus Browser and Google Earth Engine. Diagrams on this site are AI-generated illustrations, reviewed by a human.

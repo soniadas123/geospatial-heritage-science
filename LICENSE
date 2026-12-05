@@ -1,0 +1,65 @@
+Geospatial Heritage Science
+Copyright (c) 2026 Sonia Das
+
+This repository uses two licences.
+
+1. CONTENT: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   Applies to the written content of the site (lessons, hands-on guides,
+   glossary and other text), diagrams and original images.
+
+2. CODE: MIT License
+   Applies to the website code: style.css, script.js, and the HTML markup
+   and structure of the pages.
+
+Not covered by these licences
+- Copernicus Sentinel imagery shown in screenshots: "Contains modified
+  Copernicus Sentinel data", used under the Copernicus data terms.
+- Interface elements of third-party tools visible in screenshots, such as
+  the Copernicus Browser, Google Earth Engine and Google Maps attribution.
+- Publications, datasets and websites that are linked or cited; these
+  remain with their authors and publishers.
+
+Suggested credit when reusing content:
+  "Geospatial Heritage Science by Sonia Das, licensed under CC BY 4.0"
+  with a link to https://soniadas123.github.io/geospatial-heritage-science/
+
+-------------------------------------------------------------------------------
+CC BY 4.0
+-------------------------------------------------------------------------------
+
+You are free to share (copy and redistribute the material in any medium or
+format) and adapt (remix, transform and build upon the material) for any
+purpose, even commercially, under the following terms:
+
+  Attribution: you must give appropriate credit, provide a link to the
+  licence, and indicate if changes were made.
+
+  No additional restrictions: you may not apply legal terms or technological
+  measures that legally restrict others from doing anything the licence
+  permits.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+-------------------------------------------------------------------------------
+MIT License
+-------------------------------------------------------------------------------
+
+Copyright (c) 2026 Sonia Das
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
