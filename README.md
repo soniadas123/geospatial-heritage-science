@@ -37,15 +37,6 @@ Also: a Start here page, a list of free data sources, and a glossary of every te
 - **No code first.** Lessons start with point-and-click tools; code comes later, and is optional.
 - **Original material.** Published research is cited by DOI rather than reproduced.
 
-## Run it locally
-The site is plain HTML and CSS with no build step. Open `index.html` in a browser, or serve the folder:
-
-```
-python -m http.server 8000
-```
-
-then visit http://localhost:8000.
-
 ## Structure
 
 ```
