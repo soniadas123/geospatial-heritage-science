@@ -265,9 +265,6 @@ figure img + img { margin-top: 12px; }
 .diagram .stroke-try { stroke: var(--try); }
 .diagram .fill-try { fill: var(--try); }
 .diagram .fill-ground { fill: var(--accent-soft); }
-.diagram .fill-bg { fill: var(--bg); }
-.diagram .fill-surface { fill: var(--surface); }
-.diagram .stroke-border { stroke: var(--border); }
 
 /* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; margin: 16px 0; }
