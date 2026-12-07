@@ -19,28 +19,33 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-          <li><a href="../index.html">Home</a></li>
           <li><a href="../start-here.html">Start here</a></li>
           <li><a href="../index.html#path" aria-current="page">Lessons</a></li>
           <li><a href="../index.html#hands-on">Hands-on</a></li>
           <li><a href="../index.html#modern-tools">Modern tools</a></li>
-          <li><a href="../data-sources.html">Data sources</a></li>
-          <li><a href="../glossary.html">Glossary</a></li>
           <li><a href="../about.html">About</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main">
 
-    <section class="page-header">
-      <p class="eyebrow">Lesson 1 of 10</p>
-      <h1>Seeing from above</h1>
-      <p class="lead">
-        Why a view from the sky reveals patterns that are almost impossible to
-        notice while you are standing in a field.
-      </p>
+    <section class="lesson-hero lesson-hero-l1">
+      <div class="container">
+        <p class="eyebrow">Lesson 1 of 10</p>
+        <h1>Seeing from above</h1>
+        <p class="lead">
+          Why a view from the sky reveals patterns that are almost impossible to
+          notice while you are standing in a field.
+        </p>
+      </div>
+      <p class="hero-credit">Chikkajala Fort, April 2012. Image: Google Earth, &copy; 2026 Maxar Technologies.</p>
+    </section>
+
+    <div class="container">
+
+    <section>
       <div class="learn">
         <h2>What you will learn</h2>
         <ul>
@@ -197,6 +202,63 @@
       </div>
     </section>
 
+    <!-- ===== Then and now ===== -->
+    <section>
+      <h2>Then and now: watch the land around a fort change</h2>
+      <p>
+        A fort never stands alone. The fields, scrub, tanks and paths around it
+        show how people used the land, and these surroundings change much
+        faster than the fort itself. Most imagery viewers keep older images, so
+        you can compare the same place across years and see the change happen.
+      </p>
+
+      <figure>
+        <img src="../images/lesson1/chikkajala-2012.jpg"
+             alt="Google Earth image from April 2012 of Chikkajala Fort, a round walled enclosure with trees inside, surrounded by open dry scrubland beside a highway"
+             loading="lazy">
+        <img src="../images/lesson1/chikkajala-2026.jpg"
+             alt="Google Earth image from February 2026 of the same fort, now hemmed in by an elevated line along the highway, large sheds to the north-east and new building plots to the east"
+             loading="lazy">
+        <figcaption>
+          Chikkajala Fort, near Devanahalli, in April 2012 (top) and February
+          2026 (bottom). In 2012 the round fort sits in open scrubland beside
+          the highway. By 2026 an elevated line runs along the highway, large
+          sheds stand to the north-east and new plots and buildings press
+          against the fort wall to the east. The fort survives as a small green
+          island in a changed landscape.
+          <br>Images: Google Earth. Imagery &copy; 2026 Maxar Technologies (2012)
+          and &copy; 2026 Airbus (2026).
+        </figcaption>
+      </figure>
+
+      <div class="callout try">
+        <span class="label">Try it yourself: compare the years</span>
+        <ol>
+          <li>In Google Earth Pro, open <strong>Historical Imagery</strong>
+            (the clock icon in the toolbar) and drag the time slider. In
+            <a href="https://livingatlas.arcgis.com/wayback/" rel="noopener">World Imagery Wayback</a>,
+            or any viewer that offers older imagery, pick different dates.</li>
+          <li>Zoom out so you can see the land around the fort, not just the fort.</li>
+          <li>Note what changes: fields turning into buildings, new roads,
+            tanks shrinking or filled in, trees cleared or planted.</li>
+          <li>Ask what the change means for the site. Is its setting being
+            lost? Are traces you could see in older images now under buildings?</li>
+        </ol>
+        <p>Some places to start:</p>
+        <ul>
+          <li><strong>Badami</strong>: forts on the hills on either side of the old tank.</li>
+          <li><strong>Devanahalli</strong>: a fort town north of Bengaluru, close to the airport.</li>
+          <li><strong>Chikkajala Fort</strong>: the small round fort shown above, on the airport highway.</li>
+        </ul>
+        <p>
+          Then look for a fort in your own district or hometown. Save a
+          screenshot of each year with its imagery date, and keep short notes
+          on what you see. A record like this is useful evidence of how
+          heritage landscapes are changing, an idea Lesson 10 comes back to.
+        </p>
+      </div>
+    </section>
+
     <!-- ===== Mistakes ===== -->
     <section>
       <h2>Common beginner mistakes</h2>
@@ -212,11 +274,13 @@
       <a href="02-reading-imagery.html">Lesson 2: Reading satellite images &rarr;</a>
     </nav>
 
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>Resources: <a href="../data-sources.html">Data sources</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="https://soniadas123.github.io/invisible-atlas-quiz/" target="_blank" rel="noopener">The Invisible Atlas quiz</a></p>
       <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
       <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
       <p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>; code MIT.</p>

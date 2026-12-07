@@ -101,7 +101,6 @@ img, svg { max-width: 100%; height: auto; }
   text-decoration: none;
   white-space: nowrap;
 }
-.brand span { color: var(--accent); }
 
 .nav-toggle {
   display: none;
@@ -366,7 +365,9 @@ section[id] { scroll-margin-top: 72px; }
   font-size: 0.72rem;
   color: rgba(255,255,255,0.8);
 }
+.lesson-hero-l1 { background-image: url("images/lesson1/hero-chikkajala-2012.jpg"); }
 .lesson-hero-l2 { background-image: url("images/lesson2/hero-fcc.jpg"); }
+.lesson-hero-l3 { background-image: url("images/lesson3/hero-cropmarks.svg"); }
 .lesson-hero-wh { background-image: url("images/modern-tools/hero-wh-monitor.jpg"); }
 
 /* Clear author credit next to a tool or app */

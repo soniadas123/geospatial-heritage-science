@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story Maps and Web Maps with GeoLibre | Geospatial Heritage Science</title>
+  <meta name="description" content="Use the free, open-source GeoLibre to turn notes on a heritage site into a story map, a shareable interactive web map and clear visualisations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Geospatial <span>Heritage Science</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../start-here.html">Start here</a></li>
+          <li><a href="../index.html#path">Lessons</a></li>
+          <li><a href="../index.html#hands-on">Hands-on</a></li>
+          <li><a href="../index.html#modern-tools" aria-current="page">Modern tools</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="page-header">
+      <p class="eyebrow">Modern geospatial tools</p>
+      <h1>Tell the story of a site with GeoLibre</h1>
+      <p class="lead">
+        Notes, screenshots and coordinates are only half the work. The other
+        half is showing what you found so that others can follow it: as a
+        story, as a map they can explore, or as a clear picture of a pattern.
+      </p>
+      <div class="learn">
+        <h2>What you will learn</h2>
+        <ul>
+          <li>How to build a story map that flies from one view of a site to the next.</li>
+          <li>How to share an interactive web map with a link or a single HTML file.</li>
+          <li>Ways to style data so patterns stand out: colours by category, heatmaps, 3D and before/after comparisons.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Intro ===== -->
+    <section>
+      <h2>From viewer to storyteller</h2>
+      <p>
+        <a href="https://geolibre.app/" rel="noopener">GeoLibre</a> is a free,
+        open-source GIS from the opengeos project. It runs in any modern
+        browser at <a href="https://web.geolibre.app/" rel="noopener">web.geolibre.app</a>,
+        or as a desktop app for Windows, macOS and Linux. In
+        <a href="../hands-on/globe-viewers.html">Hands-on 1</a> it is used to
+        look at imagery and mark places. This page covers three things it can
+        do beyond that: story maps, web maps you can share, and
+        visualisations.
+      </p>
+      <p>
+        The menu names below follow the official
+        <a href="https://geolibre.app/getting-started/" rel="noopener">GeoLibre documentation</a>.
+        GeoLibre is new and changes quickly, so if a button has moved, check
+        the documentation page linked in each section.
+      </p>
+    </section>
+
+    <!-- ===== Story maps ===== -->
+    <section>
+      <h2>Story maps</h2>
+      <p>
+        A <strong>story map</strong> is a map that tells a story in
+        <strong>chapters</strong>. Each chapter is a saved map view with a
+        short title, a few lines of text and, if you like, a picture. As the
+        reader moves from one chapter to the next, the map flies to the next
+        view. It is a good way to walk someone through a site: first the wide
+        landscape, then the details.
+      </p>
+      <div class="callout try">
+        <span class="label">How to make one</span>
+        <ol>
+          <li>Open your project and choose <strong>Project &gt; Story Map</strong>.</li>
+          <li>To see how a finished story works, click <strong>Load sample story</strong>. Then clear it and start your own.</li>
+          <li>Fill in the story's <strong>Title</strong>, <strong>Subtitle</strong> and <strong>Byline</strong>.</li>
+          <li>Move the map to the first view you want, then click <strong>Add chapter</strong>. The chapter remembers that view.</li>
+          <li>Give the chapter a title and a short description. You can add a picture with an image link, and choose how the map moves to it (for example, <em>flyTo</em>).</li>
+          <li>Repeat for each chapter. If you change your mind about a view, move the map and click <strong>Set to current view</strong>. Use the arrows to reorder chapters.</li>
+          <li>Click <strong>Present</strong>, then <strong>Play automatically</strong>, to watch your story.</li>
+        </ol>
+        <p>
+          To share it, use <strong>Export HTML</strong>. This saves the whole
+          story as a single web page that you can put online, for example on
+          GitHub Pages. <strong>Handout (PDF)</strong> saves it as a printable
+          document instead. Full details:
+          <a href="https://geolibre.app/user-guide/storymaps/" rel="noopener">Story maps guide</a>.
+        </p>
+      </div>
+      <p>
+        A simple heritage story needs only four or five chapters. For a fort
+        town, for example:
+      </p>
+      <ol>
+        <li><strong>The setting:</strong> the whole town and its surroundings, hills, rivers and tanks (<a href="../lessons/01-seeing-from-above.html">Lesson 1</a>).</li>
+        <li><strong>The fort line:</strong> curved roads or tree lines that trace the old wall.</li>
+        <li><strong>The old map:</strong> a georeferenced old map laid over the modern image (<a href="../lessons/04-old-maps.html">Lesson 4</a>).</li>
+        <li><strong>Then and now:</strong> what has changed around the site in recent years.</li>
+        <li><strong>Questions:</strong> what still needs checking on the ground (<a href="../lessons/07-ground-truthing.html">Lesson 7</a>).</li>
+      </ol>
+    </section>
+
+    <!-- ===== Web maps ===== -->
+    <section>
+      <h2>Interactive web maps</h2>
+      <p>
+        A story map leads the reader along a set path. An
+        <strong>interactive web map</strong> lets them explore on their own:
+        pan, zoom, switch layers on and off, and click on features. GeoLibre
+        offers three ways to share one.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Share a link</h3>
+          <p><strong>Project &gt; Share...</strong> uploads your project and gives you a public link. You need to sign in. Layers from files on your own computer are not uploaded, so use online layers for anything you want others to see.</p>
+        </div>
+        <div class="card">
+          <h3>Export as HTML</h3>
+          <p><strong>Project &gt; Export &gt; Export as HTML...</strong> saves the map as one HTML file. Anyone can open it in a browser. It needs an internet connection to load.</p>
+        </div>
+        <div class="card">
+          <h3>Embed in a web page</h3>
+          <p>A shared map can be placed inside another web page, such as a project or department website, using an <code>iframe</code>. See the <a href="https://geolibre.app/user-guide/embedding/" rel="noopener">embedding guide</a>.</p>
+        </div>
+      </div>
+      <p>
+        More on saving, exporting and sharing projects:
+        <a href="https://geolibre.app/user-guide/projects/" rel="noopener">Projects guide</a>.
+      </p>
+      <div class="callout note">
+        <span class="label">Think before you share</span>
+        <p>
+          A shared map is public. Exact locations of unprotected or
+          undocumented sites can attract looting or damage. Before sharing,
+          decide whether to show precise points, a rough area, or nothing at
+          all. <a href="../lessons/10-ethics-and-protection.html">Lesson 10</a>
+          discusses this in more detail.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Visualisation ===== -->
+    <section>
+      <h2>Visualisations: making patterns visible</h2>
+      <p>
+        The same points or shapes can tell very different stories depending
+        on how they are drawn. GeoLibre includes several ways to style and
+        show data. Some uses for heritage work:
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Colour by category</h3>
+          <p>The <em>categorized</em> style gives each type of site its own colour: forts, temples, tanks, inscriptions. Patterns in where each type appears become easy to see.</p>
+        </div>
+        <div class="card">
+          <h3>Graduated colours and sizes</h3>
+          <p>The <em>graduated</em> style shades features by a number, such as area or estimated date, so larger or older sites stand out.</p>
+        </div>
+        <div class="card">
+          <h3>Heatmaps and clusters</h3>
+          <p>A <em>heatmap</em> shows where finds or sites are most densely packed. <em>Clustering</em> groups nearby points so a busy map stays readable.</p>
+        </div>
+        <div class="card">
+          <h3>Charts</h3>
+          <p>Charts from the attribute table, and bar, pie or line charts in the print layout, summarise your table of sites: for example, how many of each type.</p>
+        </div>
+        <div class="card">
+          <h3>3D views</h3>
+          <p>Switch the map to a 3D globe under <strong>View &gt; Rendering engine</strong>, and raise shapes by a value (extrusion) to see a site in its terrain.</p>
+        </div>
+        <div class="card">
+          <h3>Before and after</h3>
+          <p>The <strong>Layer swipe</strong> plugin slides a bar between two layers, such as an old map and a new image. <strong>Time slider</strong> and <strong>Timelapse</strong> step through change over time.</p>
+        </div>
+      </div>
+      <p>
+        See the <a href="https://geolibre.app/features/" rel="noopener">feature list</a>
+        and the <a href="https://geolibre.app/user-guide/plugins/" rel="noopener">plugins guide</a>
+        for everything available.
+      </p>
+    </section>
+
+    <!-- ===== Limits ===== -->
+    <section>
+      <div class="callout note">
+        <span class="label">Know the limits</span>
+        <ul>
+          <li>The browser version cannot open and save local files as freely as the desktop app. For larger projects, install the desktop app.</li>
+          <li>Shared links do not include layers loaded from your own computer.</li>
+          <li>Exported HTML maps need an internet connection to load the map.</li>
+          <li>A good-looking map is not proof. Every pattern still needs checking against other sources and on the ground.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Try it ===== -->
+    <section>
+      <div class="callout try">
+        <span class="label">Try it yourself</span>
+        <ol>
+          <li>Open <a href="https://web.geolibre.app/" rel="noopener">web.geolibre.app</a> or the desktop app.</li>
+          <li>Pick a fort town, for example Devanahalli or Badami, or one near you.</li>
+          <li>Make a story map with four chapters: the setting, the fort line, one detail, and what has changed around the site.</li>
+          <li>Add one layer of your own points (from your table of sites) and give it a categorized style.</li>
+          <li>Export the story as HTML and open the file in your browser. Does the story make sense to someone who has never seen the place?</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Further reading ===== -->
+    <section>
+      <h2>Further reading</h2>
+      <ul>
+        <li><a href="https://geolibre.app/getting-started/" rel="noopener">GeoLibre: getting started</a></li>
+        <li><a href="https://geolibre.app/user-guide/storymaps/" rel="noopener">GeoLibre: story maps</a></li>
+        <li><a href="https://geolibre.app/user-guide/projects/" rel="noopener">GeoLibre: saving, exporting and sharing projects</a></li>
+        <li><a href="https://geolibre.app/user-guide/embedding/" rel="noopener">GeoLibre: embedding and sharing</a></li>
+        <li><a href="https://geolibre.app/user-guide/plugins/" rel="noopener">GeoLibre: plugins</a></li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Section navigation">
+      <a href="world-heritage-monitor.html">&larr; Watching World Heritage sites</a>
+      <a href="../index.html#path">Back to all lessons &rarr;</a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
+      <p>Resources: <a href="../data-sources.html">Data sources</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="https://soniadas123.github.io/invisible-atlas-quiz/" target="_blank" rel="noopener">The Invisible Atlas quiz</a></p>
+      <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
+      <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
+      <p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>; code MIT.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
