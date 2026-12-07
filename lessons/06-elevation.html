@@ -61,7 +61,7 @@
       <p>Two terms are worth knowing:</p>
       <ul>
         <li><strong>Surface model (DSM):</strong> the height of whatever is on top, including trees and buildings. Most free global datasets are close to this.</li>
-        <li><strong>Terrain model (DTM):</strong> the height of the bare ground, with trees and buildings removed. Best for archaeology, but harder to get.</li>
+        <li><strong>Terrain model (DTM):</strong> the height of the bare ground, with trees and buildings removed. Best for archaeology. FABDEM (below) is a free global version.</li>
       </ul>
 
       <h3>Where elevation data comes from</h3>
@@ -74,11 +74,21 @@
             <tr><td>SRTM (NASA, 2000)</td><td>Radar from the Space Shuttle</td><td>About 30 m, free worldwide</td></tr>
             <tr><td>CartoDEM (ISRO)</td><td>Stereo images from Cartosat-1</td><td>About 30 m free version for India</td></tr>
             <tr><td>Copernicus DEM, ALOS World 3D</td><td>Radar and stereo satellites</td><td>About 30 m, free worldwide</td></tr>
+            <tr><td>FABDEM (University of Bristol, 2022)</td><td>Copernicus DEM with trees and buildings removed by machine learning</td><td>About 30 m, free worldwide for non-commercial use; the closest free option to a bare-earth terrain model</td></tr>
             <tr><td>Your own DEM from stereo pairs</td><td>Photogrammetry software on two overlapping images</td><td>A few metres, depending on the images</td></tr>
             <tr><td>LiDAR</td><td>Laser pulses from aircraft or drones, some reaching the ground through trees</td><td>Under 1 m, but rarely openly available in India</td></tr>
           </tbody>
         </table>
       </div>
+      <p>
+        <strong>FABDEM</strong> (Forest And Buildings removed Copernicus DEM) is
+        the newest of the free global datasets, and the most useful starting
+        point for heritage work. Because trees and buildings have been removed,
+        a mound is less likely to be confused with a patch of trees or a cluster
+        of modern houses. It is free for study and research, but not for
+        commercial work (CC BY-NC-SA 4.0 licence). Its pixels are still about
+        30 m, so very small features are still averaged away.
+      </p>
       <p>
         A <strong>stereo pair</strong> is two images of the same place taken from
         slightly different angles, just like your two eyes. Software can measure
@@ -227,7 +237,7 @@
     <section>
       <h2>Common beginner mistakes</h2>
       <ul>
-        <li><strong>Reading tree tops as mounds.</strong> Most free DEMs include trees and buildings. Check what is on the surface in a satellite image.</li>
+        <li><strong>Reading tree tops as mounds.</strong> Most free DEMs include trees and buildings. Check what is on the surface in a satellite image. Where possible, start with FABDEM, which has trees and buildings removed.</li>
         <li><strong>Leaving the default colour stretch.</strong> Without stretching, small mounds are invisible.</li>
         <li><strong>Trusting heights too precisely.</strong> Free DEMs can be off by several metres. Use them for shape and relative height, not exact figures.</li>
         <li><strong>Lighting from one direction only.</strong> A feature parallel to the light casts no shadow. Change the hillshade angle.</li>
