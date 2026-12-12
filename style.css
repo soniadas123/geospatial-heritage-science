@@ -130,6 +130,42 @@ img, svg { max-width: 100%; height: auto; }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] { color: var(--accent); }
 
+/* Drop-down lists under Lessons and Hands-on (built by script.js) */
+.has-dropdown { position: relative; }
+.site-nav .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  z-index: 20;
+  min-width: 260px;
+  flex-direction: column;
+  gap: 0;
+  padding: 8px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown { display: flex; }
+.has-dropdown::after {               /* invisible bridge so the list stays open while the mouse moves down */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+}
+.dropdown a,
+.dropdown .soon {
+  display: block;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+.dropdown a:hover { background: rgba(255, 255, 255, 0.05); }
+.dropdown .soon { color: var(--muted); opacity: 0.55; font-size: 0.95rem; }
+
 @media (max-width: 900px) {
   .nav-toggle { display: block; }
   .site-nav {
@@ -144,6 +180,21 @@ img, svg { max-width: 100%; height: auto; }
   }
   .site-nav.open { display: block; }
   .site-nav ul { flex-direction: column; gap: 10px; }
+  .site-nav { max-height: calc(100vh - 60px); overflow-y: auto; }
+  /* On small screens the drop-downs are always open, as indented lists */
+  .site-nav .dropdown {
+    display: flex;
+    position: static;
+    min-width: 0;
+    padding: 6px 0 0 14px;
+    border: none;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    gap: 4px;
+  }
+  .has-dropdown::after { display: none; }
+  .dropdown a, .dropdown .soon { padding: 2px 0; white-space: normal; }
 }
 
 /* ---------- Hero (home page) ---------- */
@@ -368,6 +419,8 @@ section[id] { scroll-margin-top: 72px; }
 .lesson-hero-l1 { background-image: url("images/lesson1/hero-chikkajala-2012.jpg"); }
 .lesson-hero-l2 { background-image: url("images/lesson2/hero-fcc.jpg"); }
 .lesson-hero-l3 { background-image: url("images/lesson3/hero-cropmarks.svg"); }
+.lesson-hero-l4 { background-image: url("images/lesson4/hero-asi-sarnath.jpg"); }
+.lesson-hero-l5 { background-image: url("images/lesson5/hero-corona-bengaluru.jpg"); }
 .lesson-hero-wh { background-image: url("images/modern-tools/hero-wh-monitor.jpg"); }
 
 /* Clear author credit next to a tool or app */

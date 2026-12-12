@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,16 +29,24 @@
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main">
 
-    <section class="page-header">
-      <p class="eyebrow">Lesson 5 of 10</p>
-      <h1>Old satellite photographs</h1>
-      <p class="lead">
-        During the Cold War, spy satellites photographed much of the world on
-        film. Those photographs are now public, and they show landscapes as
-        they were before tractors, new canals and urban sprawl.
-      </p>
+    <section class="lesson-hero lesson-hero-l5">
+      <div class="container">
+        <p class="eyebrow">Lesson 5 of 10</p>
+        <h1>Old satellite photographs</h1>
+        <p class="lead">
+          During the Cold War, spy satellites photographed much of the world on
+          film. Those photographs are now public, and they show landscapes as
+          they were before tractors, new canals and urban sprawl.
+        </p>
+      </div>
+      <p class="hero-credit">Declassified CORONA image of central Bengaluru. Courtesy of the U.S. Geological Survey (EarthExplorer).</p>
+    </section>
+
+    <div class="container">
+
+    <section>
       <div class="learn">
         <h2>What you will learn</h2>
         <ul>
@@ -194,15 +202,38 @@
         <span class="label">Try it yourself</span>
         <ol>
           <li>Sign in to <a href="https://earthexplorer.usgs.gov/" rel="noopener">USGS EarthExplorer</a> (the free account from <a href="../start-here.html">Start here</a>).</li>
-          <li>In the <em>Search Criteria</em> tab, find a town or site you know.</li>
+          <li>In the <em>Search Criteria</em> tab, search for a city such as New Delhi or Bangalore. Start with New Delhi.</li>
           <li>In the <em>Data Sets</em> tab, open <em>Declassified Data</em> and tick the CORONA set.</li>
           <li>Run the search and open the small preview images in the <em>Results</em> tab. Previews are free to view.</li>
           <li>Compare one preview with a modern image of the same place. What has disappeared?</li>
         </ol>
         <p>
           Previews are low resolution, but they are enough to judge whether a
-          frame is worth downloading in full.
+          frame is worth downloading in full. For some cities the frames are
+          not available to download, so the search may show previews you
+          cannot get in full. If that happens, try another city or a
+          different mission.
         </p>
+        <p>
+          Another free place to explore CORONA is the
+          <a href="https://corona.cast.uark.edu/" rel="noopener">CORONA Atlas &amp; Referencing System</a>
+          from the Center for Advanced Spatial Technology, University of
+          Arkansas. Its world map shows the outlines of CORONA frames that have
+          already been processed and lined up with modern maps, which can be
+          viewed in the browser. Coverage of India is still small, so it works
+          best alongside EarthExplorer.
+        </p>
+        <figure>
+          <img src="../images/lesson5/corona-atlas.jpg"
+               alt="CORONA Atlas web map of the world with red outlines marking processed CORONA frames, many across the Middle East and a few in India"
+               loading="lazy">
+          <figcaption>
+            The CORONA Atlas map. Each red outline is a CORONA frame that can be
+            viewed. Screenshot of the CORONA Atlas &amp; Referencing System,
+            Center for Advanced Spatial Technology, University of Arkansas;
+            basemap by Esri and its data providers.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -222,6 +253,7 @@
       <a href="06-elevation.html">Lesson 6: Height and terrain &rarr;</a>
     </nav>
 
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -234,6 +266,6 @@
     </div>
   </footer>
 
-  <script src="../script.js"></script>
+  <script src="../script.js?v=5"></script>
 </body>
 </html>
