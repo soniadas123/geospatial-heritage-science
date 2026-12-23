@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Height and Terrain | Geospatial Heritage Science</title>
   <meta name="description" content="Lesson 6: elevation models, and how they reveal mounds, ridges and other subtle changes in height.">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#12404e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Height and Terrain | Geospatial Heritage Science">
+  <meta property="og:description" content="Lesson 6: elevation models, and how they reveal mounds, ridges and other subtle changes in height.">
+  <meta property="og:url" content="https://soniadas123.github.io/geospatial-heritage-science/lessons/06-elevation.html">
+  <meta property="og:image" content="https://soniadas123.github.io/geospatial-heritage-science/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,6 +53,7 @@
       <p class="hero-credit">Elevation around Nalanda, Bihar. GEM-15, Google Research (CC BY 4.0). Imagery &copy; 2026 Airbus, CNES / Airbus, Landsat / Copernicus, Maxar Technologies.</p>
     </section>
 
+    <div class="page">
     <div class="container">
 
     <section>
@@ -179,7 +188,7 @@
       </div>
 
       <figure>
-        <div class="compare">
+        <div class="reveal" data-left="Satellite image" data-right="Elevation (GEM-15)">
           <img src="../images/lesson6/nalanda-satellite.jpg" width="1100" height="866"
                alt="Satellite image of Nalanda, Bihar, showing fields, villages, long rectangular ponds and the excavated ruins near the centre"
                loading="lazy">
@@ -316,6 +325,32 @@
           <p>Drape a satellite image over the DEM and tilt it, to understand how a site sits in hilly ground.</p>
         </div>
       </div>
+
+      <div class="tool" id="shade-tool" hidden>
+        <h3>Try it here: move the sun</h3>
+        <p>
+          This made-up field hides a low square mound, a filled ditch around it and a long straight bank.
+          Change the light and see what appears.
+        </p>
+        <canvas width="720" height="400" role="img" aria-label="Hillshade of an invented field with a square mound, a ditch and a straight bank"></canvas>
+        <div class="tool-columns">
+          <div>
+            <label for="sun-dir">Light comes from: <output id="sun-dir-out" for="sun-dir"></output></label>
+            <input type="range" id="sun-dir" min="0" max="355" step="5" value="315">
+          </div>
+          <div>
+            <label for="sun-alt">Height of the sun: <output id="sun-alt-out" for="sun-alt"></output></label>
+            <input type="range" id="sun-alt" min="5" max="85" step="5" value="25">
+          </div>
+        </div>
+        <div class="tool-buttons">
+          <button type="button" data-dir="315" data-alt="25">Usual setting, from the north-west</button>
+          <button type="button" data-dir="60" data-alt="25">Light along the bank</button>
+          <button type="button" data-dir="150" data-alt="10">Low light, across the bank</button>
+          <button type="button" data-dir="315" data-alt="85">Sun almost overhead</button>
+        </div>
+        <p class="tool-note">Invented heights, drawn by the page itself. Not a real place. The slopes are exaggerated so the shading is easy to see.</p>
+      </div>
     </section>
 
     <!-- ===== Field ===== -->
@@ -372,11 +407,34 @@
       </ul>
     </section>
 
+    <!-- ===== Check yourself ===== -->
+    <section>
+      <h2>Check yourself</h2>
+      <div class="quiz">
+        <p>Answer in your head first, then open each question.</p>
+        <details>
+          <summary>What is the difference between a DSM and a DTM?</summary>
+          <p>A DSM follows the top of whatever is there, including trees and buildings. A DTM estimates the bare ground.</p>
+        </details>
+        <details>
+          <summary>Why can a small mound disappear in a 30 m DEM?</summary>
+          <p>Each pixel stores one height for its whole square, so a mound only a few pixels wide, or smaller, is averaged away.</p>
+        </details>
+        <details>
+          <summary>A bank does not show in your hillshade. What should you try?</summary>
+          <p>Change the direction of the light. A feature parallel to the light casts no shadow.</p>
+        </details>
+        <p class="done-row"><button type="button" class="button" id="mark-done" hidden>Mark this lesson as done</button></p>
+        <p class="tool-note" id="done-note" hidden>Your progress is saved only in this browser. Nothing is sent anywhere.</p>
+      </div>
+    </section>
+
     <nav class="pager" aria-label="Lesson navigation">
       <a href="05-old-satellite-images.html">&larr; Lesson 5: Old satellite photographs</a>
       <a href="07-ground-truthing.html">Lesson 7: Checking on the ground &rarr;</a>
     </nav>
 
+    </div>
     </div>
   </main>
 
@@ -391,6 +449,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=5"></script>
+  <script src="../script.js?v=6"></script>
+  <script src="../tools.js?v=1"></script>
 </body>
 </html>

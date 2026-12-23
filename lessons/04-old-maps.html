@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Old Maps as Evidence | Geospatial Heritage Science</title>
   <meta name="description" content="Lesson 4: using historical maps and travellers' accounts as data, and lining them up with modern images through georeferencing.">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#12404e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Old Maps as Evidence | Geospatial Heritage Science">
+  <meta property="og:description" content="Lesson 4: using historical maps and travellers' accounts as data, and lining them up with modern images through georeferencing.">
+  <meta property="og:url" content="https://soniadas123.github.io/geospatial-heritage-science/lessons/04-old-maps.html">
+  <meta property="og:image" content="https://soniadas123.github.io/geospatial-heritage-science/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,6 +53,7 @@
       <p class="hero-credit">"Sketch of the Ruins at Sarnath-Banaras", Plate XXXI, A. Cunningham, Archaeological Survey of India Reports, Vol. I (1871). Public domain, via Internet Archive.</p>
     </section>
 
+    <div class="page">
     <div class="container">
 
     <section>
@@ -261,11 +270,34 @@
       </ul>
     </section>
 
+    <!-- ===== Check yourself ===== -->
+    <section>
+      <h2>Check yourself</h2>
+      <div class="quiz">
+        <p>Answer in your head first, then open each question.</p>
+        <details>
+          <summary>What is a ground control point?</summary>
+          <p>A place you can find on both the old map and the modern image, clicked on each so the software can line them up.</p>
+        </details>
+        <details>
+          <summary>Why is a river bank rarely a safe control point?</summary>
+          <p>Many rivers have shifted their channels over two centuries, especially on the plains.</p>
+        </details>
+        <details>
+          <summary>Your map has a low RMS error. Is it placed correctly?</summary>
+          <p>Not always. A low error with only a few points can hide a badly placed map, so always check it by eye.</p>
+        </details>
+        <p class="done-row"><button type="button" class="button" id="mark-done" hidden>Mark this lesson as done</button></p>
+        <p class="tool-note" id="done-note" hidden>Your progress is saved only in this browser. Nothing is sent anywhere.</p>
+      </div>
+    </section>
+
     <nav class="pager" aria-label="Lesson navigation">
       <a href="03-cropmarks.html">&larr; Lesson 3: Cropmarks and vegetation</a>
       <a href="05-old-satellite-images.html">Lesson 5: Old satellite photographs &rarr;</a>
     </nav>
 
+    </div>
     </div>
   </main>
 
@@ -280,6 +312,6 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=5"></script>
+  <script src="../script.js?v=6"></script>
 </body>
 </html>

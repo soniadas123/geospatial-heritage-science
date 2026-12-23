@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reading Satellite Images | Geospatial Heritage Science</title>
   <meta name="description" content="Lesson 2: resolution, bands, true and false colour, and the clues image interpreters look for.">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#12404e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reading Satellite Images | Geospatial Heritage Science">
+  <meta property="og:description" content="Lesson 2: resolution, bands, true and false colour, and the clues image interpreters look for.">
+  <meta property="og:url" content="https://soniadas123.github.io/geospatial-heritage-science/lessons/02-reading-imagery.html">
+  <meta property="og:image" content="https://soniadas123.github.io/geospatial-heritage-science/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,6 +52,7 @@
       <p class="hero-credit">False colour Sentinel-2 image, central Bengaluru. Contains modified Copernicus Sentinel data 2026.</p>
     </section>
 
+    <div class="page">
     <div class="container">
 
     <section>
@@ -91,6 +100,18 @@
         painting hides the picture. This is why the same site is often studied
         at several resolutions.
       </p>
+
+      <div class="tool" id="pixel-tool" data-src="../images/lesson1/chikkajala-2012.jpg" hidden>
+        <h3>Try it here: change the pixel size</h3>
+        <p>Move the slider and watch a small round fort turn into squares. At which size can you no longer tell it is a fort?</p>
+        <canvas width="1000" height="700" role="img" aria-label="Chikkajala Fort from above, redrawn with the pixel size you choose"></canvas>
+        <label for="pixel-size">Pixel size: <output id="pixel-out" for="pixel-size"></output></label>
+        <input type="range" id="pixel-size" min="0" max="6" step="1" value="0">
+        <p class="tool-note">
+          A simulation: one detailed image is averaged into larger squares. The view is
+          roughly 250 m across, an estimate. Image: Google Earth, &copy; 2026 Maxar Technologies.
+        </p>
+      </div>
     </section>
 
     <!-- ===== Bands ===== -->
@@ -277,16 +298,18 @@
       </div>
 
       <figure>
-        <img src="../images/lesson2/copernicus-true-colour.png"
+        <div class="reveal" data-left="True colour" data-right="False colour">
+        <img src="../images/lesson2/bengaluru-true-colour.jpg"
              alt="Copernicus Browser showing a Sentinel-2 true colour image of central Bengaluru around the old fort and Pete, with green parks and grey built-up areas"
              loading="lazy">
-        <img src="../images/lesson2/copernicus-false-colour.png"
+        <img src="../images/lesson2/bengaluru-false-colour.jpg"
              alt="The same Sentinel-2 image of Bengaluru in false colour, where vegetation appears bright red and lakes appear dark"
              loading="lazy">
+        </div>
         <figcaption>
           Central Bengaluru, around the old fort (Kote) and the old market town
-          (Pete), in a Sentinel-2 image of 1 June 2026: true colour (top) and
-          false colour (bottom). In false colour the tightly packed old town
+          (Pete), in a Sentinel-2 image of 1 June 2026: true colour (left) and
+          false colour (right). In false colour the tightly packed old town
           stays grey, while parks, tree-lined avenues and the racecourse turn
           bright red and lakes show up dark. The contrast makes the edge of the
           dense historic core easier to follow.
@@ -327,11 +350,34 @@
       </ul>
     </section>
 
+    <!-- ===== Check yourself ===== -->
+    <section>
+      <h2>Check yourself</h2>
+      <div class="quiz">
+        <p>Answer in your head first, then open each question.</p>
+        <details>
+          <summary>In a standard false colour image, what does bright red usually mean?</summary>
+          <p>Healthy plants. They reflect a lot of near-infrared light, which is shown as red.</p>
+        </details>
+        <details>
+          <summary>Is the image with the smallest pixels always the best choice?</summary>
+          <p>No. Fine detail can make a large shape harder to see. Start coarse to understand the landscape, then go finer.</p>
+        </details>
+        <details>
+          <summary>Why look at images from several dates?</summary>
+          <p>Crops, water levels and soil moisture change through the year, so a feature may be visible in one season and hidden in another.</p>
+        </details>
+        <p class="done-row"><button type="button" class="button" id="mark-done" hidden>Mark this lesson as done</button></p>
+        <p class="tool-note" id="done-note" hidden>Your progress is saved only in this browser. Nothing is sent anywhere.</p>
+      </div>
+    </section>
+
     <nav class="pager" aria-label="Lesson navigation">
       <a href="01-seeing-from-above.html">&larr; Lesson 1: Seeing from above</a>
       <a href="03-cropmarks.html">Lesson 3: Cropmarks and vegetation &rarr;</a>
     </nav>
 
+    </div>
     </div>
   </main>
 
@@ -346,6 +392,7 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=5"></script>
+  <script src="../script.js?v=6"></script>
+  <script src="../tools.js?v=1"></script>
 </body>
 </html>

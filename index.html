@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Geospatial Heritage Science</title>
   <meta name="description" content="A free, open path into remote sensing, GIS, scientific dating and AI for archaeology and history students.">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#12404e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Geospatial Heritage Science">
+  <meta property="og:description" content="A free, open path into remote sensing, GIS, scientific dating and AI for archaeology and history students.">
+  <meta property="og:url" content="https://soniadas123.github.io/geospatial-heritage-science/">
+  <meta property="og:image" content="https://soniadas123.github.io/geospatial-heritage-science/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,10 +38,10 @@
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main" class="home">
 
-    <!-- ===== Hero ===== -->
     <section class="hero">
+      <div class="hero-text">
       <p class="eyebrow">Geospatial Heritage Science</p>
       <h1>The science of finding and understanding the past</h1>
       <p class="lead">
@@ -49,10 +57,23 @@
       </p>
       <a class="button" href="start-here.html">Start here</a>
       <a class="button secondary" href="#path">See the learning path</a>
+      </div>
+      <figure class="hero-picture">
+        <div class="reveal" data-left="Satellite image" data-right="Height of the ground">
+          <img src="images/lesson6/nalanda-satellite.jpg" width="1100" height="866"
+               alt="Satellite image of Nalanda, Bihar, with fields, villages and long rectangular ponds">
+          <img src="images/lesson6/nalanda-gem15-dtm.jpg" width="1100" height="866"
+               alt="The same view coloured by ground height, with a blue patch of higher ground near the centre">
+        </div>
+        <figcaption>
+          Nalanda, Bihar, seen two ways. Blue is higher ground. <a href="lessons/06-elevation.html">Lesson 6</a> explains how to read it.
+          Elevation: GEM-15, Google Research (CC BY 4.0). Imagery &copy; 2026 Airbus, CNES / Airbus, Landsat / Copernicus, Maxar Technologies.
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- ===== Who it is for ===== -->
-    <section>
+    <section class="band split who">
+      <div class="wide">
       <h2>Who this is for</h2>
       <p>
         You know how to read an inscription, a gazetteer or an excavation report.
@@ -65,10 +86,183 @@
         appears. Each lesson starts with the idea in plain words and then shows you
         how to try it yourself with free data and free software.
       </p>
+      </div>
     </section>
 
-    <!-- ===== Why ===== -->
-    <section>
+    <section id="path" class="band path">
+      <div class="wide">
+      <h2>The learning path</h2>
+      <p>
+        Ten short lessons, best taken in order. Each one ends with a small
+        exercise you can do on your own computer.
+      </p>
+
+      <p id="progress" class="progress" hidden></p>
+      <div class="lesson-cards">
+        <a class="card" href="lessons/01-seeing-from-above.html">
+          <img class="card-picture" src="images/lesson1/hero-chikkajala-2012.jpg" alt="" loading="lazy">
+          <span class="num">Lesson 1</span>
+          <h3>Seeing from above</h3>
+          <p>Why a view from the sky reveals patterns you cannot see while standing in a field.</p>
+        </a>
+        <a class="card" href="lessons/02-reading-imagery.html">
+          <img class="card-picture" src="images/lesson2/hero-fcc.jpg" alt="" loading="lazy">
+          <span class="num">Lesson 2</span>
+          <h3>Reading satellite images</h3>
+          <p>Resolution, bands, true and false colour, and the clues interpreters look for.</p>
+        </a>
+        <a class="card" href="lessons/03-cropmarks.html">
+          <img class="card-picture" src="images/lesson3/hero-cropmarks.svg" alt="" loading="lazy">
+          <span class="num">Lesson 3</span>
+          <h3>Cropmarks and vegetation</h3>
+          <p>How buried walls and ditches change the way plants grow, and how NDVI shows it.</p>
+        </a>
+        <a class="card" href="lessons/04-old-maps.html">
+          <img class="card-picture" src="images/lesson4/hero-asi-sarnath.jpg" alt="" loading="lazy">
+          <span class="num">Lesson 4</span>
+          <h3>Old maps as evidence</h3>
+          <p>Bringing survey maps and travellers' sketches into line with modern images.</p>
+        </a>
+        <a class="card" href="lessons/05-old-satellite-images.html">
+          <img class="card-picture" src="images/lesson5/hero-corona-bengaluru.jpg" alt="" loading="lazy">
+          <span class="num">Lesson 5</span>
+          <h3>Old satellite photographs</h3>
+          <p>Declassified images from the 1960s and 70s, taken before tractors and urban sprawl.</p>
+        </a>
+        <a class="card" href="lessons/06-elevation.html">
+          <img class="card-picture" src="images/lesson6/hero-gem15-nalanda.jpg" alt="" loading="lazy">
+          <span class="num">Lesson 6</span>
+          <h3>Height and terrain</h3>
+          <p>Elevation models that pick out mounds, ridges and other changes in height you can barely see on the ground.</p>
+        </a>
+        <a class="card" href="lessons/07-ground-truthing.html">
+          <img class="card-picture" src="images/lesson7/hero-field-visit.svg" alt="" loading="lazy">
+          <span class="num">Lesson 7</span>
+          <h3>Checking on the ground</h3>
+          <p>Planning a field visit, using GPS, and learning to accept false calls.</p>
+        </a>
+        <div class="card locked" aria-disabled="true">
+          <img class="card-picture" src="images/lesson8/hero-half-life.svg" alt="" loading="lazy">
+          <span class="lock-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Coming soon
+          </span>
+          <span class="num">Lesson 8</span>
+          <h3>Putting a date on a site</h3>
+          <p>How radiocarbon dating gives an age to what you find, with an example from Nalanda.</p>
+        </div>
+        <a class="card" href="lessons/09-site-database.html">
+          <img class="card-picture" src="images/lesson9/hero-layers.svg" alt="" loading="lazy">
+          <span class="num">Lesson 9</span>
+          <h3>Building a site database</h3>
+          <p>Organising everything you know about a site as layers in a GIS.</p>
+        </a>
+        <a class="card" href="lessons/10-ethics-and-protection.html">
+          <img class="card-picture" src="images/lesson10/hero-protected-rings.svg" alt="" loading="lazy">
+          <span class="num">Lesson 10</span>
+          <h3>Ethics and protection</h3>
+          <p>Using these tools responsibly, and how they help protect sites from damage.</p>
+        </a>
+      </div>
+      </div>
+    </section>
+
+    <section id="hands-on" class="band tint">
+      <div class="wide">
+      <h2>Hands-on practice</h2>
+      <p>
+        Practical, click-by-click guides. Start with the no-code tools.
+      </p>
+      <div class="five-cards">
+        <a class="card" href="hands-on/globe-viewers.html">
+          <img class="card-picture" src="images/hands-on/globe.svg" alt="" loading="lazy">
+          <h3>Google Earth Pro or GeoLibre</h3>
+          <p>Measure, compare imagery from different years and mark places of interest.</p>
+        </a>
+        <a class="card" href="hands-on/qgis-basics.html">
+          <img class="card-picture" src="images/hands-on/bands.svg" alt="" loading="lazy">
+          <h3>QGIS basics</h3>
+          <p>Install free GIS software, open an image and change band combinations.</p>
+        </a>
+        <a class="card" href="hands-on/qgis-georeference.html">
+          <img class="card-picture" src="images/hands-on/georeference.svg" alt="" loading="lazy">
+          <h3>Georeference an old map</h3>
+          <p>Line up a public-domain historical map with the modern landscape.</p>
+        </a>
+        <a class="card" href="hands-on/qgis-ndvi.html">
+          <img class="card-picture" src="images/hands-on/ndvi.svg" alt="" loading="lazy">
+          <h3>Make an NDVI image</h3>
+          <p>Use the raster calculator on a free satellite scene to highlight vegetation.</p>
+        </a>
+        <a class="card" href="hands-on/qgis-dem.html">
+          <img class="card-picture" src="images/hands-on/elevation.svg" alt="" loading="lazy">
+          <h3>Explore elevation</h3>
+          <p>Load a free elevation model, make a hillshade and draw contours.</p>
+        </a>
+      </div>
+      </div>
+    </section>
+
+    <section id="modern-tools" class="band ">
+      <div class="wide">
+      <h2>Modern geospatial tools</h2>
+      <p>
+        Cloud platforms and code open up decades of satellite data without
+        downloading anything. Try these once you are comfortable with the
+        lessons and hands-on practice.
+      </p>
+      <div class="tool-cards">
+        <a class="card" href="modern-tools/world-heritage-monitor.html">
+          <img class="card-picture" src="images/modern-tools/hero-wh-monitor.jpg" alt="" loading="lazy">
+          <h3>Watching World Heritage sites</h3>
+          <p>A Google Earth Engine app with four synced views: true colour, false colour, radar and night lights.</p>
+        </a>
+        <div class="card locked" aria-disabled="true">
+          <span class="lock-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Coming soon
+          </span>
+          <h3>Story maps and web maps with GeoLibre</h3>
+          <p>Turn your notes on a site into a story map, an interactive web map you can share, and clear visualisations.</p>
+        </div>
+        <div class="card locked" aria-disabled="true">
+          <span class="lock-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Coming soon
+          </span>
+          <h3>Next step: Python</h3>
+          <p>Optional short notebooks using open-source geospatial libraries.</p>
+        </div>
+        <div class="card locked" aria-disabled="true">
+          <span class="lock-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Coming soon
+          </span>
+          <h3>Agentic AI for archaeology</h3>
+          <p>AI assistants that can search data, run GIS steps and draft reports for you, and how to use them carefully.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="fun" class="band split fun">
+      <div class="wide">
+      <h2>Just for fun</h2>
+      <p>
+        Heritage seen from space is serious work, and it is also a lot of fun.
+        Test what you have learned with a game.
+      </p>
+      <div class="grid">
+        <a class="card" href="https://soniadas123.github.io/invisible-atlas-quiz/" target="_blank" rel="noopener">
+          <h3>The Invisible Atlas</h3>
+          <p>A quiz game across four Indian heritage sites: Avati, Srirangapatna, Nalanda and Halebidu. Sixteen questions on cropmarks, NDVI, 3D terrain, radiocarbon dating and CORONA images. Opens in a new tab.</p>
+        </a>
+      </div>
+      </div>
+    </section>
+
+    <section class="band split why">
+      <div class="wide">
       <h2>Why this site exists</h2>
       <p>
         Satellite images, old maps and elevation data can show things that are
@@ -101,161 +295,11 @@
           the things I wish someone had told me at the start.
         </p>
       </div>
-    </section>
-
-    <!-- ===== Learning path ===== -->
-    <section id="path">
-      <h2>The learning path</h2>
-      <p>
-        Ten short lessons, best taken in order. Each one ends with a small
-        exercise you can do on your own computer.
-      </p>
-
-      <div class="grid">
-        <a class="card" href="lessons/01-seeing-from-above.html">
-          <span class="num">Lesson 1</span>
-          <h3>Seeing from above</h3>
-          <p>Why a view from the sky reveals patterns you cannot see while standing in a field.</p>
-        </a>
-        <a class="card" href="lessons/02-reading-imagery.html">
-          <span class="num">Lesson 2</span>
-          <h3>Reading satellite images</h3>
-          <p>Resolution, bands, true and false colour, and the clues interpreters look for.</p>
-        </a>
-        <a class="card" href="lessons/03-cropmarks.html">
-          <span class="num">Lesson 3</span>
-          <h3>Cropmarks and vegetation</h3>
-          <p>How buried walls and ditches change the way plants grow, and how NDVI shows it.</p>
-        </a>
-        <a class="card" href="lessons/04-old-maps.html">
-          <span class="num">Lesson 4</span>
-          <h3>Old maps as evidence</h3>
-          <p>Bringing survey maps and travellers' sketches into line with modern images.</p>
-        </a>
-        <a class="card" href="lessons/05-old-satellite-images.html">
-          <span class="num">Lesson 5</span>
-          <h3>Old satellite photographs</h3>
-          <p>Declassified images from the 1960s and 70s, taken before tractors and urban sprawl.</p>
-        </a>
-        <a class="card" href="lessons/06-elevation.html">
-          <span class="num">Lesson 6</span>
-          <h3>Height and terrain</h3>
-          <p>Elevation models that pick out mounds, ridges and other changes in height you can barely see on the ground.</p>
-        </a>
-        <a class="card" href="lessons/07-ground-truthing.html">
-          <span class="num">Lesson 7</span>
-          <h3>Checking on the ground</h3>
-          <p>Planning a field visit, using GPS, and learning to accept false calls.</p>
-        </a>
-        <div class="card locked" aria-disabled="true">
-          <span class="lock-badge">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            Coming soon
-          </span>
-          <span class="num">Lesson 8</span>
-          <h3>Putting a date on a site</h3>
-          <p>How radiocarbon dating gives an age to what you find, with an example from Nalanda.</p>
-        </div>
-        <a class="card" href="lessons/09-site-database.html">
-          <span class="num">Lesson 9</span>
-          <h3>Building a site database</h3>
-          <p>Organising everything you know about a site as layers in a GIS.</p>
-        </a>
-        <a class="card" href="lessons/10-ethics-and-protection.html">
-          <span class="num">Lesson 10</span>
-          <h3>Ethics and protection</h3>
-          <p>Using these tools responsibly, and how they help protect sites from damage.</p>
-        </a>
       </div>
     </section>
 
-    <!-- ===== Hands-on ===== -->
-    <section id="hands-on">
-      <h2>Hands-on practice</h2>
-      <p>
-        Practical, click-by-click guides. Start with the no-code tools.
-      </p>
-      <div class="grid">
-        <a class="card" href="hands-on/globe-viewers.html">
-          <h3>Google Earth Pro or GeoLibre</h3>
-          <p>Measure, compare imagery from different years and mark places of interest.</p>
-        </a>
-        <a class="card" href="hands-on/qgis-basics.html">
-          <h3>QGIS basics</h3>
-          <p>Install free GIS software, open an image and change band combinations.</p>
-        </a>
-        <a class="card" href="hands-on/qgis-georeference.html">
-          <h3>Georeference an old map</h3>
-          <p>Line up a public-domain historical map with the modern landscape.</p>
-        </a>
-        <a class="card" href="hands-on/qgis-ndvi.html">
-          <h3>Make an NDVI image</h3>
-          <p>Use the raster calculator on a free satellite scene to highlight vegetation.</p>
-        </a>
-        <a class="card" href="hands-on/qgis-dem.html">
-          <h3>Explore elevation</h3>
-          <p>Load a free elevation model, make a hillshade and draw contours.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===== Modern geospatial tools ===== -->
-    <section id="modern-tools">
-      <h2>Modern geospatial tools</h2>
-      <p>
-        Cloud platforms and code open up decades of satellite data without
-        downloading anything. Try these once you are comfortable with the
-        lessons and hands-on practice.
-      </p>
-      <div class="grid">
-        <a class="card" href="modern-tools/world-heritage-monitor.html">
-          <h3>Watching World Heritage sites</h3>
-          <p>A Google Earth Engine app with four synced views: true colour, false colour, radar and night lights.</p>
-        </a>
-        <div class="card locked" aria-disabled="true">
-          <span class="lock-badge">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            Coming soon
-          </span>
-          <h3>Story maps and web maps with GeoLibre</h3>
-          <p>Turn your notes on a site into a story map, an interactive web map you can share, and clear visualisations.</p>
-        </div>
-        <div class="card locked" aria-disabled="true">
-          <span class="lock-badge">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            Coming soon
-          </span>
-          <h3>Next step: Python</h3>
-          <p>Optional short notebooks using open-source geospatial libraries.</p>
-        </div>
-        <div class="card locked" aria-disabled="true">
-          <span class="lock-badge">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            Coming soon
-          </span>
-          <h3>Agentic AI for archaeology</h3>
-          <p>AI assistants that can search data, run GIS steps and draft reports for you, and how to use them carefully.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Just for fun ===== -->
-    <section id="fun">
-      <h2>Just for fun</h2>
-      <p>
-        Heritage seen from space is serious work, and it is also a lot of fun.
-        Test what you have learned with a game.
-      </p>
-      <div class="grid">
-        <a class="card" href="https://soniadas123.github.io/invisible-atlas-quiz/" target="_blank" rel="noopener">
-          <h3>The Invisible Atlas</h3>
-          <p>A quiz game across four Indian heritage sites: Avati, Srirangapatna, Nalanda and Halebidu. Sixteen questions on cropmarks, NDVI, 3D terrain, radiocarbon dating and CORONA images. Opens in a new tab.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===== What you need ===== -->
-    <section>
+    <section class="band split tint">
+      <div class="wide">
       <h2>What you need</h2>
       <ul>
         <li>A laptop or desktop computer (Windows, macOS or Linux).</li>
@@ -273,10 +317,11 @@
         whole process from start to finish.
       </p>
       <a class="button" href="start-here.html">Start here</a>
+      </div>
     </section>
 
-    <!-- ===== Work with me ===== -->
-    <section id="work-with-me">
+    <section id="work-with-me" class="band lake">
+      <div class="wide">
       <h2>Work with me</h2>
       <p>
         Need a closer look at a site? I offer online consultancy for
@@ -284,10 +329,11 @@
         old maps and declassified photographs. Live online courses are planned.
       </p>
       <a class="button" href="work-with-me.html">Consultancy and courses</a>
+      </div>
     </section>
 
-    <!-- ===== Contribute ===== -->
-    <section>
+    <section class="band help">
+      <div class="wide">
       <h2>Help build this</h2>
       <p>
         This site is a beginning, not a finished textbook. Its usefulness will
@@ -316,6 +362,7 @@
 
       <a class="button" href="https://github.com/soniadas123/geospatial-heritage-science" rel="noopener">Contribute on GitHub</a>
       <a class="button secondary" href="about.html#journey">How this site came together</a>
+      </div>
     </section>
 
   </main>
@@ -331,6 +378,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
+  <script src="tools.js?v=1"></script>
 </body>
 </html>
