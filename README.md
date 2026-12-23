@@ -64,4 +64,4 @@ Suggested credit: *Geospatial Heritage Science by Sonia Das, licensed under CC B
 Copernicus imagery, third-party interfaces shown in screenshots, and cited publications keep their own terms. See [LICENSE](LICENSE) for details.
 
 ## Credits
-Satellite imagery in screenshots contains modified Copernicus Sentinel data, viewed in the Copernicus Browser and Google Earth Engine. Diagrams on this site are AI-generated illustrations, reviewed by a human.
+Satellite imagery in screenshots contains modified Copernicus Sentinel data, viewed in the Copernicus Browser and Google Earth Engine. Satellite images in the lessons are real data; the drawn diagrams were made with AI and reviewed by a human. This website was made possible by Claude Code, Anthropic's AI coding assistant.

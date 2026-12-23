@@ -115,13 +115,6 @@ img, svg, canvas { max-width: 100%; height: auto; }
   text-decoration: none;
   white-space: nowrap;
 }
-.brand::before {                    /* small ring-fort mark */
-  content: "";
-  width: 30px;
-  height: 30px;
-  margin-right: 6px;
-  background: url("images/icon.svg") center / contain no-repeat;
-}
 
 .nav-toggle {
   display: none;
@@ -673,7 +666,6 @@ ol.steps > li { margin-bottom: 12px; }
 @media (max-width: 640px) {
   body { font-size: 1.06rem; }
   .brand { font-size: 1.05rem; }
-  .brand::before { width: 26px; height: 26px; margin-right: 3px; }
   .site-header .container { gap: 8px; }
   .nav-toggle { padding: 8px 12px; }
   .lead { font-size: 1.15rem; }
