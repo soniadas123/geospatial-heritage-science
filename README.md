@@ -40,7 +40,7 @@ Also: a Start here page, a list of free data sources, and a glossary of every te
 ## Structure
 
 ```
-index.html, start-here.html, about.html, data-sources.html, glossary.html
+index.html, start-here.html, about.html, work-with-me.html, data-sources.html, glossary.html
 lessons/        the ten lessons
 hands-on/       practical exercises
 modern-tools/   cloud and AI tools
@@ -48,6 +48,9 @@ images/         screenshots and banner images
 style.css       shared styles (light and dark mode)
 script.js       mobile menu
 ```
+
+## Contact
+Questions about the site, or consultancy for archaeologists and architects: sonia.geoai@gmail.com
 
 ## Contributing
 Corrections and suggestions are welcome. Please open an issue or a pull request.

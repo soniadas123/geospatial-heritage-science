@@ -24,6 +24,7 @@
           <li><a href="../index.html#hands-on">Hands-on</a></li>
           <li><a href="../index.html#modern-tools">Modern tools</a></li>
           <li><a href="../about.html">About</a></li>
+          <li><a href="../work-with-me.html">Work with me</a></li>
         </ul>
       </nav>
     </div>
@@ -43,6 +44,7 @@
         <h2>What you will learn</h2>
         <ul>
           <li>What a digital elevation model (DEM) is, and where free ones come from.</li>
+          <li>How a DEM, a DSM and a DTM differ, and which to choose.</li>
           <li>How to display elevation so that small changes stand out.</li>
           <li>The limits of elevation data, and what it can and cannot find.</li>
         </ul>
@@ -58,11 +60,67 @@
         level that patch of ground is. Shown in greyscale, low ground is dark
         and high ground is light.
       </p>
-      <p>Two terms are worth knowing:</p>
-      <ul>
-        <li><strong>Surface model (DSM):</strong> the height of whatever is on top, including trees and buildings. Most free global datasets are close to this.</li>
-        <li><strong>Terrain model (DTM):</strong> the height of the bare ground, with trees and buildings removed. Best for archaeology. FABDEM (below) is a free global version.</li>
-      </ul>
+      <h3>DEM, DSM and DTM: what is the difference?</h3>
+      <p>
+        The three names look alike, but they do not mean the same thing. The
+        question to ask is: <em>the height of what?</em>
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Height of what?</th><th>Trees and buildings</th><th>Examples</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DEM</strong>, digital elevation model</td><td>The general name for any grid of heights</td><td>Trees and buildings: depends on the dataset</td><td>SRTM, CartoDEM</td></tr>
+            <tr><td><strong>DSM</strong>, digital surface model</td><td>The top of whatever is there</td><td>Trees and buildings included</td><td>Copernicus DEM, ALOS World 3D, GEM-15 <code>dsm</code> layer</td></tr>
+            <tr><td><strong>DTM</strong>, digital terrain model</td><td>The bare ground</td><td>Trees and buildings removed</td><td>FABDEM, GEM-15 <code>dtm</code> layer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 640 240" role="img" aria-labelledby="l6b-title l6b-desc">
+          <title id="l6b-title">The difference between a DSM and a DTM</title>
+          <desc id="l6b-desc">A side view of flat ground with a low mound, a tree and a house. The blue DSM line follows the mound, then rises over the tree top and the roof. The orange DTM line follows the ground and the mound, passing beneath the tree and the house.</desc>
+
+          <!-- key -->
+          <line x1="20" y1="20" x2="50" y2="20" class="stroke-try" stroke-width="3" />
+          <text x="58" y="25" font-size="14" class="fill-text">DSM: top of everything</text>
+          <line x1="320" y1="20" x2="350" y2="20" class="stroke-accent" stroke-width="3" />
+          <text x="358" y="25" font-size="14" class="fill-text">DTM: bare ground</text>
+
+          <!-- ground, tree and house -->
+          <path d="M20,200 L70,200 C105,200 115,172 145,172 C175,172 185,200 220,200 L620,200 L620,212 L20,212 Z" class="fill-ground" />
+          <rect x="316" y="150" width="8" height="50" class="fill-muted" />
+          <ellipse cx="320" cy="120" rx="36" ry="38" class="fill-field" opacity="0.55" />
+          <rect x="450" y="142" width="90" height="58" class="fill-muted" opacity="0.45" />
+          <polygon points="442,142 495,106 548,142" class="fill-muted" opacity="0.75" />
+
+          <!-- DSM and DTM lines -->
+          <path d="M20,195 L70,195 C105,195 115,167 145,167 C175,167 185,195 220,195 L278,195 L279,120 C281,60 359,60 361,120 L362,195 L436,195 L436,138 L495,98 L554,138 L554,195 L620,195" fill="none" class="stroke-try" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M20,200 L70,200 C105,200 115,172 145,172 C175,172 185,200 220,200 L620,200" fill="none" class="stroke-accent" stroke-width="2.5" />
+
+          <text x="145" y="230" text-anchor="middle" font-size="13" class="fill-muted">low mound</text>
+          <text x="320" y="230" text-anchor="middle" font-size="13" class="fill-muted">tree</text>
+          <text x="495" y="230" text-anchor="middle" font-size="13" class="fill-muted">house</text>
+        </svg>
+        <figcaption>
+          The same place, measured two ways. The DSM (blue) follows the tree top
+          and the roof. The DTM (orange) follows the ground beneath them, so the
+          low mound is easier to pick out. Both are kinds of DEM. (Not to scale.)
+        </figcaption>
+      </figure>
+      <p>
+        For archaeology, a DTM is usually the best choice, because a tree or a
+        house is much less likely to be mistaken for a mound. A DTM is still an estimate: where
+        trees or buildings hid the ground, software has worked out the height
+        beneath them.
+      </p>
+      <p>
+        Be careful with names. Some sources use "DEM" to mean the bare ground
+        only, and a dataset with "DEM" in its name, such as Copernicus DEM, can
+        really be a surface model. Always read the dataset's description.
+      </p>
 
       <h3>Where elevation data comes from</h3>
       <div class="table-wrap">
@@ -74,21 +132,43 @@
             <tr><td>SRTM (NASA, 2000)</td><td>Radar from the Space Shuttle</td><td>About 30 m, free worldwide</td></tr>
             <tr><td>CartoDEM (ISRO)</td><td>Stereo images from Cartosat-1</td><td>About 30 m free version for India</td></tr>
             <tr><td>Copernicus DEM, ALOS World 3D</td><td>Radar and stereo satellites</td><td>About 30 m, free worldwide</td></tr>
-            <tr><td>FABDEM (University of Bristol, 2022)</td><td>Copernicus DEM with trees and buildings removed by machine learning</td><td>About 30 m, free worldwide for non-commercial use; the closest free option to a bare-earth terrain model</td></tr>
+            <tr><td>FABDEM (University of Bristol, 2022)</td><td>Copernicus DEM with trees and buildings removed by machine learning</td><td>About 30 m, free worldwide for non-commercial use</td></tr>
+            <tr><td><a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1" rel="noopener">GEM-15</a> (Google Research, 2026)</td><td>Very detailed stereo satellite images; machine learning, with radar and laser data, estimates the bare ground</td><td><strong>15 m, trees and buildings removed</strong> (<code>dtm</code> layer); free, near-global, experimental</td></tr>
             <tr><td>Your own DEM from stereo pairs</td><td>Photogrammetry software on two overlapping images</td><td>A few metres, depending on the images</td></tr>
             <tr><td>LiDAR</td><td>Laser pulses from aircraft or drones, some reaching the ground through trees</td><td>Under 1 m, but rarely openly available in India</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        <strong>FABDEM</strong> (Forest And Buildings removed Copernicus DEM) is
-        the newest of the free global datasets, and the most useful starting
-        point for heritage work. Because trees and buildings have been removed,
-        a mound is less likely to be confused with a patch of trees or a cluster
-        of modern houses. It is free for study and research, but not for
-        commercial work (CC BY-NC-SA 4.0 licence). Its pixels are still about
-        30 m, so very small features are still averaged away.
+        <strong>FABDEM</strong> (Forest And Buildings removed Copernicus DEM) and
+        the <code>dtm</code> layer of <strong>GEM-15</strong> are both useful
+        starting points for heritage work. Because trees and buildings have been
+        removed, a mound is less likely to be confused with a patch of trees or
+        a cluster of modern houses.
       </p>
+      <p>
+        FABDEM has pixels of about 30 m, and is free for study and research but
+        not for commercial work (CC BY-NC-SA 4.0 licence). GEM-15 has finer 15 m
+        pixels, but is newer and still experimental. If you can, compare the
+        two. Very small features are still averaged away in both.
+      </p>
+      <div class="callout note">
+        <span class="label">New: 15 m, with trees and buildings removed</span>
+        <p>
+          <a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1" rel="noopener"><strong>GEM-15</strong></a>, from
+          Google Research, has pixels half as wide as the 30 m datasets above,
+          so each 30 m pixel is replaced by four smaller ones. It comes with two
+          layers. Choose <code>dtm</code>, the bare ground with
+          <strong>trees and buildings removed</strong>. The other,
+          <code>dsm</code>, still includes them.
+        </p>
+        <p>
+          It is free to use with credit (CC BY 4.0), and opens in Google Earth
+          Engine. It is still experimental, and errors can remain, especially
+          under dense forest, so check what you find against a satellite image.
+          This dataset is produced by Google.
+        </p>
+      </div>
       <p>
         A <strong>stereo pair</strong> is two images of the same place taken from
         slightly different angles, just like your two eyes. Software can measure
@@ -237,7 +317,7 @@
     <section>
       <h2>Common beginner mistakes</h2>
       <ul>
-        <li><strong>Reading tree tops as mounds.</strong> Most free DEMs include trees and buildings. Check what is on the surface in a satellite image. Where possible, start with FABDEM, which has trees and buildings removed.</li>
+        <li><strong>Reading tree tops as mounds.</strong> Most free DEMs include trees and buildings. Check what is on the surface in a satellite image. Where possible, start with FABDEM or the GEM-15 <code>dtm</code> layer, which have trees and buildings removed.</li>
         <li><strong>Leaving the default colour stretch.</strong> Without stretching, small mounds are invisible.</li>
         <li><strong>Trusting heights too precisely.</strong> Free DEMs can be off by several metres. Use them for shape and relative height, not exact figures.</li>
         <li><strong>Lighting from one direction only.</strong> A feature parallel to the light casts no shadow. Change the hillshade angle.</li>
@@ -255,6 +335,7 @@
     <div class="container">
       <p>Geospatial Heritage Science: a free, open learning resource for students of archaeology and history.</p>
       <p>Resources: <a href="../data-sources.html">Data sources</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="https://soniadas123.github.io/invisible-atlas-quiz/" target="_blank" rel="noopener">The Invisible Atlas quiz</a></p>
+      <p>Questions about this site? Email <a href="mailto:sonia.geoai@gmail.com?subject=Question%20about%20Geospatial%20Heritage%20Science">sonia.geoai@gmail.com</a></p>
       <p>A project by Sonia Das. Website content, research, design and code by Sonia Das.</p>
       <p>Diagrams on this site are AI-generated illustrations, reviewed by a human. Exercises use publicly available data only.</p>
       <p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>; code MIT.</p>
