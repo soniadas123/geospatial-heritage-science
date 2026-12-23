@@ -304,6 +304,7 @@ figure {
 figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
 figure img { display: block; }
 figure img + img { margin-top: 12px; }
+figure .compare img + img { margin-top: 0; }
 
 /* Diagram colours follow the theme */
 .diagram .stroke { stroke: var(--text); }
@@ -421,6 +422,7 @@ section[id] { scroll-margin-top: 72px; }
 .lesson-hero-l3 { background-image: url("images/lesson3/hero-cropmarks.svg"); }
 .lesson-hero-l4 { background-image: url("images/lesson4/hero-asi-sarnath.jpg"); }
 .lesson-hero-l5 { background-image: url("images/lesson5/hero-corona-bengaluru.jpg"); }
+.lesson-hero-l6 { background-image: url("images/lesson6/hero-gem15-nalanda.jpg"); }
 .lesson-hero-wh { background-image: url("images/modern-tools/hero-wh-monitor.jpg"); }
 
 /* Clear author credit next to a tool or app */
@@ -429,6 +431,7 @@ section[id] { scroll-margin-top: 72px; }
 @media (max-width: 640px) {
   .lesson-hero { min-height: 280px; padding: 32px 0 40px; }
   .hero-credit { left: 16px; right: 16px; }
+  .lesson-hero-l6 { padding-bottom: 84px; }  /* room for its longer credit */
 }
 
 /* ---------- Glossary ---------- */

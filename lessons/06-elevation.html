@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=4">
+  <link rel="stylesheet" href="../style.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,16 +30,24 @@
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main">
 
-    <section class="page-header">
-      <p class="eyebrow">Lesson 6 of 10</p>
-      <h1>Height and terrain</h1>
-      <p class="lead">
-        Buried buildings rarely disappear completely. They leave mounds, ridges
-        and hollows, often too gentle to notice on foot. Elevation data can
-        bring them out.
-      </p>
+    <section class="lesson-hero lesson-hero-l6">
+      <div class="container">
+        <p class="eyebrow">Lesson 6 of 10</p>
+        <h1>Height and terrain</h1>
+        <p class="lead">
+          Buried buildings rarely disappear completely. They leave mounds, ridges
+          and hollows, often too gentle to notice on foot. Elevation data can
+          bring them out.
+        </p>
+      </div>
+      <p class="hero-credit">Elevation around Nalanda, Bihar. GEM-15, Google Research (CC BY 4.0). Imagery &copy; 2026 Airbus, CNES / Airbus, Landsat / Copernicus, Maxar Technologies.</p>
+    </section>
+
+    <div class="container">
+
+    <section>
       <div class="learn">
         <h2>What you will learn</h2>
         <ul>
@@ -168,6 +176,46 @@
           under dense forest, so check what you find against a satellite image.
           This dataset is produced by Google.
         </p>
+      </div>
+
+      <figure>
+        <div class="compare">
+          <img src="../images/lesson6/nalanda-satellite.jpg" width="1100" height="866"
+               alt="Satellite image of Nalanda, Bihar, showing fields, villages, long rectangular ponds and the excavated ruins near the centre"
+               loading="lazy">
+          <img src="../images/lesson6/nalanda-gem15-dtm.jpg" width="1100" height="866"
+               alt="The same view as GEM-15 bare-ground elevation, mostly green, with a blue patch of higher ground around the ruins and the neighbouring settlement"
+               loading="lazy">
+        </div>
+        <figcaption>
+          The same view of Nalanda, Bihar, as a satellite image and as the
+          GEM-15 <code>dtm</code> layer. In this view, blue is higher than green.
+          A patch of higher ground lies around the ruins and the neighbouring
+          settlement. The gaps, mostly over ponds, are places where GEM-15 has
+          no height, so the satellite image shows through. Height alone does not
+          prove that something is ancient. Elevation: GEM-15, Google Research
+          (CC BY 4.0). Imagery &copy; 2026 Airbus, CNES / Airbus,
+          Landsat / Copernicus, Maxar Technologies. Cropped screenshots of the
+          GEM-15 app on Google Earth Engine.
+        </figcaption>
+      </figure>
+
+      <div class="callout try">
+        <span class="label">Try it yourself: explore GEM-15 in your browser</span>
+        <p>
+          You do not need to write code or download any data to see GEM-15. This
+          app shows it beside a satellite image, so you can look at any site you
+          are curious about.
+        </p>
+        <p><a class="button" href="https://climate-and-sustainability.projects.earthengine.app/view/gem-15" target="_blank" rel="noopener">Open the GEM-15 app</a></p>
+        <ol>
+          <li>Search for a site in the box at the top, for example Nalanda, and zoom in.</li>
+          <li>In the left panel choose <em>GEM-15 DTM</em>. In the right panel choose <em>Basemap RGB</em>.</li>
+          <li>Drag the round handle left and right to compare the two views.</li>
+          <li>Lower the <em>Elevation Cycle Length</em> to bring out small differences in height. The colours repeat, so the same colour can mean two different heights. Read the legend.</li>
+          <li>When you see a rise, check the satellite image. Is it a village, an embankment, or something worth a closer look?</li>
+        </ol>
+        <p>The app is marked "Experimental, under review", so treat what you see as a clue, not proof.</p>
       </div>
       <p>
         A <strong>stereo pair</strong> is two images of the same place taken from
@@ -329,6 +377,7 @@
       <a href="07-ground-truthing.html">Lesson 7: Checking on the ground &rarr;</a>
     </nav>
 
+    </div>
   </main>
 
   <footer class="site-footer">
